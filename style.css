@@ -1492,3 +1492,5 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 .hx-ko{display:flex;align-items:center;gap:clamp(12px,1.2vw,20px);margin-top:clamp(22px,2.4vw,40px) !important;font-size:clamp(17px,1.75vw,28px);font-weight:500;letter-spacing:.12em;color:#f3efe6}
 .hx-ko i{display:block;width:clamp(28px,3.2vw,56px);height:1px;background:#c8a977}
 @media (max-width:700px){.hx-copy{left:20px;bottom:12%}.hx-eye{font-size:11px;letter-spacing:.14em}.hx-copy h1{font-size:15vw;margin-top:12px}.hx-ko{font-size:4.4vw;letter-spacing:.06em;margin-top:18px !important}}
+
+.cyl-ring li,.cyl-ring li img,.pk3-c{border-radius:0!important}
