@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=2026.11.19a1">
+<link rel="stylesheet" href="./style.css?v=2026.12.09a1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "주식회사 널미트", "alternateName": ["널미트", "NURMEAT", "㈜널미트"], "url": "https://nurmeat.com/", "logo": "https://nurmeat.com/favicon-192.png", "email": "nurmeat@naver.com", "telephone": "+82-53-716-7992", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대구광역시", "addressLocality": "달성군", "streetAddress": "화원읍 성천로 5, 달성청년혁신센터 404호"}}</script>
 </head>
 <body>
@@ -139,6 +139,14 @@
       </div>
     </div>
   </section>
+
+  <!-- GALLERY -->
+  <section class="sec w2 cyl-sec" id="gallery" aria-label="생산 현장 사진">
+    <div class="wrap"><p class="lab rv">생산 현장</p><h2 class="hx en rv">Inside</h2></div>
+    <div class="cyl" id="cyl"><ul class="cyl-ring"><li><img src="./assets/photo/line-4.jpg" alt="진공포장 라인의 원육" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-thermo.jpg" alt="열성형 진공포장기" loading="lazy" draggable="false"></li><li><img src="./assets/photo/np-1.jpg?v=3" alt="널품 수비드 부채살 패키지" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-slicer.jpg" alt="고속 슬라이서" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-sousvide.jpg" alt="수비드 조리" loading="lazy" draggable="false"></li><li><img src="./assets/photo/np-3.jpg?v=3" alt="부채살 스테이크 조리 예" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-thermo2.jpg" alt="브랜드 필름이 걸린 포장기" loading="lazy" draggable="false"></li><li><img src="./assets/photo/np-2.jpg?v=3" alt="소 부채살 원육" loading="lazy" draggable="false"></li><li><img src="./assets/photo/line-4.jpg" alt="진공포장 라인의 원육" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-thermo.jpg" alt="열성형 진공포장기" loading="lazy" draggable="false"></li><li><img src="./assets/photo/np-1.jpg?v=3" alt="널품 수비드 부채살 패키지" loading="lazy" draggable="false"></li><li><img src="./assets/photo/m-slicer.jpg" alt="고속 슬라이서" loading="lazy" draggable="false"></li></ul></div>
+    <p class="cyl-hint" aria-hidden="true">좌우로 끌어서 돌려 보세요</p>
+  </section>
+
 
   <!-- QUALITY -->
   <section class="sec w2" id="quality">
@@ -598,6 +606,33 @@ window.addEventListener('DOMContentLoaded',function(){
   if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;cancelAnimationFrame(raf);if(vis){if(reduce)draw(0);else raf=requestAnimationFrame(loop);}},{rootMargin:'100px'}).observe(stage);}
   else loop(t0);
 });
+</script>
+<script>
+/* v39 효과: 커서 반응 첫 화면, 원통 사진 캐러셀 */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var hero=document.querySelector('.hero');
+  if(hero&&!reduce&&matchMedia('(pointer:fine)').matches){
+    var tx=0,ty=0,cx=0,cy=0,lx=50,ly=40,on=false,raf=0;
+    function step(){cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;hero.style.setProperty('--mx',cx.toFixed(4));hero.style.setProperty('--my',cy.toFixed(4));hero.style.setProperty('--lx',(50+cx*50).toFixed(2)+'%');hero.style.setProperty('--ly',(50+cy*50).toFixed(2)+'%');
+      if(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001)raf=requestAnimationFrame(step);else raf=0;}
+    hero.addEventListener('pointermove',function(e){var r=hero.getBoundingClientRect();tx=((e.clientX-r.left)/r.width-.5)*2;ty=((e.clientY-r.top)/r.height-.5)*2;hero.classList.add('fx-on');if(!raf)raf=requestAnimationFrame(step);});
+    hero.addEventListener('pointerleave',function(){tx=0;ty=0;hero.classList.remove('fx-on');if(!raf)raf=requestAnimationFrame(step);});
+  }
+  var cyl=document.getElementById('cyl');
+  if(cyl){
+    var ring=cyl.querySelector('.cyl-ring'),its=[].slice.call(ring.children),n=its.length,stepA=360/n,ang=0,vel=0,drag=false,px=0,vis=false,r2=0,last=0,auto=reduce?0:-4;
+    function lay(){var w=its[0].offsetWidth,rad=Math.round(w/2/Math.tan(Math.PI/n))+14;cyl.style.setProperty('--rad',rad+'px');its.forEach(function(li,i){li.style.transform='rotateY('+(i*stepA)+'deg) translateZ('+rad+'px)';});}
+    function draw(t){var dt=Math.min(.05,(t-last)/1000||0);last=t;if(!drag){ang+=auto*dt+vel;vel*=.94;}ring.style.transform='translateZ(calc(var(--rad)*-1)) rotateY('+ang.toFixed(3)+'deg)';if(vis)r2=requestAnimationFrame(draw);}
+    cyl.addEventListener('pointerdown',function(e){drag=true;px=e.clientX;vel=0;cyl.classList.add('grab');try{cyl.setPointerCapture(e.pointerId);}catch(_){}} );
+    cyl.addEventListener('pointermove',function(e){if(!drag)return;var d=(e.clientX-px)*.22;px=e.clientX;ang+=d;vel=d*.6;});
+    function up(){drag=false;cyl.classList.remove('grab');}
+    cyl.addEventListener('pointerup',up);cyl.addEventListener('pointercancel',up);
+    addEventListener('resize',lay);lay();
+    if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;cancelAnimationFrame(r2);if(vis){last=performance.now();r2=requestAnimationFrame(draw);}},{rootMargin:'120px'}).observe(cyl);}else{vis=true;requestAnimationFrame(draw);}
+    draw(0);
+  }
+})();
 </script>
 <!--/BODY-->
 </body>

@@ -1295,3 +1295,26 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 @media (max-width:1180px) and (min-width:861px){.chain .node h3{font-size:14.5px;letter-spacing:-.04em}.chain .node p{font-size:12px}.chain .node .ic{width:64px;height:64px;font-size:18px}.chain::before,.chain.fx::after{top:31px}}
 @media (max-width:860px){.chain{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:28px!important;column-gap:0!important}.chain .node h3{font-size:12.5px!important;letter-spacing:-.04em}}
 @media (max-width:640px){.chain .node .ic{width:46px!important;height:46px!important;font-size:14px}}
+
+/* v39: 커서 반응 첫 화면, 사진이 열리는 등장, 원통 사진 캐러셀 */
+.hero::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;opacity:0;transition:opacity .6s;background:radial-gradient(520px circle at var(--lx,50%) var(--ly,40%),rgba(133,192,221,.30),rgba(133,192,221,.08) 45%,transparent 70%);mix-blend-mode:screen}
+.hero.fx-on::before{opacity:1}
+.hero video{transform:scale(1.05) translate3d(calc(var(--mx,0)*-16px),calc(var(--my,0)*-10px),0)}
+.hero h1.h3r{transform:rotateY(calc(var(--mx,0)*7deg)) rotateX(calc(var(--my,0)*-6deg));transform-style:preserve-3d;will-change:transform}
+.hero .sub{transform:translate3d(calc(var(--mx,0)*10px),calc(var(--my,0)*6px),0)}
+.js .bp.rv figure,.js .fac li.rv figure{clip-path:inset(0 0 100% 0 round 26px);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1) .1s}
+.js .bp.rv.on figure,.js .fac li.rv.on figure{clip-path:inset(0 0 0 0 round 26px)}
+.js .bp.rv figure img,.js .fac li.rv figure img{transform:scale(1.16);transition:transform 1.6s cubic-bezier(.2,.7,.2,1) .1s}
+.js .bp.rv.on figure img,.js .fac li.rv.on figure img{transform:none}
+.js .np2-ph img.b.rv,.js .np2-ph img.c.rv{clip-path:inset(0 100% 0 0 round 26px);transition:clip-path 1.15s cubic-bezier(.76,0,.24,1),opacity .6s,transform 1s}
+.js .np2-ph img.b.rv.on,.js .np2-ph img.c.rv.on{clip-path:inset(0 0 0 0 round 26px)}
+.js .np2-ph img.c.rv{transition-delay:.15s}
+.cyl-sec{overflow:hidden;padding-bottom:clamp(56px,8vw,110px)}
+.cyl{--pw:clamp(190px,21vw,330px);position:relative;height:calc(var(--pw)*1.25 + 80px);margin-top:clamp(28px,4vw,56px);perspective:1500px;perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.cyl.grab{cursor:grabbing}
+.cyl-ring{list-style:none;margin:0;padding:0;position:absolute;left:50%;top:40px;width:var(--pw);height:calc(var(--pw)*1.25);margin-left:calc(var(--pw)/-2);transform-style:preserve-3d;will-change:transform}
+.cyl-ring li{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;overflow:hidden;background:#dfe7eb;box-shadow:0 30px 50px -34px rgba(10,11,12,.45)}
+.cyl-ring img{display:block;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.cyl-hint{text-align:center;margin:18px 0 0;font-size:13px;color:var(--mute)}
+@media (max-width:860px){.cyl{--pw:clamp(150px,44vw,220px);perspective:900px}.js .bp.rv figure,.js .fac li.rv figure{clip-path:inset(0 0 100% 0 round 18px)}.js .bp.rv.on figure,.js .fac li.rv.on figure{clip-path:inset(0 0 0 0 round 18px)}}
+@media (prefers-reduced-motion:reduce){.js .bp.rv figure,.js .fac li.rv figure,.js .np2-ph img.rv{clip-path:none!important}.js .bp.rv figure img,.js .fac li.rv figure img{transform:none}.hero h1.h3r,.hero video,.hero .sub{transform:none}}
