@@ -127,9 +127,9 @@ var cur='o1', shownAt=performance.now(), inits={};
   var vo=ss(.72,.95,sm); v1.style.opacity=vo; sh1.style.opacity=vo;
   if(vo>.02&&!playing){var p=v1.play();if(p&&p.catch)p.catch(function(){});playing=true;} else if(vo<=.02&&playing){v1.pause();playing=false;}
   var phf=ss(.6,.66,sm); U.uPh.value=phf; var V=U.uV.value, ms=((V?1.7:2.1)+((V?1.9:2.5)-(V?1.7:2.1))*g1)*U.uS.value*(1+U.uBeat.value*.035*g1), intro=ss(.1,1.6,t);
-  ph.scale.set(ms*(.94+.06*intro),ms*(.94+.06*intro),1); ph.position.set(0,.62,0); phM.opacity=ss(.28,.32,sm)*(1-phf);
-  var hs=(V?1.25:1.5)*U.uS.value, hb=1+U.uBeat.value*.07, hin=ss(2.4,3.3,t); U.uHs.value=hs; U.uHM.value=ss(.08,.3,sm); U.uPv.value=ss(.06,.09,sm)*(1-ss(.29,.33,sm));
-  hP.scale.set(hs*hb*(.3+.7*hin),hs*hb*(.3+.7*hin),1); hMt.opacity=hin*(1-ss(.06,.09,sm)); hP.visible=hMt.opacity>.01; ph.visible=phM.opacity>.01;
+  ph.scale.set(ms*(.94+.06*intro),ms*(.94+.06*intro),1); ph.position.set(0,.62,0); phM.opacity=ss(.08,.3,sm)*(1-phf);
+  var hs=(V?1.25:1.5)*U.uS.value, hb=1+U.uBeat.value*.07, hin=ss(2.4,3.3,t); U.uHs.value=hs; U.uHM.value=1; U.uPv.value=0;
+  hP.scale.set(hs*hb*(.3+.7*hin),hs*hb*(.3+.7*hin),1); hMt.opacity=0; hP.visible=hMt.opacity>.01; ph.visible=phM.opacity>.01;
   rdr.render(scene,cam);
  })(performance.now());
 })();
