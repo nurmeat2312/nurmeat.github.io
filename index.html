@@ -24,7 +24,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=2026.12.09a2">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
+<link rel="stylesheet" href="./style.css?v=2026.12.09b1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "주식회사 널미트", "alternateName": ["널미트", "NURMEAT", "㈜널미트"], "url": "https://nurmeat.com/", "logo": "https://nurmeat.com/favicon-192.png", "email": "nurmeat@naver.com", "telephone": "+82-53-716-7992", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대구광역시", "addressLocality": "달성군", "streetAddress": "화원읍 성천로 5, 달성청년혁신센터 404호"}}</script>
 </head>
 <body>
@@ -53,26 +54,343 @@
 
 <main id="top">
 
-  <section class="hero">
-    <video autoplay muted loop playsinline poster="./assets/photo/hero-poster.jpg">
-      <source src="./assets/video/hero.mp4" type="video/mp4">
-    </video>
-    <div class="wrap in">
-      <div class="copy">
-        <h1 class="h3r" aria-label="Meat Meets Wellness"><span class="ln" aria-hidden="true"><i class="g">M</i><i class="g">E</i><i class="g">A</i><i class="g">T</i></span><span class="ln" aria-hidden="true"><i class="g">M</i><i class="g">E</i><span class="flip"><i class="g">A</i><i class="g">E</i></span><i class="g">T</i><span class="s g">S</span></span><span class="ln w" aria-hidden="true"><i class="wc g">W</i><i class="wc g">E</i><i class="wc g">L</i><i class="wc g">L</i><i class="wc g">N</i><i class="wc g es">E</i><i class="wc g es">S</i><i class="wc g">S</i><i class="wc g">.</i></span></h1>
-        <p class="sub"><b>육류 식품제조 전문기업 ㈜널미트</b></p>
-      </div>
-    </div>
-  </section>
+  <div id="hero3">
+<div id="hy-track">
+ <div id="hy-stage">
+  <canvas id="hy-gl"></canvas>
+  <div class="sy-ov" id="hy-cold"></div>
+  <div class="sy-ov sy-grain"></div>
+  <div class="sy-ov" id="hy-hud"><svg><g id="hy-lines"></g></svg></div>
+  <ul id="hy-list"></ul>
+  <div id="hy-ch"><p class="sy-dim">Supply to</p><p>OEM</p><p>Franchise</p><p>B2B</p><p>B2C</p><p class="sy-ko">공공기관 · 급식</p></div>
+  <div class="sy-bar sy-bot">
+   <div id="hy-st"><p class="sy-no" id="hy-st-no">01 / 07</p><p class="sy-nm" id="hy-st-nm">원료육 입고</p><p class="sy-en" id="hy-st-en">Raw material</p></div>
+   <div class="sy-r"><p id="hy-pc">Scroll 000</p><div class="sy-prog"><span id="hy-pg"></span></div></div>
+  </div>
+  <div id="hy-end"><h1 class="sy-sl">Meat Meets Wellness</h1><p class="sy-ko">고기와 건강이 만나는 지점</p><p class="sy-dim">육류 식품제조 전문기업 ㈜널미트</p></div>
+ </div>
+</div>
+</div>
+<script>
+(function boot(){
+var T=window.THREE; if(!T){setTimeout(boot,60);return;}
+var HERO=true;
+var KOREA=null;
+var stage=document.getElementById('hy-stage'), cv=document.getElementById('hy-gl');
+var W=1,H=1,mob=false,rdr;
+try{ rdr=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'}); }catch(e){ return; }
+rdr.outputEncoding=T.sRGBEncoding; rdr.toneMapping=T.ACESFilmicToneMapping; rdr.toneMappingExposure=1.05;
+var scene=new T.Scene(); scene.fog=new T.FogExp2(0x101a22,0.03);
+function cvs(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function cl(x){return Math.min(1,Math.max(0,x));}
+function ss(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x);}
+function win(a,b,x,f){f=f||.012;return ss(a-f,a+f,x)*(1-ss(b-f,b+f,x));}
+function lp(a,b,t){return a+(b-a)*t;}
+var INK=0xeaf2f7;
+function lineM(c){return new T.LineBasicMaterial({color:c||INK,transparent:true,opacity:0,fog:false});}
+function seg(a,x1,y1,z1,x2,y2,z2){a.push(x1,y1,z1,x2,y2,z2);}
+function poly(a,p,z,closed){for(var i=0;i<p.length-(closed?0:1);i++){var q=p[(i+1)%p.length];seg(a,p[i][0],p[i][1],z,q[0],q[1],z);}}
+function circ(a,cx,cy,r,z,n){n=n||28;for(var i=0;i<n;i++){var t1=i/n*6.2832,t2=(i+1)/n*6.2832;seg(a,cx+Math.cos(t1)*r,cy+Math.sin(t1)*r,z,cx+Math.cos(t2)*r,cy+Math.sin(t2)*r,z);}}
+function wbox(a,cx,cy,cz,w,h,d){var x=w/2,y=h/2,z=d/2,s=[-1,1];
+ s.forEach(function(i){s.forEach(function(j){seg(a,cx-x,cy+i*y,cz+j*z,cx+x,cy+i*y,cz+j*z);seg(a,cx+i*x,cy-y,cz+j*z,cx+i*x,cy+y,cz+j*z);seg(a,cx+i*x,cy+j*y,cz-z,cx+i*x,cy+j*y,cz+z);});});}
+function lines(a,m){var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));return new T.LineSegments(g,m);}
 
-  <!-- LOGO 3D -->
-  <section class="l3" id="l3" aria-label="널미트 슬로건">
-    <canvas id="l3c" aria-hidden="true"></canvas>
-    <div class="l3-tx">
-      <p class="l3-k">MEAT MEETS WELLNESS</p>
-      <h2 class="l3-h">건강과 고기가<br>만나는 지점.</h2>
-    </div>
-  </section>
+(function(){var c=cvs(512,512),x=c.getContext('2d'),g=x.createRadialGradient(256,230,20,256,256,380);
+ g.addColorStop(0,'#2b4152');g.addColorStop(.45,'#16242f');g.addColorStop(1,'#070c11');x.fillStyle=g;x.fillRect(0,0,512,512);
+ var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;scene.background=t;})();
+var cam=new T.PerspectiveCamera(30,1,0.1,80);
+(function(){
+ var es=new T.Scene();
+ es.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:0x3d4c59,side:T.BackSide})));
+ function panel(x,y,z,w,h,i){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i*1.04),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);}
+ panel(0,12,2,12,8,14); panel(-11,3,5,3,12,9); panel(11,1,-4,3,10,7); panel(0,-10,3,16,8,1.2); panel(4,3,12,5,2,6); panel(-5,-2,12,1.2,7,5);
+ var pm=new T.PMREMGenerator(rdr); scene.environment=pm.fromScene(es,0.03).texture; pm.dispose();
+})();
+scene.add(new T.HemisphereLight(0xffffff,0x8090a0,0.9));
+var dl=new T.DirectionalLight(0xffffff,1.2); dl.position.set(2,4,5); scene.add(dl);
+
+function hs(x,y,z){var s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s);}
+function sm(t){return t*t*(3-2*t);}
+function vn(x,y,z){var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
+ function L(a,b,t){return a+(b-a)*t;}
+ return L(L(L(hs(xi,yi,zi),hs(xi+1,yi,zi),xf),L(hs(xi,yi+1,zi),hs(xi+1,yi+1,zi),xf),yf),
+          L(L(hs(xi,yi,zi+1),hs(xi+1,yi,zi+1),xf),L(hs(xi,yi+1,zi+1),hs(xi+1,yi+1,zi+1),xf),yf),zf);}
+
+var root=new T.Group(); scene.add(root);
+var load=new T.Group(); root.add(load);        /* 박스에 담겨 트럭까지 같이 가는 묶음 */
+var ctr=new T.Group(); load.add(ctr);          /* 고기 → 포장 → 얼음 */
+
+/* 1. 원료육 덩이와 썬 조각 (외부 사진을 오려 낸 것) */
+var meatG=new T.Group(); ctr.add(meatG);
+var meatT=new T.Texture(cvs(4,4)); meatT.encoding=T.sRGBEncoding; meatT.wrapS=meatT.wrapT=T.MirroredRepeatWrapping; meatT.repeat.set(2,1); meatT.anisotropy=8;
+(function(){var im=new Image();im.onload=function(){var c=cvs(1024,512);c.getContext('2d').drawImage(im,210,385,470,250,0,0,1024,512);meatT.image=c;meatT.needsUpdate=true;};im.src='./assets/photo/story-raw.jpg';})();
+var meatM=new T.MeshStandardMaterial({map:meatT,color:new T.Color(1.0,.86,.86),roughness:.36,metalness:0,envMapIntensity:.9,emissive:0xffffff,emissiveMap:meatT,emissiveIntensity:.08,fog:false});
+function meatGeo(tidy){var g=new T.SphereGeometry(1,56,36),bp=g.attributes.position,n=new T.Vector3();
+ for(var i=0;i<bp.count;i++){n.fromBufferAttribute(bp,i).normalize();
+  if(!tidy){var a=.78+(vn(n.x*1.3+5,n.y*1.3,n.z*1.3)-.5)*.75+(vn(n.x*3.2,n.y*3.2+2,n.z*3.2)-.5)*.22+(vn(n.x*7,n.y*7,n.z*7+9)-.5)*.07;bp.setXYZ(i,n.x*a*1.45,n.y*a*.98,n.z*a*.8);}
+  else{var bx=1/Math.max(Math.abs(n.x)/1.0,Math.abs(n.y)/.62,Math.abs(n.z)/.3),ex=1/Math.sqrt(n.x*n.x/1.0+n.y*n.y/.38+n.z*n.z/.09),b=ex*.5+bx*.5+(vn(n.x*4,n.y*4,n.z*4)-.5)*.05;bp.setXYZ(i,n.x*b,n.y*b,n.z*b);}}
+ g.computeVertexNormals();return g;}
+var chunk=new T.Mesh(meatGeo(false),meatM); meatG.add(chunk);
+var sliceG=meatGeo(true), pieces=[];
+for(var i=0;i<3;i++){var m=new T.Mesh(sliceG,meatM);m.scale.setScalar(.0001);m.rotation.set(.1,i*.5-.4,i*.15);pieces.push(m);}
+meatG.add(pieces[1]);meatG.add(pieces[2]);
+/* 2. 슬라이서 날 */
+var bladeM=lineM(0xe23a2e), bladeA=[]; poly(bladeA,[[-.62,0],[.62,0],[.62,1.5],[-.62,1.5]],0,true); seg(bladeA,-.62,.06,0,.62,.06,0);
+var blade=lines(bladeA,bladeM); blade.rotation.y=Math.PI/2; meatG.add(blade);
+/* 3. 진공 포장: 조각 하나와 투명 필름 */
+var packG=new T.Group(); ctr.add(packG); packG.add(pieces[0]);
+var bagM=lineM(), bagA=[]; poly(bagA,[[-1.05,-.82],[1.05,-.82],[1.05,.82],[-1.05,.82]],.06,true); seg(bagA,-1.05,.7,.06,1.05,.7,.06); seg(bagA,-1.05,-.7,.06,1.05,-.7,.06);
+packG.add(lines(bagA,bagM));
+var filmM=new T.MeshStandardMaterial({color:0xffffff,roughness:.04,metalness:0,envMapIntensity:1.4,transparent:true,opacity:0,depthWrite:false,fog:false});
+var film=new T.Mesh(new T.PlaneGeometry(2.1,1.64),filmM); film.position.z=-.02; packG.add(film);
+var wrapM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:2.6,transparent:true,opacity:0,depthWrite:false,fog:false});
+var wrap=new T.Mesh(sliceG,wrapM); wrap.scale.set(1.05,1.07,1.18); pieces[0].add(wrap);
+
+/* 4. 수비드 수조 */
+var tankG=new T.Group(); root.add(tankG);
+var tankM=lineM(), tankA=[]; wbox(tankA,0,0,0,3.0,2.5,1.5); seg(tankA,-1.5,.95,.75,1.5,.95,.75); seg(tankA,-1.5,.95,-.75,1.5,.95,-.75); seg(tankA,-1.5,.95,-.75,-1.5,.95,.75); seg(tankA,1.5,.95,-.75,1.5,.95,.75);
+tankG.add(lines(tankA,tankM));
+var waterM=new T.MeshBasicMaterial({color:0x5f9cc2,transparent:true,opacity:0,depthWrite:false,fog:false});
+var water=new T.Mesh(new T.BoxGeometry(3.0,2.2,1.5),waterM); water.position.y=-.15; tankG.add(water);
+var ringT=(function(){var c=cvs(64,64),x=c.getContext('2d');x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=3;x.beginPath();x.arc(32,32,26,0,6.3);x.stroke();
+ x.fillStyle='rgba(255,255,255,.18)';x.fill();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(22,22,4,0,6.3);x.fill();return new T.CanvasTexture(c);})();
+var BN=110,bbg=new T.BufferGeometry(),bb=new Float32Array(BN*3),bv=[];
+for(var i=0;i<BN;i++){bb[i*3]=(Math.random()-.5)*2.8;if(Math.abs(bb[i*3])<.75)bb[i*3]+=bb[i*3]<0?-.75:.75;bb[i*3+1]=-1.2+Math.random()*2.1;bb[i*3+2]=(Math.random()-.5)*1.3;bv.push(.4+Math.random()*.7,Math.random()*6.28);}
+bbg.setAttribute('position',new T.BufferAttribute(bb,3));
+var bubM=new T.PointsMaterial({map:ringT,color:0xffffff,size:0.13,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false});
+tankG.add(new T.Points(bbg,bubM));
+
+/* 5. 얼음 */
+var ig=new T.BoxGeometry(2.7,2.6,1.7,6,6,4), ip=ig.attributes.position;
+(function(){var v=new T.Vector3(),n=new T.Vector3();
+ for(var i=0;i<ip.count;i++){v.fromBufferAttribute(ip,i);n.copy(v).normalize();v.lerp(n.clone().multiplyScalar(1.62),0.2);
+  var d=(vn(v.x*1.1+3,v.y*1.1,v.z*1.1)-.5)*0.5+(vn(v.x*2.7,v.y*2.7+7,v.z*2.7)-.5)*0.2;v.addScaledVector(n,d);ip.setXYZ(i,v.x,v.y,v.z);}
+ ig.computeVertexNormals();})();
+var rough=(function(){var c=cvs(256,256),x=c.getContext('2d'),im=x.createImageData(256,256),p=im.data;
+ for(var y=0;y<256;y++)for(var X=0;X<256;X++){var k=vn(X/38,y/38,1.3)*.65+vn(X/9,y/9,4.1)*.35;k=Math.pow(k,2.2);var g=30+k*230;var o=(y*256+X)*4;p[o]=p[o+1]=p[o+2]=g;p[o+3]=255;}
+ x.putImageData(im,0,0);var t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;})();
+var iceM=new T.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:2.2,ior:1.31,roughness:0.28,fog:false,roughnessMap:rough,bumpMap:rough,bumpScale:0.01,metalness:0,
+ clearcoat:1,clearcoatRoughness:0.12,attenuationColor:new T.Color(0x8fc4e6),attenuationDistance:3.4,envMapIntensity:2.3,flatShading:true});
+var ice=new T.Mesh(ig,iceM); ctr.add(ice);
+var edges=new T.LineSegments(new T.EdgesGeometry(ig,14),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.42,fog:false})); ctr.add(edges);
+
+/* 6. 박스 */
+var logoT=new T.TextureLoader().load('./assets/img/logo.png'); logoT.encoding=T.sRGBEncoding;
+var boxM=lineM(), boxA=[]; wbox(boxA,0,0,0,1.6,1.1,1.2); seg(boxA,-.8,.55,0,.8,.55,0);
+var boxL=lines(boxA,boxM); load.add(boxL);
+var boxLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,fog:false});
+var boxLogo=new T.Mesh(new T.PlaneGeometry(.62,.62*128/198),boxLogoM); boxLogo.position.set(0,-.05,.605); load.add(boxLogo);
+var wrapM2=null;
+var cubeM=new T.MeshStandardMaterial({color:0xe6f1f7,roughness:.12,metalness:0,envMapIntensity:1.6,flatShading:true,transparent:true,opacity:0,fog:false});
+var SLOT=[[-.38,-.3,.29],[.38,-.3,.29],[-.38,-.3,-.29],[.38,-.3,-.29]], clones=[];
+for(var i=1;i<4;i++){var m=new T.Mesh(sliceG,meatM);m.scale.setScalar(.32);m.position.set(SLOT[i][0],SLOT[i][1],SLOT[i][2]);m.rotation.set(-1.5708,0,i*.2);
+ var w=new T.Mesh(sliceG,wrapM2=wrapM2||new T.MeshPhysicalMaterial({color:0xeaf4ff,roughness:.45,clearcoat:1,envMapIntensity:2,transparent:true,opacity:.6,depthWrite:false,fog:false}));w.scale.set(1.05,1.07,1.18);m.add(w);load.add(m);clones.push(m);}
+var kraft=new T.MeshStandardMaterial({color:0x9c6b3a,roughness:.92,metalness:0,envMapIntensity:.35,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
+var kraftIn=new T.MeshStandardMaterial({color:0x6e4a28,roughness:.95,envMapIntensity:.2,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
+var hidden=new T.MeshBasicMaterial({visible:false});
+var boxBody=new T.Mesh(new T.BoxGeometry(1.6,1.1,1.2),[kraft,kraft,hidden,kraftIn,kraft,kraft]); load.add(boxBody);
+var flaps=[];
+[1,-1].forEach(function(sgn){var g=new T.PlaneGeometry(1.6,.6);g.translate(0,.3,0);var f=new T.Mesh(g,kraft);var piv=new T.Group();piv.position.set(0,.55,sgn*.6);piv.add(f);piv.userData.s=sgn;load.add(piv);flaps.push(piv);});
+var sflaps=[];[1,-1].forEach(function(sgn){var g=new T.PlaneGeometry(1.2,.5);g.translate(0,.25,0);var f=new T.Mesh(g,kraft);var inner=new T.Group();inner.add(f);var piv=new T.Group();piv.position.set(sgn*.8,.55,0);piv.rotation.y=sgn*1.5708;piv.add(inner);load.add(piv);sflaps.push(piv);piv.userData.inner=inner;});
+var tape=new T.Mesh(new T.PlaneGeometry(1.62,.14),new T.MeshStandardMaterial({color:0xe4d6b4,roughness:.4,transparent:true,opacity:0,fog:false})); tape.rotation.x=-1.5708; tape.position.y=.562; load.add(tape);
+
+/* 7. 트럭 */
+var truckG=new T.Group(); root.add(truckG);
+var truckM=lineM(), tA=[], Z=.5;
+wbox(tA,-.6,.28,0,2.7,1.56,1.04);
+var cab=[[.8,-.5],[.8,.55],[1.32,.55],[1.74,.04],[2.02,-.04],[2.02,-.5]], wdw=[[.92,.08],[.92,.44],[1.27,.44],[1.56,.08]];
+[-Z,Z].forEach(function(z){poly(tA,cab,z,true);poly(tA,wdw,z,true);seg(tA,-1.95,-.56,z,2.02,-.56,z);
+ circ(tA,-1.2,-.66,.27,z);circ(tA,-1.2,-.66,.1,z,14);circ(tA,1.38,-.66,.27,z);circ(tA,1.38,-.66,.1,z,14);});
+cab.forEach(function(p){seg(tA,p[0],p[1],-Z,p[0],p[1],Z);});
+seg(tA,-1.95,-.5,0,-1.95,1.06,0); seg(tA,-1.95,-.56,-Z,-1.95,-.56,Z);
+truckG.add(lines(tA,truckM)); truckG.rotation.y=-.5;
+var trLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,fog:false});
+var trLogo=new T.Mesh(new T.PlaneGeometry(1.15,1.15*128/198),trLogoM); trLogo.position.set(-.6,.3,.53); truckG.add(trLogo);
+var facG=new T.Group(); root.add(facG); var facM=lineM(), fA=[];
+wbox(fA,0,.95,0,5.4,1.9,1.7); seg(fA,-2.7,2.45,0,2.7,2.45,0);
+[-2.7,2.7].forEach(function(x){seg(fA,x,1.9,-.85,x,2.45,0);seg(fA,x,1.9,.85,x,2.45,0);});
+poly(fA,[[.5,0],[.5,1.3],[2.0,1.3],[2.0,0]],.85,false); for(var i=1;i<6;i++)seg(fA,.5,i*.216,.85,2.0,i*.216,.85);
+poly(fA,[[-2.25,0],[-2.25,.7],[-1.9,.7],[-1.9,0]],.85,false); seg(fA,-4,0,.85,4,0,.85);
+facG.add(lines(fA,facM)); facG.rotation.y=-.5;
+var facFill=new T.MeshBasicMaterial({color:0x122230,transparent:true,opacity:0,fog:false});
+var fb=new T.Mesh(new T.BoxGeometry(5.38,1.88,1.68),facFill); fb.position.y=.95; facG.add(fb);
+var fr=new T.Mesh(new T.CylinderGeometry(1,1,5.38,3),facFill); fr.rotation.z=1.5708; fr.scale.set(.55/1.5,1,1.68/1.732); fr.position.y=2.083; facG.add(fr);
+var dockM=new T.MeshBasicMaterial({color:0x2a4558,transparent:true,opacity:0,fog:false}); var dock=new T.Mesh(new T.PlaneGeometry(1.5,1.3),dockM); dock.position.set(1.25,.65,.845); facG.add(dock);
+var facLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,fog:false}); var facLogo=new T.Mesh(new T.PlaneGeometry(1.5,1.5*128/198),facLogoM); facLogo.position.set(-.75,1.05,.87); facG.add(facLogo);
+var CARGO=new T.Vector3(.36,-.28,.24);
+var kraft2=new T.MeshStandardMaterial({color:0x9c6b3a,roughness:.92,envMapIntensity:.35,fog:false}), fbG=new T.BoxGeometry(.6,.41,.45), fbE=new T.EdgesGeometry(fbG), fbEM=new T.LineBasicMaterial({color:0x3a2613,transparent:true,opacity:.7,fog:false}), fbLG=new T.PlaneGeometry(.26,.26*128/198), fbLM=new T.MeshBasicMaterial({map:logoT,alphaTest:.4,fog:false}), fills=[];
+for(var iy=0;iy<3;iy++)for(var ix=0;ix<4;ix++)for(var iz=0;iz<2;iz++){if(!ix&&!iy&&!iz)continue;var m=new T.Mesh(fbG,kraft2);m.add(new T.LineSegments(fbE,fbEM));var lg2=new T.Mesh(fbLG,fbLM);lg2.position.set(0,-.02,.228);m.add(lg2);m.position.set(.36-ix*.64,-.28+iy*.44,.24-iz*.48);m.scale.setScalar(.0001);m.visible=false;truckG.add(m);fills.push(m);}
+
+/* 지도와 경로 */
+var mapG=new T.Group(); root.add(mapG);
+var mapM=lineM(), routeM=lineM(), DG=new T.Vector3(), dests=[], routeG=null;
+var dotM=new T.MeshBasicMaterial({color:INK,transparent:true,opacity:0,fog:false}), dots=[];
+if(KOREA){(function(){
+ var k=3.9/KOREA.h, pts=[], tk=KOREA.d.match(/[MLZ]|-?[\d.]+/g), cx=0,cy=0,sx=0,sy=0,i=0;
+ function P(x,y){return [(x-KOREA.w/2)*k,-(y-KOREA.h/2)*k];}
+ function S(nx,ny){var a=P(cx,cy),b=P(nx,ny);pts.push(a[0],a[1],0,b[0],b[1],0);cx=nx;cy=ny;}
+ while(i<tk.length){var c=tk[i++]; if(c==='M'){cx=+tk[i++];cy=+tk[i++];sx=cx;sy=cy;} else if(c==='L'){S(+tk[i++],+tk[i++]);} else if(c==='Z'){S(sx,sy);} else {S(+c,+tk[i++]);}}
+ mapG.add(lines(pts,mapM));
+ var d=P(KOREA.cs['대구'][0],KOREA.cs['대구'][1]);DG.set(d[0],d[1],0);
+ for(var nm in KOREA.cs){if(nm==='대구')continue;var q=P(KOREA.cs[nm][0],KOREA.cs[nm][1]);dests.push(new T.Vector3(q[0],q[1],0));
+  var m=new T.Mesh(new T.PlaneGeometry(.07,.07),dotM);mapG.add(m);dots.push(m);}
+ routeG=new T.BufferGeometry();routeG.setAttribute('position',new T.BufferAttribute(new Float32Array(dests.length*6),3));mapG.add(new T.LineSegments(routeG,routeM));
+})();}
+
+/* 안개, 눈 입자 */
+var softT=(function(){var c=cvs(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c);})();
+var mist=[];
+for(var i=0;i<10;i++){var m=new T.Sprite(new T.SpriteMaterial({map:softT,color:0x9fc0d6,transparent:true,opacity:0.05+Math.random()*0.06,depthWrite:false,fog:false}));
+ var s=5+Math.random()*6;m.scale.set(s*1.6,s,1);m.position.set((Math.random()-.5)*14,-3.2-Math.random()*2.5,(Math.random()-.5)*5-2);
+ m.userData={x:m.position.x,sp:.05+Math.random()*.12,ph:Math.random()*6.28,o:m.material.opacity};scene.add(m);mist.push(m);}
+var SN=1400, sg=new T.BufferGeometry(), sp0=new Float32Array(SN*3), sv=[];
+for(var i=0;i<SN;i++){sp0[i*3]=(Math.random()-.5)*16;sp0[i*3+1]=(Math.random()-.5)*12;sp0[i*3+2]=(Math.random()-.5)*12-1;sv.push(.08+Math.random()*.22,Math.random()*6.28);}
+sg.setAttribute('position',new T.BufferAttribute(sp0,3));
+var snowM=new T.PointsMaterial({map:softT,color:0xffffff,size:0.055,sizeAttenuation:true,transparent:true,opacity:.2,depthWrite:false});
+scene.add(new T.Points(sg,snowM));
+
+/* 8. 로고 입자 */
+var logoPts=null, logoU={uT:{value:0},uTime:{value:0},uPx:{value:1}};
+(function(){var im=new Image();im.onload=function(){
+ var w=im.naturalWidth*3,h=im.naturalHeight*3,c=cvs(w,h),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);
+ var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
+ var tg=[],st=[],col=[],rnd=[],sc=3.9/w;
+ for(var y=0;y<h;y++)for(var X=0;X<w;X++){var o=(y*w+X)*4;if(d[o+3]<140)continue;
+  tg.push((X+Math.random()-w/2)*sc,.25-(y+Math.random()-h/2)*sc,(Math.random()-.5)*.06);
+  var a=Math.random()*6.283,r=1.5+Math.random()*7;st.push(Math.cos(a)*r,Math.sin(a)*r*.7,(Math.random()-.5)*7);
+  col.push(d[o]/255,d[o+1]/255,d[o+2]/255);rnd.push(Math.random());}
+ var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(tg,3));g.setAttribute('aS',new T.Float32BufferAttribute(st,3));
+ g.setAttribute('aC',new T.Float32BufferAttribute(col,3));g.setAttribute('aR',new T.Float32BufferAttribute(rnd,1));
+ var m=new T.ShaderMaterial({uniforms:logoU,transparent:true,depthWrite:false,
+  vertexShader:'attribute vec3 aS;attribute vec3 aC;attribute float aR;uniform float uT;uniform float uTime;uniform float uPx;varying vec3 vC;varying float vA;'+
+   'void main(){float t=clamp((uT-aR*.45)/.55,0.,1.);t=t*t*(3.-2.*t);'+
+   'vec3 s=aS+vec3(sin(uTime*.3+aR*40.),cos(uTime*.23+aR*31.),0.)*.5;vec3 p=mix(s,position,t);p.x+=sin(uTime*.9+aR*50.)*.008*t;p.y+=cos(uTime*.8+aR*70.)*.008*t;'+
+   'vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*mix(.05,.046,t)*(300./-mv.z);vec3 c=aC;float l=dot(c,vec3(.33));c=clamp(mix(vec3(l),c,1.35),0.,1.);vC=mix(vec3(1.),c,t);vA=mix(.6,1.,t)*clamp(uT*6.,0.,1.);}',
+  fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.4,d);if(a<.01)discard;gl_FragColor=vec4(vC,a*vA);}'});
+ logoPts=new T.Points(g,m);logoPts.frustumCulled=false;scene.add(logoPts);};im.src='./assets/img/logo.png';})();
+
+/* 단계와 이름표 */
+var ST=[['원료육 입고','Raw material',0],['슬라이스','Slicing',.12],['진공 포장','Vacuum pack',.255],['맞춤 가공','Custom processing',.4],['급속 냉각','Rapid cooling',.5],['박스 포장','Boxing',.6],['출하 · 배송','Delivery',.715]];
+var list=document.getElementById('hy-list');
+ST.forEach(function(s){var li=document.createElement('li');li.textContent=s[0];list.appendChild(li);});
+var lis=list.children, stEl=document.getElementById('hy-st'), stNo=document.getElementById('hy-st-no'), stNm=document.getElementById('hy-st-nm'), stEn=document.getElementById('hy-st-en'), cur=-1;
+var aBlade=new T.Vector3(), aTruck=new T.Vector3(), aDG=new T.Vector3(), aFac=new T.Vector3();
+var TG=[
+ [0,.09,[.9,.6,.8],[140,-80],0,'RAW_01','원료육'],
+ [0,.09,[-.95,-.6,.8],[-150,104],1,'FROZEN','냉동 입고',1],
+ [.155,.25,aBlade,[120,-70],0,'SLICER','일정 두께 절단'],
+ [.27,.385,[.84,.66,.1],[130,-80],0,'VACUUM PACK','진공 포장'],
+ [.52,.595,[-.84,-.66,.1],[-150,104],1,'RAPID FREEZE','급속 냉동'],
+ [.54,.595,[.84,-.66,.1],[170,70],0,'HACCP','자체 공장 생산',1],
+ [.42,.49,[1.35,1.0,.68],[110,-70],0,'SOUS VIDE','수비드 등 맞춤 가공'],
+ [.62,.71,[.8,.2,.6],[150,-40],0,'BOX','박스 포장'],
+ [.735,.82,aTruck,[120,-110],0,'NURMEAT TRUCK','냉동 탑차'],
+ [.735,.82,aFac,[-60,-90],0,'NURMEAT FACTORY','대구 자체 공장',1],
+ [.84,.92,aDG,[130,60],0,'FROM DAEGU','전국 배송']];
+var hud=document.getElementById('hy-hud'), svgL=document.getElementById('hy-lines'), NS='http://www.w3.org/2000/svg', tags=[];
+TG.forEach(function(g){var el=document.createElement('div');el.className='sy-tag';el.innerHTML='<b></b><span class="sy-ko"></span>';el.firstChild.textContent=g[5];el.lastChild.textContent=g[6];
+ el.style.opacity=0;hud.appendChild(el);var l=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',2.5);svgL.appendChild(l);svgL.appendChild(c);
+ tags.push({a:g[0],b:g[1],p:g[2].isVector3?g[2]:new T.Vector3(g[2][0],g[2][1],g[2][2]),dyn:!!g[2].isVector3,o:g[3],r:g[4],el:el,l:l,c:c,hm:g[7]});});
+var coldEl=document.getElementById('hy-cold'), chEl=document.getElementById('hy-ch'), endEl=document.getElementById('hy-end'), pc=document.getElementById('hy-pc'), pg=document.getElementById('hy-pg');
+
+function size(){W=stage.clientWidth;H=stage.clientHeight;mob=W<700;
+ rdr.setPixelRatio(Math.min(window.devicePixelRatio||1,mob?1.5:1.75));rdr.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();logoU.uPx.value=rdr.getPixelRatio()*H/800;}
+window.addEventListener('resize',size);size();
+var mx=0,my=0,tx=0,ty=0;
+window.addEventListener('pointermove',function(e){tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2;},{passive:true});
+var track=document.getElementById('hy-track'),sp=0,spS=0;
+function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight;sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
+window.addEventListener('scroll',rd,{passive:true});rd();spS=sp;
+var q=new T.Vector3(),v1=new T.Vector3(),t0=performance.now(),vis=true;
+if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(stage);
+function scr(v){q.copy(v).project(cam);return [(q.x*.5+.5)*W,(-q.y*.5+.5)*H];}
+var CUT0=.15, CUT1=.245;
+
+function frame(now){
+ requestAnimationFrame(frame); if(!vis) return;
+ var t=(now-t0)/1000, s;
+ spS+=(sp-spS)*.08; mx+=(tx-mx)*.05; my+=(ty-my)*.05; s=spS;
+ var pk=ss(.255,.31,s), tankIn=ss(.395,.42,s)*(1-ss(.485,.51,s)), frz=1-ss(.095,.14,s), chill=ss(.51,.56,s), vac=ss(.305,.345,s), bx=ss(.6,.66,s),
+     trIn=ss(.7,.74,s), tr=ss(.73,.78,s), fillP=cl((s-.782)/.036), dv=ss(.825,.872,s), rt=ss(.86,.915,s), lg=ss(.925,.955,s), gather=ss(.925,1,s), out=1-lg;
+ var yo=mob?.35:.05, tsc=mob?.62:1; root.position.y=yo;
+ var base=mob?(cam.aspect<.6?12.6:11):8.2;
+ cam.position.set(mx*.25,-my*.15,base-frz*.5-chill*.5+bx*.5);cam.lookAt(0,-gather*.15,0);
+
+ /* 덩이(얼음 속) → 얼음이 걷히고 슬라이스 → 진공 포장 */
+ var mv=ss(.11,.15,s), sl=cl((s-.15)/.095), gone=1-pk, act=-1, ac=0;
+ chunk.position.set(lp(0,mob?-.5:-1.0,mv),-.02,0); chunk.scale.setScalar(Math.max(lp(.64,mob?.5:.72,mv)*gone,.0001)); chunk.visible=gone>.01;
+ for(var k=0;k<3;k++){var c=cl(sl*3-k), e=ss(.45,1,c), m=pieces[k], tx2=(mob?.85:1.6)-k*(mob?.32:.5), sc=(mob?.36:.5)*e;
+  if(c>0&&c<1){act=k;ac=c;}
+  if(k===0){m.position.set(lp(lp(.3,tx2,e),0,pk),0,.04);m.scale.setScalar(Math.max(lp(sc,.74,pk),.0001));}
+  else{m.position.set(lp(.3,tx2,e),0,.05*k);m.scale.setScalar(Math.max(sc*gone,.0001));m.visible=sc*gone>.01;}}
+ var bo=act>=0?1:0; bladeM.opacity+=(bo-bladeM.opacity)*.25; blade.visible=bladeM.opacity>.02;
+ blade.position.set(mob?.1:.2,-.75+1.3*(1-Math.sin(Math.min(ac/.5,1)*1.5708)*(ac<.5?1:1-ss(.5,.9,ac))),.2);
+ aBlade.set(blade.position.x,blade.position.y+1.5+yo,.6);
+ bagM.opacity=pk*.6; filmM.opacity=pk*.07; wrapM.opacity=pk*(.3+chill*.42); wrapM.roughness=.05+chill*.5; wrapM.color.setRGB(1-chill*.12,1-chill*.04,1); wrap.visible=pk>.01; var ve=vac*vac*vac; wrap.scale.set(lp(1.5,1.05,ve),lp(1.75,1.07,ve),lp(2.8,1.18,ve)); wrapM.opacity=pk*(lp(.16,.3,ve)+chill*.42); packG.children[1].scale.setScalar(lp(1.0,.8,ve)); film.scale.setScalar(lp(1.0,.8,ve)); film.visible=pk>.01; 
+ tankG.visible=tankIn>.01; tankG.scale.setScalar(mob?.74:.9); tankM.opacity=tankIn*.8; waterM.opacity=tankIn*.22; bubM.opacity=tankIn*.9;
+ if(tankIn>.01){var ba=bbg.attributes.position.array;for(var i=0;i<BN;i++){var j=i*3;ba[j+1]+=bv[i*2]*.02;ba[j]+=Math.sin(t*2+bv[i*2+1])*.002;if(ba[j+1]>.92)ba[j+1]=-1.2;}bbg.attributes.position.needsUpdate=true;}
+ var gi=frz; if(chill>0&&frz<.01){var cg=chill*(1+.15*Math.sin(chill*3.1416)); ice.scale.set(.8*cg,.64*cg,.46*cg); edges.scale.copy(ice.scale); ice.visible=edges.visible=true;} else { ice.scale.setScalar(Math.max(gi,.0001)); edges.scale.copy(ice.scale); ice.visible=edges.visible=frz>.01;}
+
+ /* 박스에 담기 */
+ var still=1-bx;
+ ctr.rotation.y=((Math.sin(t*.22)*.25+mx*.42)*(1-.75*win(.13,.25,s,.02))*(1-tankIn*.7)+6.2832*ss(.25,.315,s))*still; ctr.rotation.x=(Math.sin(t*.17+1)*.08+my*.2)*still*(1-tankIn*.7)-1.5708*bx;
+ ctr.scale.setScalar(lp(1,.43,bx)); ctr.position.set(SLOT[0][0]*bx,Math.sin(t*.5)*.06*still+lp(0,SLOT[0][1],bx)+Math.sin(bx*3.1416)*.9,SLOT[0][2]*bx);
+ var fl=ss(.672,.705,s), fl0=ss(.66,.685,s); boxM.opacity=bx*.5*out; boxLogoM.opacity=ss(.5,1,bx)*out; tape.position.y=.565; kraft.opacity=kraftIn.opacity=ss(0,.5,bx); tape.material.opacity=ss(.7,1,fl); boxL.visible=boxLogo.visible=boxBody.visible=tape.visible=bx>.01; bagM.opacity*=(1-bx); filmM.opacity*=(1-bx);
+ ctr.visible=fl<=.97; for(var i=0;i<clones.length;i++)clones[i].visible=bx>.3&&fl<=.97;
+ for(var i=0;i<2;i++){flaps[i].visible=bx>.01;flaps[i].rotation.x=flaps[i].userData.s*lp(2.05,-1.5708,fl);sflaps[i].visible=bx>.01;sflaps[i].userData.inner.rotation.x=lp(2.05,-1.5708,fl0);}
+ for(var i=0;i<clones.length;i++)clones[i].visible=bx>.3;
+
+ /* 트럭과 지도 */
+ var tS=lp(1,.085,dv)*tsc*out;
+ truckG.visible=trIn>.01&&out>.01; truckM.opacity=trIn*.9; trLogoM.opacity=ss(.3,1,trIn)*(1-ss(0,.4,fillP)*.85);
+ truckG.scale.setScalar(Math.max(tS,.0001));
+ truckG.position.set(lp(lp(-9,.35*tsc,ss(.7,.765,s)),DG.x,dv),lp(-.1,DG.y,dv),lp(0,.05,dv));
+ truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv);
+ truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
+ load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
+ load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);
+ load.scale.setScalar(Math.max(lp(1,.385*tS,tr)*out,.0001));
+ for(var i=0;i<fills.length;i++){var f=cl(fillP*fills.length*1.08-i), m=fills[i];m.visible=f>0;m.scale.setScalar(Math.max(f<1?f*(1+.35*Math.sin(f*3.1416)):1,.0001));} load.visible=out>.01;
+ var fo=trIn*(1-dv)*out; facG.visible=fo>.01; facM.opacity=fo*.8; facFill.opacity=fo*.95; dockM.opacity=fo*.9; facLogoM.opacity=fo; facG.scale.setScalar(tsc*1.05); facG.position.set(-3.4*tsc,-1.3*tsc,-5.5); aFac.set(-2.0,2.2,.85); facG.updateMatrixWorld(); facG.localToWorld(aFac);
+ aTruck.set(.2,.95,.4); truckG.localToWorld(aTruck);
+ var mo=dv*out; mapG.visible=mo>.01; mapM.opacity=mo*.8; routeM.opacity=mo*.55; dotM.opacity=mo;
+ if(routeG){var ra=routeG.attributes.position.array;
+  for(var i=0;i<dests.length;i++){var e=ss(i*.012,.6+i*.012,rt*1.1);var d=dots[i];d.position.lerpVectors(DG,dests[i],e);d.position.z=.01;
+   ra[i*6]=DG.x;ra[i*6+1]=DG.y;ra[i*6+2]=0;ra[i*6+3]=d.position.x;ra[i*6+4]=d.position.y;ra[i*6+5]=0;}
+  routeG.attributes.position.needsUpdate=true;}
+ aDG.set(DG.x,DG.y+yo,0);
+
+ /* 분위기 */
+ var cold=Math.max(frz*.8,chill)*(1-ss(.78,.84,s)*.5); snowM.opacity=.16+cold*.69;
+ for(var i=0;i<mist.length;i++){var m=mist[i],u=m.userData;m.position.x=u.x+Math.sin(t*u.sp+u.ph)*1.6;m.material.opacity=u.o*(.4+cold*.9);}
+ var wind=win(.505,.6,s,.02)*.09; coldEl.style.opacity=win(.505,.6,s,.02); snowM.size=.055+wind*.5;
+ var a=sg.attributes.position.array;
+ for(var i=0;i<SN;i++){var j=i*3;a[j+1]-=sv[i*2]*.016;a[j]+=Math.sin(t*.4+sv[i*2+1])*.0016+wind*(.4+sv[i*2]*3);if(a[j+1]<-6)a[j+1]+=12;if(a[j]>8)a[j]-=16;}
+ sg.attributes.position.needsUpdate=true;
+ logoU.uT.value=gather; logoU.uTime.value=t;
+ if(logoPts&&mob){logoPts.scale.setScalar(Math.min(1,cam.aspect*1.75));}
+
+ rdr.render(scene,cam);
+
+ var idx=0; for(var i=0;i<ST.length;i++) if(s>=ST[i][2]) idx=i;
+ if(idx!==cur){cur=idx;stNo.textContent='0'+(idx+1)+' / 07';stNm.textContent=ST[idx][0];stEn.textContent=ST[idx][1];for(var i=0;i<lis.length;i++)lis[i].className=i===idx?'on':'';}
+ stEl.style.opacity=out; list.style.opacity=out;
+ for(var i=0;i<tags.length;i++){var g=tags[i],o=(mob&&g.hm)?0:win(g.a,g.b,s);
+  g.el.style.opacity=o;g.l.style.opacity=g.c.style.opacity=o; if(o<.01) continue;
+  if(g.dyn) v1.copy(g.p); else v1.set(g.p.x,g.p.y+yo,g.p.z);
+  var A=scr(v1), ox=g.o[0]*(mob?.3:1), oy=g.o[1]*(mob?1.2:1), bw=g.el.offsetWidth, bh=g.el.offsetHeight;
+  var lx=A[0]+ox, ly=A[1]+oy, bxx=g.r?lx-bw:lx, by=ly-bh*.5;
+  bxx=Math.min(W-bw-14,Math.max(14,bxx)); by=Math.min(H-bh-130,Math.max(70,by));
+  g.el.style.transform='translate('+bxx.toFixed(1)+'px,'+by.toFixed(1)+'px)';
+  var ex=mob?bxx+bw*.5:(g.r?bxx+bw:bxx), ey=by+(oy<0?bh+4:-4);
+  g.l.setAttribute('x1',A[0]);g.l.setAttribute('y1',A[1]);g.l.setAttribute('x2',ex);g.l.setAttribute('y2',ey);g.c.setAttribute('cx',A[0]);g.c.setAttribute('cy',A[1]);}
+ endEl.style.opacity=ss(.955,.99,s); chEl.style.opacity=win(.855,.925,s,.015);
+ pg.style.transform='scaleX('+s.toFixed(3)+')';var pv=Math.round(s*100);pc.textContent='Scroll '+(pv<10?'00':pv<100?'0':'')+pv;
+}
+requestAnimationFrame(frame);
+})();
+</script>
 
   <!-- COMPANY -->
   <section class="sec w2" id="company">
@@ -109,11 +427,348 @@
   </section>
 
   <!-- TECHNOLOGY -->
+  <div id="story">
+<div id="sy-track">
+ <div id="sy-stage">
+  <canvas id="sy-gl"></canvas>
+  <div class="sy-ov" id="sy-cold"></div>
+  <div class="sy-ov sy-grain"></div>
+  <div class="sy-ov" id="sy-hud"><svg><g id="sy-lines"></g></svg></div>
+  <ul id="sy-list"></ul>
+  <div id="sy-ch"><p class="sy-dim">Supply to</p><p>OEM</p><p>Franchise</p><p>B2B</p><p>B2C</p><p class="sy-ko">공공기관 · 급식</p></div>
+  <div class="sy-bar sy-bot">
+   <div id="sy-st"><p class="sy-no" id="sy-st-no">01 / 07</p><p class="sy-nm" id="sy-st-nm">원료육 입고</p><p class="sy-en" id="sy-st-en">Raw material</p></div>
+   <div class="sy-r"><p id="sy-pc">Scroll 000</p><div class="sy-prog"><span id="sy-pg"></span></div></div>
+  </div>
+  <div id="sy-end"><p class="sy-sl">Meat Meets Wellness</p><p class="sy-ko">고기와 건강이 만나는 지점</p></div>
+ </div>
+</div>
+</div>
+<script>
+(function boot(){
+var T=window.THREE; if(!T){setTimeout(boot,60);return;}
+var HERO=false;
+var KOREA={"d":"M368.9 32.4L377.2 50.2L394.4 89.0L400.2 98.6L429.8 137.4L436.0 146.4L440.1 153.8L444.9 166.7L452.1 177.3L455.9 184.1L462.8 195.0L470.7 215.6L469.6 219.7L469.6 225.7L474.4 251.0L471.7 264.6L470.3 274.3L471.7 294.1L466.9 301.8L466.5 320.4L468.3 322.4L470.3 330.1L469.6 333.5L466.2 335.7L469.3 340.9L475.5 341.1L484.1 333.7L485.8 340.3L480.3 352.4L477.2 372.0L472.0 385.1L474.1 389.5L473.1 399.7L468.9 404.4L466.5 397.7L465.9 399.9L466.9 404.0L464.5 406.0L464.1 410.0L462.8 415.0L464.1 418.4L457.6 423.0L454.5 426.8L453.8 430.3L451.4 436.5L448.0 441.9L444.2 441.9L441.1 442.5L441.8 446.7L437.7 447.9L433.2 448.7L430.8 453.7L429.4 452.5L428.7 454.1L426.3 455.1L425.3 449.3L425.6 444.1L420.5 450.7L419.8 445.9L416.0 450.3L408.8 447.1L404.7 449.9L400.9 448.9L399.9 443.7L397.5 445.3L393.0 443.3L393.0 438.3L390.6 435.9L390.6 441.7L392.3 447.3L393.7 452.1L396.4 452.9L392.7 453.7L391.3 452.1L389.6 449.9L379.9 448.5L379.9 451.3L371.3 454.5L369.6 458.6L380.6 454.3L381.7 459.0L377.9 461.6L374.1 462.2L376.2 464.2L376.2 468.2L377.2 473.6L379.2 473.2L373.4 479.4L372.7 477.4L367.9 475.8L365.2 472.4L366.2 466.4L360.7 471.2L355.5 467.6L353.8 471.4L347.3 473.0L345.6 469.6L343.8 469.2L339.4 468.2L339.4 465.4L339.4 454.7L340.8 451.9L338.0 454.5L335.9 460.4L329.8 462.6L327.0 457.8L323.6 466.4L319.1 466.0L316.4 465.6L310.9 465.2L309.1 463.4L307.1 462.2L306.7 466.4L301.9 471.2L296.8 467.2L293.7 470.4L296.1 477.2L300.2 482.0L305.4 478.8L310.9 479.0L312.2 482.0L309.5 492.5L301.2 491.9L298.8 495.5L299.2 497.3L299.9 505.3L295.0 502.7L291.6 497.5L294.4 490.1L291.6 483.7L290.2 483.3L289.9 481.6L288.5 476.8L289.2 474.4L287.8 473.0L285.8 478.0L284.4 479.2L275.1 480.6L277.2 483.1L275.1 485.7L273.7 489.3L277.2 490.1L276.1 490.9L283.0 500.1L282.7 502.9L286.5 506.1L284.7 510.2L277.5 507.7L273.4 508.1L271.7 510.4L275.1 513.6L276.1 518.6L270.0 522.2L268.9 525.8L260.0 513.6L255.5 517.2L252.8 516.8L250.4 512.6L253.8 509.8L257.6 503.7L258.6 506.9L262.1 509.3L263.1 502.5L261.7 499.1L265.8 495.5L266.2 498.3L268.6 501.3L272.0 497.1L271.0 491.7L266.5 493.1L261.0 489.9L256.2 497.1L251.7 497.1L248.0 500.9L241.4 505.3L239.4 506.9L238.7 510.6L238.0 514.4L232.2 525.4L228.4 526.2L227.7 528.6L220.5 525.0L219.8 514.4L219.4 509.5L216.3 510.0L215.7 514.0L213.3 517.4L212.2 523.8L212.6 526.0L212.2 527.4L210.5 526.6L208.8 528.2L204.7 530.6L200.9 540.3L198.5 542.3L193.0 542.1L192.6 537.1L188.9 536.3L189.9 533.4L190.9 533.2L192.3 528.2L189.5 527.4L188.9 525.8L189.5 522.8L188.2 519.6L195.0 517.6L193.0 515.4L194.7 512.8L193.0 511.2L190.9 512.8L188.5 512.4L186.8 514.6L183.0 514.4L180.3 513.2L177.2 510.6L175.8 510.0L174.1 511.0L171.3 508.7L171.7 507.1L173.4 506.9L171.0 503.9L169.6 495.3L170.6 490.5L172.4 489.3L174.4 491.3L176.1 498.3L178.5 506.3L186.4 509.3L187.1 507.3L183.7 505.1L181.6 501.5L179.6 500.9L179.2 494.3L186.4 495.9L186.1 498.3L188.2 500.5L191.9 503.1L194.7 504.1L195.7 502.3L202.6 503.9L196.1 499.9L191.6 493.5L184.7 492.3L178.2 490.9L180.6 487.5L191.6 489.5L193.7 489.7L194.0 487.9L197.4 483.7L203.3 483.7L206.7 482.8L198.1 481.2L198.1 478.6L199.2 476.0L198.8 472.2L195.0 474.0L195.7 478.0L193.3 484.5L190.2 485.7L190.6 483.5L188.9 482.6L184.0 483.1L182.0 484.7L178.5 483.5L182.0 479.4L182.3 476.8L183.7 473.2L180.9 467.8L184.4 463.4L181.3 462.0L179.6 463.4L179.2 466.4L176.1 468.8L174.1 466.8L173.0 465.4L173.0 462.8L176.1 460.8L175.4 451.9L172.7 452.5L169.3 452.1L167.5 445.7L172.4 444.7L175.1 444.3L176.8 444.1L175.8 448.1L176.8 448.7L177.9 451.1L180.3 452.5L182.0 454.3L183.7 457.8L186.4 448.3L183.4 446.7L178.5 439.7L178.5 436.9L178.2 434.5L176.8 432.3L173.7 431.3L179.2 430.3L177.9 429.8L178.2 427.8L179.9 425.8L179.2 423.4L182.3 416.6L186.1 419.6L183.7 415.0L185.4 407.4L193.3 397.1L201.2 395.1L206.4 394.5L208.1 392.7L192.3 392.1L187.8 384.7L193.7 379.5L202.9 372.2L205.7 367.2L213.3 366.8L217.7 370.6L218.8 366.8L214.6 364.2L210.2 361.0L211.9 358.4L219.4 358.4L220.8 356.0L223.2 354.8L220.5 352.6L210.8 355.8L201.6 353.0L197.4 348.7L201.6 344.7L212.6 342.9L219.8 339.7L226.3 334.9L216.7 338.5L211.2 341.3L207.4 340.7L206.0 336.9L204.7 332.1L201.6 330.5L196.4 326.7L193.7 324.1L190.9 327.3L194.0 321.8L199.5 319.6L196.8 317.8L194.7 317.2L197.4 308.4L193.7 304.8L197.8 301.8L196.8 298.6L191.6 296.6L192.3 295.3L194.4 291.1L202.3 286.3L193.3 290.1L189.9 287.1L191.3 281.3L190.2 279.9L188.2 278.5L187.8 275.3L186.8 271.9L191.9 270.9L191.9 267.4L190.2 264.2L188.5 261.0L190.9 257.2L188.9 254.0L185.4 256.8L185.8 259.6L185.4 267.0L182.0 269.4L178.5 261.6L178.5 255.8L175.1 256.4L172.0 259.6L175.1 266.2L175.8 270.1L172.4 272.1L171.3 271.7L172.0 267.4L169.3 257.2L163.1 262.2L160.3 262.8L158.3 260.4L162.7 259.0L162.4 254.6L158.3 252.4L156.9 258.2L155.5 255.2L158.3 248.4L159.3 247.0L161.0 250.0L162.7 249.8L161.7 246.8L166.2 245.8L162.0 243.6L161.7 237.7L164.8 238.5L168.9 239.5L170.3 235.3L172.7 228.1L173.0 234.9L172.7 240.1L172.7 243.8L170.3 246.0L170.6 248.4L173.4 247.2L175.1 244.8L177.2 243.1L178.9 241.9L182.0 240.3L179.2 238.7L183.4 233.3L179.2 231.1L176.8 228.3L179.2 227.1L175.1 225.7L177.9 224.1L180.6 225.3L180.6 223.3L186.4 225.3L184.4 228.7L187.1 229.1L188.5 231.1L188.9 232.9L187.8 239.9L189.5 242.9L191.9 233.7L194.0 231.1L196.8 235.5L198.8 235.5L196.4 231.1L190.6 223.3L194.0 226.3L196.8 227.3L197.1 225.3L191.9 222.3L192.6 217.7L197.4 220.9L201.6 223.9L203.6 227.9L203.6 231.5L204.7 233.9L204.7 229.1L206.7 225.5L211.5 225.1L217.0 227.3L217.7 237.1L221.8 233.9L223.2 239.9L222.5 243.3L224.3 249.2L222.5 251.8L224.3 253.2L226.3 247.2L229.4 245.2L227.3 238.7L236.3 234.5L239.4 229.7L238.0 228.1L239.7 227.5L242.5 226.3L235.9 227.7L233.5 232.9L223.2 227.1L227.7 222.5L227.3 221.5L230.1 222.5L227.3 216.0L226.3 213.6L225.3 219.3L221.5 219.3L215.3 217.1L215.0 212.4L219.1 207.8L225.6 206.4L225.6 203.0L221.2 205.2L219.8 202.4L212.2 208.4L209.1 209.4L209.1 206.8L207.1 205.2L208.4 201.6L211.9 199.0L208.1 198.4L206.0 194.2L207.4 193.2L210.8 193.2L215.0 194.8L216.3 196.8L218.8 197.8L221.5 191.8L226.3 192.6L224.6 190.4L221.8 189.3L218.1 189.5L209.1 184.9L211.9 179.7L204.3 181.3L204.3 175.3L200.2 172.3L200.9 166.9L204.7 164.7L201.2 165.5L200.9 159.4L198.8 155.2L196.8 151.0L194.0 135.1L200.9 135.3L205.0 133.9L207.1 138.2L206.4 144.8L215.3 149.0L209.5 139.0L208.8 132.9L209.1 128.3L208.4 125.5L206.7 113.5L212.2 111.5L225.6 94.8L232.8 85.6L235.9 80.5L253.8 69.9L274.8 68.7L292.3 69.3L312.6 70.1L321.5 70.3L344.5 68.1L357.9 56.0L361.4 44.8L361.0 37.2L368.9 32.4ZM405.7 475.6L405.4 477.0L405.0 478.6L404.3 479.4L403.0 478.8L403.3 480.4L404.7 483.1L405.0 484.9L404.3 485.1L402.6 484.5L400.9 483.5L399.5 482.8L399.2 484.5L399.2 485.3L397.5 487.3L396.8 488.9L398.2 489.7L399.5 490.5L400.2 491.3L398.8 492.7L392.0 494.9L389.9 494.9L393.0 492.5L391.6 491.9L391.3 490.9L391.3 489.5L392.0 487.7L388.9 489.3L387.8 488.7L387.5 487.3L387.5 485.9L388.2 485.3L390.6 484.7L391.3 483.5L391.3 481.8L392.0 479.6L390.6 478.8L389.6 480.0L386.1 481.6L384.7 482.8L383.4 481.2L382.0 479.6L381.0 478.0L380.6 475.6L381.3 474.4L382.7 473.0L384.1 472.2L385.4 471.6L388.9 470.8L389.9 470.8L391.3 471.6L392.7 472.4L394.0 473.0L395.7 473.2L395.7 472.4L394.0 471.2L393.0 469.4L392.7 467.4L392.3 465.6L393.7 465.6L400.2 461.8L399.2 459.6L399.9 457.4L401.2 456.3L403.0 457.0L403.3 458.0L403.3 459.0L402.6 463.4L402.6 464.2L403.3 465.6L403.6 466.6L404.3 467.8L404.3 469.4L404.0 470.8L402.3 474.8L404.3 474.2L405.0 473.4L405.4 473.6L405.7 475.6ZM233.5 639.8L234.2 641.4L233.9 641.8L232.8 642.2L232.2 642.9L232.2 643.5L232.8 644.7L232.8 645.3L232.5 645.9L231.8 647.1L231.5 647.5L229.8 649.5L226.7 652.1L225.6 654.5L224.3 657.1L223.9 658.1L223.6 659.7L221.2 659.9L220.1 660.3L217.7 660.1L213.9 663.1L204.3 665.1L201.2 667.9L197.1 668.7L193.0 668.3L188.2 669.3L184.0 668.1L175.1 668.1L172.4 669.5L170.6 672.6L168.9 672.8L167.5 672.0L165.1 668.5L162.4 667.5L159.6 664.5L158.6 660.7L160.3 655.9L162.0 652.9L162.7 651.9L166.2 649.9L168.9 644.7L171.7 644.1L172.7 641.4L177.2 639.8L187.1 637.0L189.5 634.8L198.8 633.8L205.0 631.0L206.7 631.4L214.3 630.0L218.8 629.6L221.8 630.2L222.9 632.0L224.3 633.0L229.1 635.0L230.4 636.4L231.1 640.0L232.2 641.4L232.5 640.8L233.2 640.4L233.5 639.8ZM340.8 482.0L341.1 483.3L341.1 484.5L340.4 485.7L340.1 487.3L340.4 489.7L340.4 491.1L339.7 491.7L339.0 492.1L339.7 494.7L339.4 495.9L338.0 496.1L336.6 495.3L335.3 494.5L333.2 495.3L331.8 495.7L330.8 493.3L329.8 488.5L328.0 487.7L327.0 488.5L326.0 490.5L325.6 493.1L325.3 494.1L323.9 494.1L322.5 493.5L321.5 493.1L320.8 491.9L320.8 491.1L320.8 490.1L320.5 488.5L318.1 479.8L317.7 477.8L317.7 475.6L318.8 473.6L319.8 473.0L320.5 472.8L320.8 472.4L321.5 469.8L321.9 469.2L323.6 467.8L324.9 467.2L326.3 467.8L327.4 468.8L328.4 470.4L328.0 472.0L327.4 473.4L324.9 475.6L325.6 476.6L326.0 478.6L326.3 479.6L327.4 480.2L329.4 481.0L330.4 483.0L332.5 482.6L334.6 481.8L337.0 481.2L340.1 481.8L340.8 482.0ZM179.6 519.4L179.6 521.0L179.2 522.8L178.9 524.6L176.8 528.8L176.1 530.0L175.1 530.6L175.1 530.2L173.4 528.6L172.7 528.2L172.7 529.0L172.4 530.8L163.1 536.0L162.0 536.2L158.3 536.5L156.9 536.3L156.9 535.4L157.2 534.4L157.9 533.8L158.3 533.2L157.9 532.4L155.2 530.6L155.2 533.2L153.1 530.8L154.1 526.8L156.9 523.6L159.6 523.4L160.3 520.8L161.0 519.8L162.0 518.8L163.1 518.2L163.8 518.2L164.5 517.6L164.8 516.0L165.8 517.4L167.5 517.4L168.9 516.6L169.3 514.8L168.6 513.2L166.2 511.4L166.9 510.4L168.2 510.2L170.0 511.0L171.3 512.2L172.4 512.8L172.7 513.0L172.7 513.8L173.4 514.6L174.1 515.2L174.4 515.0L176.5 513.6L176.5 514.6L179.6 519.4ZM197.1 163.5L197.4 163.9L197.8 164.5L198.1 164.9L198.5 165.7L198.8 166.3L198.5 166.5L197.4 167.1L197.1 167.5L195.4 167.9L194.7 167.9L193.7 168.3L191.6 169.3L190.2 170.3L189.5 171.5L185.4 174.5L184.7 174.3L183.7 174.5L183.4 174.3L183.0 172.9L182.3 172.5L182.0 172.9L181.6 172.9L181.3 172.7L181.6 172.3L181.3 171.7L180.6 171.7L180.3 172.1L179.9 172.5L179.2 172.3L178.2 171.9L178.5 171.3L178.5 170.7L177.5 169.7L177.2 169.1L177.5 168.3L178.2 168.1L178.9 168.5L183.4 165.5L186.4 165.1L188.5 165.3L190.2 164.3L190.9 161.6L192.3 161.2L193.3 162.2L194.0 162.4L194.7 162.8L195.0 163.0L195.7 163.0L196.1 163.2L197.1 163.5ZM191.6 153.8L190.9 153.8L190.2 153.6L189.2 152.6L188.5 152.2L188.2 152.2L187.8 152.6L187.5 153.0L182.3 153.2L180.6 152.4L178.5 149.8L181.6 149.0L182.3 148.6L183.0 147.2L183.0 146.6L182.3 146.4L182.0 145.6L178.5 139.4L178.2 138.4L178.5 137.0L178.5 131.5L178.9 130.3L179.9 129.9L182.0 127.3L183.7 126.9L185.4 128.1L186.8 129.7L188.2 130.9L191.3 132.5L192.6 133.7L193.0 135.7L193.0 136.5L192.3 138.0L192.3 138.8L192.6 139.6L193.3 141.2L193.7 142.0L194.0 146.4L193.7 147.4L194.0 148.0L194.7 149.2L195.0 149.8L193.7 150.4L192.6 153.0L191.6 153.8ZM182.0 288.1L182.7 290.3L184.0 292.3L184.4 294.1L183.7 293.7L179.2 293.9L177.9 293.7L177.5 291.9L178.2 291.3L178.9 290.7L179.2 289.5L176.8 291.1L175.8 290.5L176.1 288.7L177.9 286.3L177.2 285.7L176.1 287.1L175.4 286.1L174.4 286.7L175.1 283.7L174.8 279.5L174.1 276.9L173.4 273.5L174.1 272.5L175.8 270.9L177.5 270.3L178.9 272.3L178.9 273.1L178.5 273.9L177.9 274.5L177.9 275.3L179.6 278.9L179.9 280.1L179.6 281.1L179.9 281.9L180.9 282.5L182.0 283.9L179.9 283.9L179.9 284.7L180.6 284.9L182.0 285.7L181.6 286.3L181.6 286.9L182.0 288.1ZM165.5 454.7L165.8 454.1L165.1 453.9L162.7 453.5L162.0 453.1L161.4 452.9L160.7 452.9L160.3 452.5L160.0 452.1L159.3 451.5L158.3 449.1L159.0 448.1L160.0 447.7L161.4 448.1L162.0 448.7L163.1 448.5L163.8 447.9L164.5 448.3L164.8 448.9L165.1 448.7L165.8 448.7L165.8 449.3L165.1 450.1L164.5 450.1L164.1 450.5L164.1 451.1L165.1 452.3L165.8 452.7L166.9 452.7L167.5 453.5L167.9 454.7L168.2 455.3L168.6 456.3L168.2 457.2L167.9 457.6L167.5 457.2L166.5 457.0L165.8 456.4L165.5 455.7L165.5 454.7ZM247.3 537.5L247.6 537.7L248.0 538.3L247.3 538.5L246.6 538.1L245.6 537.7L244.9 538.1L245.2 538.3L245.6 538.7L244.9 539.5L243.5 540.7L242.5 541.3L242.1 540.3L242.8 539.5L243.5 539.1L243.2 538.5L241.1 538.1L241.1 537.7L241.1 537.1L240.4 536.7L238.7 536.5L238.0 536.3L238.0 536.2L238.0 536.0L238.7 535.8L239.4 535.4L240.1 534.4L241.1 533.6L241.1 533.2L241.4 533.4L242.1 534.0L242.8 535.0L243.2 536.0L243.8 536.3L245.2 536.0L245.9 535.8L246.6 536.2L246.9 536.7L247.3 537.5ZM216.0 541.7L216.3 542.5L216.7 543.7L216.7 544.1L216.0 543.9L215.7 543.9L214.6 543.5L213.9 542.9L213.6 543.1L213.6 543.7L212.9 544.1L212.2 543.7L210.8 543.3L209.1 542.7L208.8 541.9L209.8 541.1L209.5 540.3L208.8 540.1L207.8 540.3L206.4 539.9L205.3 539.3L204.7 538.3L204.3 537.1L204.3 535.8L204.3 534.2L205.0 532.8L205.7 531.6L206.7 531.0L207.1 531.0L208.8 530.8L209.8 531.2L210.8 531.8L212.2 533.2L212.9 535.6L213.3 537.3L213.6 538.1L213.9 538.9L214.3 539.9L216.0 541.7ZM224.6 541.7L224.3 542.1L223.6 542.3L222.9 541.7L222.9 540.7L222.2 540.1L221.5 539.7L220.5 539.9L219.4 540.3L218.4 540.3L218.1 540.1L217.7 539.9L215.7 538.9L215.7 538.5L216.3 538.3L217.4 538.1L217.7 537.9L218.1 537.7L219.1 537.7L219.8 538.1L220.8 537.7L222.2 536.7L223.2 536.5L223.6 536.9L224.3 537.1L224.9 537.1L225.3 536.9L226.3 537.1L227.7 537.3L228.4 537.9L228.4 538.7L227.7 539.5L227.7 539.9L227.3 540.7L227.0 541.3L226.0 541.1L225.3 541.3L224.6 541.7ZM175.8 476.2L177.5 477.0L177.9 479.4L175.8 481.2L174.8 480.8L175.4 480.0L175.8 479.4L175.4 479.0L172.7 477.4L172.4 477.2L169.6 477.6L168.2 478.4L166.9 478.6L165.8 478.2L165.1 477.4L165.8 476.8L167.2 476.6L169.3 476.0L169.6 475.6L170.0 475.2L170.0 474.6L171.0 474.2L171.7 473.6L171.7 472.6L171.0 471.6L170.6 470.4L171.7 470.0L173.4 470.4L175.1 471.2L176.1 472.4L176.1 473.2L175.1 473.2L173.7 474.2L173.7 474.8L173.7 475.4L173.7 476.0L174.4 476.2L175.8 476.2ZM371.0 481.4L372.0 481.0L373.4 480.8L375.1 480.6L375.8 481.6L376.2 483.0L375.8 483.9L376.2 484.5L375.5 485.1L374.8 484.7L374.4 485.1L374.4 485.3L375.1 485.5L375.8 486.1L375.5 486.9L374.4 488.1L373.1 488.1L372.4 487.3L372.0 486.3L371.0 486.3L371.3 485.5L371.0 484.7L369.6 484.5L369.3 484.1L370.3 483.5L370.3 482.6L369.6 481.8L367.9 481.2L366.5 481.6L366.2 481.6L365.8 480.8L366.5 480.0L367.6 479.6L369.3 480.2L370.3 481.2L371.0 481.4ZM152.8 507.9L153.1 508.1L153.1 508.7L153.1 509.8L152.8 511.0L152.8 512.2L152.1 512.8L151.4 513.4L150.7 514.2L148.6 515.4L147.6 515.4L146.6 515.2L146.2 514.6L146.9 514.4L147.3 514.4L148.0 513.8L148.3 513.4L148.3 513.0L146.2 512.6L146.6 511.8L148.0 511.6L149.3 511.6L150.4 510.8L151.0 509.7L150.4 508.5L149.7 506.9L149.0 504.9L149.7 504.5L150.7 505.3L151.4 506.1L152.8 506.7L152.8 507.9ZM160.0 491.7L160.0 492.7L160.3 494.1L159.6 495.1L158.3 495.3L157.2 494.1L156.5 492.9L155.5 492.9L154.8 493.3L154.5 493.5L153.8 493.5L153.1 492.9L153.1 491.9L152.1 490.3L150.4 488.3L149.7 487.3L150.7 487.5L151.4 487.5L152.1 487.3L153.1 487.1L154.5 487.3L155.2 487.7L155.9 488.3L156.9 488.7L157.9 488.9L159.0 489.1L159.3 489.7L159.6 490.3L159.6 490.9L160.0 491.7ZM201.6 552.5L201.9 553.1L202.3 554.1L201.6 554.7L201.2 556.1L199.9 556.1L198.8 556.3L199.5 557.1L198.8 557.5L197.4 557.1L196.8 556.3L196.4 555.9L196.1 555.7L195.7 555.7L195.7 555.3L196.1 553.9L196.4 553.3L196.4 552.9L196.1 552.7L196.4 552.5L196.8 552.3L196.8 551.9L196.8 551.7L196.4 550.9L196.8 550.5L197.4 550.7L198.1 551.1L200.2 551.5L201.2 552.1L201.6 552.5ZM216.0 533.0L215.7 533.0L215.0 532.6L215.3 531.8L216.0 531.2L216.7 529.6L218.1 527.8L219.8 526.8L221.8 526.4L222.9 526.6L223.6 527.2L223.6 528.0L222.9 528.6L223.2 528.8L223.9 529.4L224.6 530.2L225.3 531.2L225.3 531.8L224.6 532.0L222.9 531.4L221.8 531.6L221.5 532.4L219.1 533.6L218.1 534.8L217.7 536.0L217.4 536.3L216.7 535.6L216.7 534.4L216.3 533.4L216.0 533.0ZM150.7 481.2L150.0 480.0L149.3 478.8L149.7 477.8L151.0 477.2L152.1 477.0L153.1 477.6L153.8 477.6L154.1 476.8L154.1 475.4L154.8 474.6L156.2 474.6L156.9 474.4L157.2 474.8L157.6 475.4L157.9 476.2L156.5 477.0L156.9 478.8L156.9 480.0L156.2 480.4L155.2 480.4L154.5 481.0L154.5 482.4L154.1 483.3L153.1 483.9L152.4 483.9L152.1 483.1L152.1 482.8L150.7 481.2ZM143.8 486.1L143.8 488.5L143.5 488.3L142.5 488.1L141.8 487.7L141.1 488.9L139.7 488.9L138.7 488.5L138.0 488.9L138.0 490.5L137.3 491.9L136.6 492.9L135.2 493.5L134.2 493.3L133.5 492.5L132.8 491.3L132.8 489.7L133.2 488.3L133.9 487.1L134.9 486.5L135.9 486.1L137.3 486.5L139.0 486.1L142.1 484.9L142.8 484.9L143.1 484.9L143.5 485.3L143.8 486.1ZM341.1 478.6L341.4 478.8L342.1 479.6L341.1 479.8L336.6 478.8L334.2 479.6L332.9 479.4L331.5 478.4L330.8 476.8L331.1 475.0L332.5 473.2L333.5 471.6L334.2 470.4L335.9 470.0L336.3 471.4L335.6 473.2L335.3 474.6L335.3 475.6L335.9 476.0L336.6 474.8L337.7 473.0L338.4 472.8L338.7 473.6L339.4 474.0L339.7 474.4L340.1 475.8L340.4 477.8L341.1 478.6ZM153.8 454.3L153.1 454.3L150.7 453.7L149.7 453.7L149.3 453.5L149.3 453.3L149.0 453.1L148.6 452.9L149.3 449.3L149.7 448.1L150.4 447.7L151.7 447.3L152.8 446.9L153.1 446.1L153.8 444.5L155.5 443.3L157.6 442.9L159.0 443.3L156.2 444.9L155.5 445.9L155.2 447.1L155.9 448.3L156.9 450.5L155.9 450.9L154.8 451.9L154.1 453.3L153.8 454.3ZM313.3 497.5L314.3 497.7L315.3 499.1L316.0 500.9L316.7 503.7L316.7 505.5L316.4 507.3L315.7 508.9L315.0 509.8L313.6 509.8L312.6 509.3L309.1 505.9L308.8 504.5L309.5 502.3L309.8 501.7L311.5 500.3L311.9 499.7L312.6 496.7L311.2 495.1L311.5 494.1L312.6 493.5L313.6 493.5L314.6 493.9L315.0 495.1L314.6 496.3L313.3 497.5ZM289.5 525.0L289.9 526.2L289.9 527.0L289.2 527.8L287.5 528.8L285.8 529.4L285.4 529.0L285.4 528.0L284.7 527.4L283.7 527.0L283.4 526.4L283.4 526.0L282.3 525.2L282.0 524.8L282.3 523.8L282.0 523.2L282.0 522.6L282.3 522.4L283.0 522.6L283.7 523.2L285.1 523.4L285.1 523.8L285.8 523.6L286.5 522.8L287.5 522.8L289.5 525.0ZM160.3 454.5L160.3 455.1L160.7 455.7L160.7 456.8L160.0 457.0L159.6 457.4L159.3 457.2L158.3 456.3L157.9 456.1L157.2 456.3L156.9 456.3L156.9 455.7L156.5 455.5L155.9 455.5L155.9 455.3L156.5 454.7L156.2 454.7L155.9 454.7L155.5 454.5L155.5 454.1L156.2 453.5L156.9 453.5L157.9 453.9L159.0 453.7L160.0 453.9L160.3 454.5ZM200.5 558.3L201.2 558.7L201.9 559.7L201.9 560.3L201.2 559.9L200.9 559.9L200.9 560.3L200.5 560.1L199.5 559.7L198.8 559.7L198.1 560.1L197.8 560.9L196.8 561.5L195.7 562.5L194.4 563.2L192.6 563.2L191.6 561.9L191.6 560.1L192.3 558.3L194.0 557.1L195.4 557.1L197.4 558.3L198.1 558.5L198.8 558.1L199.9 558.1L200.5 558.3ZM207.4 560.1L207.8 560.3L208.1 560.9L207.8 561.3L207.4 561.3L207.1 562.1L207.1 563.2L206.7 564.2L205.7 564.4L205.3 564.0L205.0 563.6L204.7 563.2L204.3 563.0L204.0 561.5L204.7 558.9L204.7 557.3L204.0 556.7L204.0 556.1L204.7 555.3L204.7 554.9L205.7 554.9L207.1 555.9L207.4 556.9L206.4 557.7L206.4 558.7L207.4 560.1ZM362.4 502.7L362.4 503.1L362.4 503.7L361.4 504.9L361.0 505.1L360.3 505.1L359.7 504.9L358.6 505.1L357.6 505.7L357.3 506.1L356.6 506.3L356.6 505.7L356.9 505.1L356.9 504.3L356.6 503.9L355.9 503.9L355.5 503.5L355.5 502.9L355.9 502.5L355.9 501.7L356.2 501.3L356.9 501.3L360.0 502.9L360.0 503.7L360.3 503.7L362.4 502.7ZM167.9 392.9L167.5 392.5L167.2 391.7L167.2 390.9L168.2 390.3L168.2 390.1L167.5 389.9L167.9 389.5L168.6 389.3L168.9 388.7L169.3 388.7L169.6 388.5L169.6 387.9L170.0 387.9L171.0 388.1L171.7 387.5L172.0 387.1L172.7 387.5L172.7 388.1L172.4 389.1L170.6 390.5L169.6 391.9L168.6 392.5L168.2 392.7L167.9 392.9ZM268.2 575.8L268.6 576.4L269.3 576.6L269.6 577.0L269.6 577.6L268.2 576.8L266.9 576.6L266.5 576.2L266.2 575.4L266.2 574.4L265.8 574.2L265.5 573.8L265.1 573.0L265.5 572.4L265.5 571.8L265.5 571.4L265.8 571.4L266.2 571.4L266.5 571.2L266.9 571.0L267.2 571.4L266.9 572.6L266.9 573.8L268.2 575.8ZM201.9 194.0L201.9 194.6L202.3 195.6L201.9 196.8L196.8 200.6L194.7 200.8L194.7 200.2L195.7 198.8L195.7 198.0L195.4 197.4L196.8 196.0L196.8 194.6L196.1 192.8L195.4 191.6L194.7 190.8L195.0 190.6L196.8 191.2L197.8 190.2L198.1 190.2L198.1 191.2L198.5 192.2L199.5 192.8L201.2 193.6L201.9 194.0ZM148.6 470.4L149.0 468.8L150.0 468.6L151.0 469.4L151.7 470.6L152.1 472.4L151.7 474.0L151.0 475.4L149.7 476.4L148.3 476.8L147.6 476.6L146.9 476.0L146.2 475.6L143.1 476.4L141.8 476.4L141.8 475.6L142.8 474.8L144.5 472.0L145.9 470.8L146.6 470.8L147.3 471.2L148.3 471.2L148.6 470.4ZM313.3 518.4L314.0 518.8L314.3 519.4L314.3 520.2L312.9 520.6L312.2 520.6L312.2 520.4L311.9 520.0L310.9 519.4L309.5 519.0L308.5 518.2L308.1 517.2L307.8 516.4L306.7 516.0L306.0 515.2L306.7 514.2L308.5 513.4L310.2 513.2L311.2 514.0L312.9 517.0L312.6 517.8L312.6 518.2L313.3 518.4ZM177.2 142.2L178.5 143.0L179.2 144.0L179.6 145.2L178.5 146.6L176.5 146.6L170.0 141.6L171.0 141.0L171.3 140.0L172.0 137.8L172.4 137.2L172.7 136.7L173.0 136.3L173.7 136.1L174.1 136.3L174.4 136.7L174.4 137.0L174.8 139.2L174.8 139.6L175.4 140.4L175.8 141.0L177.2 142.2ZM90.2 496.9L91.2 496.7L91.6 497.1L90.6 498.1L90.2 498.5L89.9 499.3L88.5 501.1L88.2 501.9L87.5 502.9L87.1 503.7L86.8 504.1L85.8 503.7L85.1 501.9L85.4 500.3L85.8 498.9L86.4 497.7L87.1 496.5L87.8 495.9L88.8 495.7L89.2 496.1L89.5 496.9L90.2 496.9ZM142.1 494.1L143.1 495.1L143.5 495.5L143.8 496.5L143.5 497.5L143.1 498.3L141.8 500.3L141.1 500.7L140.4 500.9L139.4 500.7L139.4 500.3L138.0 499.5L136.6 498.9L135.9 499.1L135.2 497.1L135.9 496.1L138.7 494.9L140.4 492.5L141.1 492.3L141.4 492.5L142.1 494.1ZM230.1 554.9L230.8 555.7L231.5 556.5L231.1 557.9L231.1 558.5L230.4 559.7L229.4 560.3L228.0 560.3L226.7 559.9L226.0 559.1L225.3 559.1L224.9 559.7L224.6 559.5L224.3 557.7L224.9 556.5L224.9 555.3L225.3 554.3L226.0 553.7L227.3 553.1L229.1 553.5L230.1 554.9ZM255.2 521.2L258.3 520.8L259.6 520.8L261.0 521.6L262.1 523.4L261.7 525.6L260.3 527.4L258.6 528.2L254.8 529.0L253.1 528.8L252.1 528.2L250.0 526.6L250.0 525.6L250.4 525.0L250.4 524.4L250.0 524.0L249.3 523.4L250.4 522.4L252.1 521.8L255.2 521.2ZM152.8 197.2L152.1 197.6L151.7 197.6L151.7 197.0L152.1 195.2L152.4 193.6L153.1 192.6L153.8 193.2L154.5 194.2L155.2 194.8L157.6 196.0L158.3 196.8L157.9 197.6L156.9 198.8L155.9 199.2L154.8 199.2L153.8 198.8L153.1 197.8L153.1 197.2L152.8 197.2ZM20.8 124.3L21.5 124.7L21.5 125.3L21.1 126.5L20.8 127.7L20.5 128.7L19.8 129.1L19.1 129.1L18.4 129.3L18.0 129.7L17.7 129.9L17.7 129.5L17.7 129.3L17.4 128.7L16.7 127.9L17.0 126.9L18.4 125.7L19.4 124.5L20.1 124.1L20.8 124.3ZM151.7 541.9L151.7 543.1L151.7 544.1L151.4 544.7L150.4 544.9L149.7 545.3L149.3 545.1L149.0 544.5L148.6 544.5L148.6 545.1L148.0 545.1L145.9 544.3L145.2 543.3L145.2 542.7L145.6 542.1L145.6 541.5L146.2 541.1L149.7 541.7L151.0 541.5L151.7 541.9ZM171.3 129.5L173.4 129.5L175.1 129.7L175.8 130.7L175.1 132.9L173.7 134.3L171.3 134.5L167.5 133.5L166.5 133.9L165.5 134.5L164.5 134.5L164.1 133.3L164.5 132.9L165.5 129.5L166.9 128.5L168.2 128.1L169.6 128.5L171.3 129.5ZM22.2 108.6L23.2 109.8L23.2 111.5L21.8 112.5L19.8 111.3L17.4 111.5L17.0 111.7L17.0 113.1L18.0 113.5L19.1 113.7L19.8 114.1L17.7 115.7L13.9 115.1L10.8 112.7L11.9 108.6L14.3 109.4L19.4 107.6L22.2 108.6ZM159.3 484.7L159.0 484.9L158.6 485.7L159.0 487.3L158.3 487.9L157.2 488.3L156.2 487.7L154.8 486.5L153.1 485.9L152.1 485.3L153.1 484.5L155.5 484.1L156.9 483.5L157.6 482.8L158.3 483.3L159.0 484.1L159.3 484.7ZM414.6 457.6L414.3 460.0L413.6 460.8L412.9 461.0L412.9 460.6L412.2 458.4L411.6 457.8L411.2 457.2L411.6 456.3L411.2 455.3L410.5 454.5L410.9 453.5L411.9 453.1L412.9 452.9L414.0 453.1L414.6 454.7L414.6 457.6ZM189.5 191.2L190.2 191.8L190.9 193.4L190.2 193.8L189.2 194.2L188.9 195.0L188.9 195.6L188.2 196.6L186.8 196.8L186.1 196.4L185.4 196.4L184.7 196.0L184.7 194.6L184.7 193.0L185.4 192.0L187.1 191.0L189.5 191.2ZM356.9 479.6L358.6 481.2L359.0 482.2L358.6 482.8L357.6 482.8L357.3 483.0L357.3 483.7L356.9 484.1L355.9 483.9L355.5 483.5L354.5 483.0L353.8 482.0L353.8 481.4L354.5 480.2L355.9 479.2L356.9 479.6ZM611.2 159.8L612.9 161.0L612.9 163.9L611.9 167.3L610.5 169.5L608.8 170.5L606.4 169.9L604.0 168.5L602.6 166.7L601.9 164.3L602.6 162.6L604.4 161.4L607.8 160.8L610.2 160.0L611.2 159.8ZM60.0 572.4L59.3 572.2L57.6 570.4L56.5 569.8L56.2 568.8L56.9 567.6L57.6 566.8L58.6 567.2L59.3 568.2L60.7 571.2L61.0 572.2L60.7 572.6L60.0 572.6L60.0 572.4ZM146.9 511.0L145.9 511.4L145.2 510.8L144.9 506.7L145.2 504.5L145.9 503.3L147.3 506.1L148.3 507.7L149.0 509.3L148.6 510.6L148.0 510.8L146.9 511.0Z","cs":{"대구":[391.4,357.5],"서울":[236.8,158.1],"의정부":[241.5,136.9],"부천":[216.7,165.2],"원주":[329.4,184.1],"천안":[253,246.6],"청주":[285.4,266.7],"포항":[464,339.8],"김해":[418.1,433.1],"광주":[224.3,441.3],"제주":[205.0,650.1]},"w":526,"h":697};
+var stage=document.getElementById('sy-stage'), cv=document.getElementById('sy-gl');
+var W=1,H=1,mob=false,rdr;
+try{ rdr=new T.WebGLRenderer({canvas:cv,antialias:true,alpha:false,powerPreference:'high-performance'}); }catch(e){ return; }
+rdr.outputEncoding=T.sRGBEncoding; rdr.toneMapping=T.ACESFilmicToneMapping; rdr.toneMappingExposure=1.05;
+var scene=new T.Scene(); scene.fog=new T.FogExp2(0x101a22,0.03);
+function cvs(w,h){var c=document.createElement('canvas');c.width=w;c.height=h;return c;}
+function cl(x){return Math.min(1,Math.max(0,x));}
+function ss(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x);}
+function win(a,b,x,f){f=f||.012;return ss(a-f,a+f,x)*(1-ss(b-f,b+f,x));}
+function lp(a,b,t){return a+(b-a)*t;}
+var INK=0xeaf2f7;
+function lineM(c){return new T.LineBasicMaterial({color:c||INK,transparent:true,opacity:0,fog:false});}
+function seg(a,x1,y1,z1,x2,y2,z2){a.push(x1,y1,z1,x2,y2,z2);}
+function poly(a,p,z,closed){for(var i=0;i<p.length-(closed?0:1);i++){var q=p[(i+1)%p.length];seg(a,p[i][0],p[i][1],z,q[0],q[1],z);}}
+function circ(a,cx,cy,r,z,n){n=n||28;for(var i=0;i<n;i++){var t1=i/n*6.2832,t2=(i+1)/n*6.2832;seg(a,cx+Math.cos(t1)*r,cy+Math.sin(t1)*r,z,cx+Math.cos(t2)*r,cy+Math.sin(t2)*r,z);}}
+function wbox(a,cx,cy,cz,w,h,d){var x=w/2,y=h/2,z=d/2,s=[-1,1];
+ s.forEach(function(i){s.forEach(function(j){seg(a,cx-x,cy+i*y,cz+j*z,cx+x,cy+i*y,cz+j*z);seg(a,cx+i*x,cy-y,cz+j*z,cx+i*x,cy+y,cz+j*z);seg(a,cx+i*x,cy+j*y,cz-z,cx+i*x,cy+j*y,cz+z);});});}
+function lines(a,m){var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(a,3));return new T.LineSegments(g,m);}
+
+(function(){var c=cvs(512,512),x=c.getContext('2d'),g=x.createRadialGradient(256,230,20,256,256,380);
+ g.addColorStop(0,'#2b4152');g.addColorStop(.45,'#16242f');g.addColorStop(1,'#070c11');x.fillStyle=g;x.fillRect(0,0,512,512);
+ var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;scene.background=t;})();
+var cam=new T.PerspectiveCamera(30,1,0.1,80);
+(function(){
+ var es=new T.Scene();
+ es.add(new T.Mesh(new T.SphereGeometry(20,24,16),new T.MeshBasicMaterial({color:0x3d4c59,side:T.BackSide})));
+ function panel(x,y,z,w,h,i){var m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(i,i,i*1.04),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);es.add(m);}
+ panel(0,12,2,12,8,14); panel(-11,3,5,3,12,9); panel(11,1,-4,3,10,7); panel(0,-10,3,16,8,1.2); panel(4,3,12,5,2,6); panel(-5,-2,12,1.2,7,5);
+ var pm=new T.PMREMGenerator(rdr); scene.environment=pm.fromScene(es,0.03).texture; pm.dispose();
+})();
+scene.add(new T.HemisphereLight(0xffffff,0x8090a0,0.9));
+var dl=new T.DirectionalLight(0xffffff,1.2); dl.position.set(2,4,5); scene.add(dl);
+
+function hs(x,y,z){var s=Math.sin(x*127.1+y*311.7+z*74.7)*43758.5453;return s-Math.floor(s);}
+function sm(t){return t*t*(3-2*t);}
+function vn(x,y,z){var xi=Math.floor(x),yi=Math.floor(y),zi=Math.floor(z),xf=sm(x-xi),yf=sm(y-yi),zf=sm(z-zi);
+ function L(a,b,t){return a+(b-a)*t;}
+ return L(L(L(hs(xi,yi,zi),hs(xi+1,yi,zi),xf),L(hs(xi,yi+1,zi),hs(xi+1,yi+1,zi),xf),yf),
+          L(L(hs(xi,yi,zi+1),hs(xi+1,yi,zi+1),xf),L(hs(xi,yi+1,zi+1),hs(xi+1,yi+1,zi+1),xf),yf),zf);}
+
+var root=new T.Group(); scene.add(root);
+var load=new T.Group(); root.add(load);        /* 박스에 담겨 트럭까지 같이 가는 묶음 */
+var ctr=new T.Group(); load.add(ctr);          /* 고기 → 포장 → 얼음 */
+
+/* 1. 원료육 덩이와 썬 조각 (외부 사진을 오려 낸 것) */
+var meatG=new T.Group(); ctr.add(meatG);
+var meatT=new T.Texture(cvs(4,4)); meatT.encoding=T.sRGBEncoding; meatT.wrapS=meatT.wrapT=T.MirroredRepeatWrapping; meatT.repeat.set(2,1); meatT.anisotropy=8;
+(function(){var im=new Image();im.onload=function(){var c=cvs(1024,512);c.getContext('2d').drawImage(im,210,385,470,250,0,0,1024,512);meatT.image=c;meatT.needsUpdate=true;};im.src='./assets/photo/story-raw.jpg';})();
+var meatM=new T.MeshStandardMaterial({map:meatT,color:new T.Color(1.0,.86,.86),roughness:.36,metalness:0,envMapIntensity:.9,emissive:0xffffff,emissiveMap:meatT,emissiveIntensity:.08,fog:false});
+function meatGeo(tidy){var g=new T.SphereGeometry(1,56,36),bp=g.attributes.position,n=new T.Vector3();
+ for(var i=0;i<bp.count;i++){n.fromBufferAttribute(bp,i).normalize();
+  if(!tidy){var a=.78+(vn(n.x*1.3+5,n.y*1.3,n.z*1.3)-.5)*.75+(vn(n.x*3.2,n.y*3.2+2,n.z*3.2)-.5)*.22+(vn(n.x*7,n.y*7,n.z*7+9)-.5)*.07;bp.setXYZ(i,n.x*a*1.45,n.y*a*.98,n.z*a*.8);}
+  else{var bx=1/Math.max(Math.abs(n.x)/1.0,Math.abs(n.y)/.62,Math.abs(n.z)/.3),ex=1/Math.sqrt(n.x*n.x/1.0+n.y*n.y/.38+n.z*n.z/.09),b=ex*.5+bx*.5+(vn(n.x*4,n.y*4,n.z*4)-.5)*.05;bp.setXYZ(i,n.x*b,n.y*b,n.z*b);}}
+ g.computeVertexNormals();return g;}
+var chunk=new T.Mesh(meatGeo(false),meatM); meatG.add(chunk);
+var sliceG=meatGeo(true), pieces=[];
+for(var i=0;i<3;i++){var m=new T.Mesh(sliceG,meatM);m.scale.setScalar(.0001);m.rotation.set(.1,i*.5-.4,i*.15);pieces.push(m);}
+meatG.add(pieces[1]);meatG.add(pieces[2]);
+/* 2. 슬라이서 날 */
+var bladeM=lineM(0xe23a2e), bladeA=[]; poly(bladeA,[[-.62,0],[.62,0],[.62,1.5],[-.62,1.5]],0,true); seg(bladeA,-.62,.06,0,.62,.06,0);
+var blade=lines(bladeA,bladeM); blade.rotation.y=Math.PI/2; meatG.add(blade);
+/* 3. 진공 포장: 조각 하나와 투명 필름 */
+var packG=new T.Group(); ctr.add(packG); packG.add(pieces[0]);
+var bagM=lineM(), bagA=[]; poly(bagA,[[-1.05,-.82],[1.05,-.82],[1.05,.82],[-1.05,.82]],.06,true); seg(bagA,-1.05,.7,.06,1.05,.7,.06); seg(bagA,-1.05,-.7,.06,1.05,-.7,.06);
+packG.add(lines(bagA,bagM));
+var filmM=new T.MeshStandardMaterial({color:0xffffff,roughness:.04,metalness:0,envMapIntensity:1.4,transparent:true,opacity:0,depthWrite:false,fog:false});
+var film=new T.Mesh(new T.PlaneGeometry(2.1,1.64),filmM); film.position.z=-.02; packG.add(film);
+var wrapM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.05,metalness:0,clearcoat:1,clearcoatRoughness:.03,envMapIntensity:2.6,transparent:true,opacity:0,depthWrite:false,fog:false});
+var wrap=new T.Mesh(sliceG,wrapM); wrap.scale.set(1.05,1.07,1.18); pieces[0].add(wrap);
+
+/* 4. 수비드 수조 */
+var tankG=new T.Group(); root.add(tankG);
+var tankM=lineM(), tankA=[]; wbox(tankA,0,0,0,3.0,2.5,1.5); seg(tankA,-1.5,.95,.75,1.5,.95,.75); seg(tankA,-1.5,.95,-.75,1.5,.95,-.75); seg(tankA,-1.5,.95,-.75,-1.5,.95,.75); seg(tankA,1.5,.95,-.75,1.5,.95,.75);
+tankG.add(lines(tankA,tankM));
+var waterM=new T.MeshBasicMaterial({color:0x5f9cc2,transparent:true,opacity:0,depthWrite:false,fog:false});
+var water=new T.Mesh(new T.BoxGeometry(3.0,2.2,1.5),waterM); water.position.y=-.15; tankG.add(water);
+var ringT=(function(){var c=cvs(64,64),x=c.getContext('2d');x.strokeStyle='rgba(255,255,255,.95)';x.lineWidth=3;x.beginPath();x.arc(32,32,26,0,6.3);x.stroke();
+ x.fillStyle='rgba(255,255,255,.18)';x.fill();x.fillStyle='rgba(255,255,255,.9)';x.beginPath();x.arc(22,22,4,0,6.3);x.fill();return new T.CanvasTexture(c);})();
+var BN=110,bbg=new T.BufferGeometry(),bb=new Float32Array(BN*3),bv=[];
+for(var i=0;i<BN;i++){bb[i*3]=(Math.random()-.5)*2.8;if(Math.abs(bb[i*3])<.75)bb[i*3]+=bb[i*3]<0?-.75:.75;bb[i*3+1]=-1.2+Math.random()*2.1;bb[i*3+2]=(Math.random()-.5)*1.3;bv.push(.4+Math.random()*.7,Math.random()*6.28);}
+bbg.setAttribute('position',new T.BufferAttribute(bb,3));
+var bubM=new T.PointsMaterial({map:ringT,color:0xffffff,size:0.13,sizeAttenuation:true,transparent:true,opacity:0,depthWrite:false,depthTest:false,fog:false});
+tankG.add(new T.Points(bbg,bubM));
+
+/* 5. 얼음 */
+var ig=new T.BoxGeometry(2.7,2.6,1.7,6,6,4), ip=ig.attributes.position;
+(function(){var v=new T.Vector3(),n=new T.Vector3();
+ for(var i=0;i<ip.count;i++){v.fromBufferAttribute(ip,i);n.copy(v).normalize();v.lerp(n.clone().multiplyScalar(1.62),0.2);
+  var d=(vn(v.x*1.1+3,v.y*1.1,v.z*1.1)-.5)*0.5+(vn(v.x*2.7,v.y*2.7+7,v.z*2.7)-.5)*0.2;v.addScaledVector(n,d);ip.setXYZ(i,v.x,v.y,v.z);}
+ ig.computeVertexNormals();})();
+var rough=(function(){var c=cvs(256,256),x=c.getContext('2d'),im=x.createImageData(256,256),p=im.data;
+ for(var y=0;y<256;y++)for(var X=0;X<256;X++){var k=vn(X/38,y/38,1.3)*.65+vn(X/9,y/9,4.1)*.35;k=Math.pow(k,2.2);var g=30+k*230;var o=(y*256+X)*4;p[o]=p[o+1]=p[o+2]=g;p[o+3]=255;}
+ x.putImageData(im,0,0);var t=new T.CanvasTexture(c);t.wrapS=t.wrapT=T.RepeatWrapping;return t;})();
+var iceM=new T.MeshPhysicalMaterial({color:0xffffff,transmission:1,thickness:2.2,ior:1.31,roughness:0.28,fog:false,roughnessMap:rough,bumpMap:rough,bumpScale:0.01,metalness:0,
+ clearcoat:1,clearcoatRoughness:0.12,attenuationColor:new T.Color(0x8fc4e6),attenuationDistance:3.4,envMapIntensity:2.3,flatShading:true});
+var ice=new T.Mesh(ig,iceM); ctr.add(ice);
+var edges=new T.LineSegments(new T.EdgesGeometry(ig,14),new T.LineBasicMaterial({color:0xffffff,transparent:true,opacity:.42,fog:false})); ctr.add(edges);
+
+/* 6. 박스 */
+var logoT=new T.TextureLoader().load('./assets/img/logo.png'); logoT.encoding=T.sRGBEncoding;
+var boxM=lineM(), boxA=[]; wbox(boxA,0,0,0,1.6,1.1,1.2); seg(boxA,-.8,.55,0,.8,.55,0);
+var boxL=lines(boxA,boxM); load.add(boxL);
+var boxLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,fog:false});
+var boxLogo=new T.Mesh(new T.PlaneGeometry(.62,.62*128/198),boxLogoM); boxLogo.position.set(0,-.05,.605); load.add(boxLogo);
+var wrapM2=null;
+var cubeM=new T.MeshStandardMaterial({color:0xe6f1f7,roughness:.12,metalness:0,envMapIntensity:1.6,flatShading:true,transparent:true,opacity:0,fog:false});
+var SLOT=[[-.38,-.3,.29],[.38,-.3,.29],[-.38,-.3,-.29],[.38,-.3,-.29]], clones=[];
+for(var i=1;i<4;i++){var m=new T.Mesh(sliceG,meatM);m.scale.setScalar(.32);m.position.set(SLOT[i][0],SLOT[i][1],SLOT[i][2]);m.rotation.set(-1.5708,0,i*.2);
+ var w=new T.Mesh(sliceG,wrapM2=wrapM2||new T.MeshPhysicalMaterial({color:0xeaf4ff,roughness:.45,clearcoat:1,envMapIntensity:2,transparent:true,opacity:.6,depthWrite:false,fog:false}));w.scale.set(1.05,1.07,1.18);m.add(w);load.add(m);clones.push(m);}
+var kraft=new T.MeshStandardMaterial({color:0x9c6b3a,roughness:.92,metalness:0,envMapIntensity:.35,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
+var kraftIn=new T.MeshStandardMaterial({color:0x6e4a28,roughness:.95,envMapIntensity:.2,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
+var hidden=new T.MeshBasicMaterial({visible:false});
+var boxBody=new T.Mesh(new T.BoxGeometry(1.6,1.1,1.2),[kraft,kraft,hidden,kraftIn,kraft,kraft]); load.add(boxBody);
+var flaps=[];
+[1,-1].forEach(function(sgn){var g=new T.PlaneGeometry(1.6,.6);g.translate(0,.3,0);var f=new T.Mesh(g,kraft);var piv=new T.Group();piv.position.set(0,.55,sgn*.6);piv.add(f);piv.userData.s=sgn;load.add(piv);flaps.push(piv);});
+var sflaps=[];[1,-1].forEach(function(sgn){var g=new T.PlaneGeometry(1.2,.5);g.translate(0,.25,0);var f=new T.Mesh(g,kraft);var inner=new T.Group();inner.add(f);var piv=new T.Group();piv.position.set(sgn*.8,.55,0);piv.rotation.y=sgn*1.5708;piv.add(inner);load.add(piv);sflaps.push(piv);piv.userData.inner=inner;});
+var tape=new T.Mesh(new T.PlaneGeometry(1.62,.14),new T.MeshStandardMaterial({color:0xe4d6b4,roughness:.4,transparent:true,opacity:0,fog:false})); tape.rotation.x=-1.5708; tape.position.y=.562; load.add(tape);
+
+/* 7. 트럭 */
+var truckG=new T.Group(); root.add(truckG);
+var truckM=lineM(), tA=[], Z=.5;
+wbox(tA,-.6,.28,0,2.7,1.56,1.04);
+var cab=[[.8,-.5],[.8,.55],[1.32,.55],[1.74,.04],[2.02,-.04],[2.02,-.5]], wdw=[[.92,.08],[.92,.44],[1.27,.44],[1.56,.08]];
+[-Z,Z].forEach(function(z){poly(tA,cab,z,true);poly(tA,wdw,z,true);seg(tA,-1.95,-.56,z,2.02,-.56,z);
+ circ(tA,-1.2,-.66,.27,z);circ(tA,-1.2,-.66,.1,z,14);circ(tA,1.38,-.66,.27,z);circ(tA,1.38,-.66,.1,z,14);});
+cab.forEach(function(p){seg(tA,p[0],p[1],-Z,p[0],p[1],Z);});
+seg(tA,-1.95,-.5,0,-1.95,1.06,0); seg(tA,-1.95,-.56,-Z,-1.95,-.56,Z);
+truckG.add(lines(tA,truckM)); truckG.rotation.y=-.5;
+var trLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,fog:false});
+var trLogo=new T.Mesh(new T.PlaneGeometry(1.15,1.15*128/198),trLogoM); trLogo.position.set(-.6,.3,.53); truckG.add(trLogo);
+var facG=new T.Group(); root.add(facG); var facM=lineM(), fA=[];
+wbox(fA,0,.95,0,5.4,1.9,1.7); seg(fA,-2.7,2.45,0,2.7,2.45,0);
+[-2.7,2.7].forEach(function(x){seg(fA,x,1.9,-.85,x,2.45,0);seg(fA,x,1.9,.85,x,2.45,0);});
+poly(fA,[[.5,0],[.5,1.3],[2.0,1.3],[2.0,0]],.85,false); for(var i=1;i<6;i++)seg(fA,.5,i*.216,.85,2.0,i*.216,.85);
+poly(fA,[[-2.25,0],[-2.25,.7],[-1.9,.7],[-1.9,0]],.85,false); seg(fA,-4,0,.85,4,0,.85);
+facG.add(lines(fA,facM)); facG.rotation.y=-.5;
+var facFill=new T.MeshBasicMaterial({color:0x122230,transparent:true,opacity:0,fog:false});
+var fb=new T.Mesh(new T.BoxGeometry(5.38,1.88,1.68),facFill); fb.position.y=.95; facG.add(fb);
+var fr=new T.Mesh(new T.CylinderGeometry(1,1,5.38,3),facFill); fr.rotation.z=1.5708; fr.scale.set(.55/1.5,1,1.68/1.732); fr.position.y=2.083; facG.add(fr);
+var dockM=new T.MeshBasicMaterial({color:0x2a4558,transparent:true,opacity:0,fog:false}); var dock=new T.Mesh(new T.PlaneGeometry(1.5,1.3),dockM); dock.position.set(1.25,.65,.845); facG.add(dock);
+var facLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,fog:false}); var facLogo=new T.Mesh(new T.PlaneGeometry(1.5,1.5*128/198),facLogoM); facLogo.position.set(-.75,1.05,.87); facG.add(facLogo);
+var CARGO=new T.Vector3(.36,-.28,.24);
+var kraft2=new T.MeshStandardMaterial({color:0x9c6b3a,roughness:.92,envMapIntensity:.35,fog:false}), fbG=new T.BoxGeometry(.6,.41,.45), fbE=new T.EdgesGeometry(fbG), fbEM=new T.LineBasicMaterial({color:0x3a2613,transparent:true,opacity:.7,fog:false}), fbLG=new T.PlaneGeometry(.26,.26*128/198), fbLM=new T.MeshBasicMaterial({map:logoT,alphaTest:.4,fog:false}), fills=[];
+for(var iy=0;iy<3;iy++)for(var ix=0;ix<4;ix++)for(var iz=0;iz<2;iz++){if(!ix&&!iy&&!iz)continue;var m=new T.Mesh(fbG,kraft2);m.add(new T.LineSegments(fbE,fbEM));var lg2=new T.Mesh(fbLG,fbLM);lg2.position.set(0,-.02,.228);m.add(lg2);m.position.set(.36-ix*.64,-.28+iy*.44,.24-iz*.48);m.scale.setScalar(.0001);m.visible=false;truckG.add(m);fills.push(m);}
+
+/* 지도와 경로 */
+var mapG=new T.Group(); root.add(mapG);
+var mapM=lineM(), routeM=lineM(), DG=new T.Vector3(), dests=[], routeG=null;
+var dotM=new T.MeshBasicMaterial({color:INK,transparent:true,opacity:0,fog:false}), dots=[];
+if(KOREA){(function(){
+ var k=3.9/KOREA.h, pts=[], tk=KOREA.d.match(/[MLZ]|-?[\d.]+/g), cx=0,cy=0,sx=0,sy=0,i=0;
+ function P(x,y){return [(x-KOREA.w/2)*k,-(y-KOREA.h/2)*k];}
+ function S(nx,ny){var a=P(cx,cy),b=P(nx,ny);pts.push(a[0],a[1],0,b[0],b[1],0);cx=nx;cy=ny;}
+ while(i<tk.length){var c=tk[i++]; if(c==='M'){cx=+tk[i++];cy=+tk[i++];sx=cx;sy=cy;} else if(c==='L'){S(+tk[i++],+tk[i++]);} else if(c==='Z'){S(sx,sy);} else {S(+c,+tk[i++]);}}
+ mapG.add(lines(pts,mapM));
+ var d=P(KOREA.cs['대구'][0],KOREA.cs['대구'][1]);DG.set(d[0],d[1],0);
+ for(var nm in KOREA.cs){if(nm==='대구')continue;var q=P(KOREA.cs[nm][0],KOREA.cs[nm][1]);dests.push(new T.Vector3(q[0],q[1],0));
+  var m=new T.Mesh(new T.PlaneGeometry(.07,.07),dotM);mapG.add(m);dots.push(m);}
+ routeG=new T.BufferGeometry();routeG.setAttribute('position',new T.BufferAttribute(new Float32Array(dests.length*6),3));mapG.add(new T.LineSegments(routeG,routeM));
+})();}
+
+/* 안개, 눈 입자 */
+var softT=(function(){var c=cvs(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
+ g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c);})();
+var mist=[];
+for(var i=0;i<10;i++){var m=new T.Sprite(new T.SpriteMaterial({map:softT,color:0x9fc0d6,transparent:true,opacity:0.05+Math.random()*0.06,depthWrite:false,fog:false}));
+ var s=5+Math.random()*6;m.scale.set(s*1.6,s,1);m.position.set((Math.random()-.5)*14,-3.2-Math.random()*2.5,(Math.random()-.5)*5-2);
+ m.userData={x:m.position.x,sp:.05+Math.random()*.12,ph:Math.random()*6.28,o:m.material.opacity};scene.add(m);mist.push(m);}
+var SN=1400, sg=new T.BufferGeometry(), sp0=new Float32Array(SN*3), sv=[];
+for(var i=0;i<SN;i++){sp0[i*3]=(Math.random()-.5)*16;sp0[i*3+1]=(Math.random()-.5)*12;sp0[i*3+2]=(Math.random()-.5)*12-1;sv.push(.08+Math.random()*.22,Math.random()*6.28);}
+sg.setAttribute('position',new T.BufferAttribute(sp0,3));
+var snowM=new T.PointsMaterial({map:softT,color:0xffffff,size:0.055,sizeAttenuation:true,transparent:true,opacity:.2,depthWrite:false});
+scene.add(new T.Points(sg,snowM));
+
+/* 8. 로고 입자 */
+var logoPts=null, logoU={uT:{value:0},uTime:{value:0},uPx:{value:1}};
+(function(){var im=new Image();im.onload=function(){
+ var w=im.naturalWidth*3,h=im.naturalHeight*3,c=cvs(w,h),x=c.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(im,0,0,w,h);
+ var d;try{d=x.getImageData(0,0,w,h).data;}catch(e){return;}
+ var tg=[],st=[],col=[],rnd=[],sc=3.9/w;
+ for(var y=0;y<h;y++)for(var X=0;X<w;X++){var o=(y*w+X)*4;if(d[o+3]<140)continue;
+  tg.push((X+Math.random()-w/2)*sc,.25-(y+Math.random()-h/2)*sc,(Math.random()-.5)*.06);
+  var a=Math.random()*6.283,r=1.5+Math.random()*7;st.push(Math.cos(a)*r,Math.sin(a)*r*.7,(Math.random()-.5)*7);
+  col.push(d[o]/255,d[o+1]/255,d[o+2]/255);rnd.push(Math.random());}
+ var g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(tg,3));g.setAttribute('aS',new T.Float32BufferAttribute(st,3));
+ g.setAttribute('aC',new T.Float32BufferAttribute(col,3));g.setAttribute('aR',new T.Float32BufferAttribute(rnd,1));
+ var m=new T.ShaderMaterial({uniforms:logoU,transparent:true,depthWrite:false,
+  vertexShader:'attribute vec3 aS;attribute vec3 aC;attribute float aR;uniform float uT;uniform float uTime;uniform float uPx;varying vec3 vC;varying float vA;'+
+   'void main(){float t=clamp((uT-aR*.45)/.55,0.,1.);t=t*t*(3.-2.*t);'+
+   'vec3 s=aS+vec3(sin(uTime*.3+aR*40.),cos(uTime*.23+aR*31.),0.)*.5;vec3 p=mix(s,position,t);p.x+=sin(uTime*.9+aR*50.)*.008*t;p.y+=cos(uTime*.8+aR*70.)*.008*t;'+
+   'vec4 mv=modelViewMatrix*vec4(p,1.);gl_Position=projectionMatrix*mv;gl_PointSize=uPx*mix(.05,.046,t)*(300./-mv.z);vec3 c=aC;float l=dot(c,vec3(.33));c=clamp(mix(vec3(l),c,1.35),0.,1.);vC=mix(vec3(1.),c,t);vA=mix(.6,1.,t)*clamp(uT*6.,0.,1.);}',
+  fragmentShader:'varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-.5);float a=smoothstep(.5,.4,d);if(a<.01)discard;gl_FragColor=vec4(vC,a*vA);}'});
+ logoPts=new T.Points(g,m);logoPts.frustumCulled=false;scene.add(logoPts);};im.src='./assets/img/logo.png';})();
+
+/* 단계와 이름표 */
+var ST=[['원료육 입고','Raw material',0],['슬라이스','Slicing',.12],['진공 포장','Vacuum pack',.255],['맞춤 가공','Custom processing',.4],['급속 냉각','Rapid cooling',.5],['박스 포장','Boxing',.6],['출하 · 배송','Delivery',.715]];
+var list=document.getElementById('sy-list');
+ST.forEach(function(s){var li=document.createElement('li');li.textContent=s[0];list.appendChild(li);});
+var lis=list.children, stEl=document.getElementById('sy-st'), stNo=document.getElementById('sy-st-no'), stNm=document.getElementById('sy-st-nm'), stEn=document.getElementById('sy-st-en'), cur=-1;
+var aBlade=new T.Vector3(), aTruck=new T.Vector3(), aDG=new T.Vector3(), aFac=new T.Vector3();
+var TG=[
+ [0,.09,[.9,.6,.8],[140,-80],0,'RAW_01','원료육'],
+ [0,.09,[-.95,-.6,.8],[-150,104],1,'FROZEN','냉동 입고',1],
+ [.155,.25,aBlade,[120,-70],0,'SLICER','일정 두께 절단'],
+ [.27,.385,[.84,.66,.1],[130,-80],0,'VACUUM PACK','진공 포장'],
+ [.52,.595,[-.84,-.66,.1],[-150,104],1,'RAPID FREEZE','급속 냉동'],
+ [.54,.595,[.84,-.66,.1],[170,70],0,'HACCP','자체 공장 생산',1],
+ [.42,.49,[1.35,1.0,.68],[110,-70],0,'SOUS VIDE','수비드 등 맞춤 가공'],
+ [.62,.71,[.8,.2,.6],[150,-40],0,'BOX','박스 포장'],
+ [.735,.82,aTruck,[120,-110],0,'NURMEAT TRUCK','냉동 탑차'],
+ [.735,.82,aFac,[-60,-90],0,'NURMEAT FACTORY','대구 자체 공장',1],
+ [.84,.92,aDG,[130,60],0,'FROM DAEGU','전국 배송']];
+var hud=document.getElementById('sy-hud'), svgL=document.getElementById('sy-lines'), NS='http://www.w3.org/2000/svg', tags=[];
+TG.forEach(function(g){var el=document.createElement('div');el.className='sy-tag';el.innerHTML='<b></b><span class="sy-ko"></span>';el.firstChild.textContent=g[5];el.lastChild.textContent=g[6];
+ el.style.opacity=0;hud.appendChild(el);var l=document.createElementNS(NS,'line'),c=document.createElementNS(NS,'circle');c.setAttribute('r',2.5);svgL.appendChild(l);svgL.appendChild(c);
+ tags.push({a:g[0],b:g[1],p:g[2].isVector3?g[2]:new T.Vector3(g[2][0],g[2][1],g[2][2]),dyn:!!g[2].isVector3,o:g[3],r:g[4],el:el,l:l,c:c,hm:g[7]});});
+var coldEl=document.getElementById('sy-cold'), chEl=document.getElementById('sy-ch'), endEl=document.getElementById('sy-end'), pc=document.getElementById('sy-pc'), pg=document.getElementById('sy-pg');
+
+function size(){W=stage.clientWidth;H=stage.clientHeight;mob=W<700;
+ rdr.setPixelRatio(Math.min(window.devicePixelRatio||1,mob?1.5:1.75));rdr.setSize(W,H,false);cam.aspect=W/H;cam.updateProjectionMatrix();logoU.uPx.value=rdr.getPixelRatio()*H/800;}
+window.addEventListener('resize',size);size();
+var mx=0,my=0,tx=0,ty=0;
+window.addEventListener('pointermove',function(e){tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2;},{passive:true});
+var track=document.getElementById('sy-track'),sp=0,spS=0;
+function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight;sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
+window.addEventListener('scroll',rd,{passive:true});rd();spS=sp;
+var q=new T.Vector3(),v1=new T.Vector3(),t0=performance.now(),vis=true;
+if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(stage);
+function scr(v){q.copy(v).project(cam);return [(q.x*.5+.5)*W,(-q.y*.5+.5)*H];}
+var CUT0=.15, CUT1=.245;
+
+function frame(now){
+ requestAnimationFrame(frame); if(!vis) return;
+ var t=(now-t0)/1000, s;
+ spS+=(sp-spS)*.08; mx+=(tx-mx)*.05; my+=(ty-my)*.05; s=spS;
+ var pk=ss(.255,.31,s), tankIn=ss(.395,.42,s)*(1-ss(.485,.51,s)), frz=1-ss(.095,.14,s), chill=ss(.51,.56,s), vac=ss(.305,.345,s), bx=ss(.6,.66,s),
+     trIn=ss(.7,.74,s), tr=ss(.73,.78,s), fillP=cl((s-.782)/.036), dv=ss(.825,.872,s), rt=ss(.86,.915,s), lg=ss(.925,.955,s), gather=ss(.925,1,s), out=1-lg;
+ var yo=mob?.35:.05, tsc=mob?.62:1; root.position.y=yo;
+ var base=mob?(cam.aspect<.6?12.6:11):8.2;
+ cam.position.set(mx*.25,-my*.15,base-frz*.5-chill*.5+bx*.5);cam.lookAt(0,-gather*.15,0);
+
+ /* 덩이(얼음 속) → 얼음이 걷히고 슬라이스 → 진공 포장 */
+ var mv=ss(.11,.15,s), sl=cl((s-.15)/.095), gone=1-pk, act=-1, ac=0;
+ chunk.position.set(lp(0,mob?-.5:-1.0,mv),-.02,0); chunk.scale.setScalar(Math.max(lp(.64,mob?.5:.72,mv)*gone,.0001)); chunk.visible=gone>.01;
+ for(var k=0;k<3;k++){var c=cl(sl*3-k), e=ss(.45,1,c), m=pieces[k], tx2=(mob?.85:1.6)-k*(mob?.32:.5), sc=(mob?.36:.5)*e;
+  if(c>0&&c<1){act=k;ac=c;}
+  if(k===0){m.position.set(lp(lp(.3,tx2,e),0,pk),0,.04);m.scale.setScalar(Math.max(lp(sc,.74,pk),.0001));}
+  else{m.position.set(lp(.3,tx2,e),0,.05*k);m.scale.setScalar(Math.max(sc*gone,.0001));m.visible=sc*gone>.01;}}
+ var bo=act>=0?1:0; bladeM.opacity+=(bo-bladeM.opacity)*.25; blade.visible=bladeM.opacity>.02;
+ blade.position.set(mob?.1:.2,-.75+1.3*(1-Math.sin(Math.min(ac/.5,1)*1.5708)*(ac<.5?1:1-ss(.5,.9,ac))),.2);
+ aBlade.set(blade.position.x,blade.position.y+1.5+yo,.6);
+ bagM.opacity=pk*.6; filmM.opacity=pk*.07; wrapM.opacity=pk*(.3+chill*.42); wrapM.roughness=.05+chill*.5; wrapM.color.setRGB(1-chill*.12,1-chill*.04,1); wrap.visible=pk>.01; var ve=vac*vac*vac; wrap.scale.set(lp(1.5,1.05,ve),lp(1.75,1.07,ve),lp(2.8,1.18,ve)); wrapM.opacity=pk*(lp(.16,.3,ve)+chill*.42); packG.children[1].scale.setScalar(lp(1.0,.8,ve)); film.scale.setScalar(lp(1.0,.8,ve)); film.visible=pk>.01; 
+ tankG.visible=tankIn>.01; tankG.scale.setScalar(mob?.74:.9); tankM.opacity=tankIn*.8; waterM.opacity=tankIn*.22; bubM.opacity=tankIn*.9;
+ if(tankIn>.01){var ba=bbg.attributes.position.array;for(var i=0;i<BN;i++){var j=i*3;ba[j+1]+=bv[i*2]*.02;ba[j]+=Math.sin(t*2+bv[i*2+1])*.002;if(ba[j+1]>.92)ba[j+1]=-1.2;}bbg.attributes.position.needsUpdate=true;}
+ var gi=frz; if(chill>0&&frz<.01){var cg=chill*(1+.15*Math.sin(chill*3.1416)); ice.scale.set(.8*cg,.64*cg,.46*cg); edges.scale.copy(ice.scale); ice.visible=edges.visible=true;} else { ice.scale.setScalar(Math.max(gi,.0001)); edges.scale.copy(ice.scale); ice.visible=edges.visible=frz>.01;}
+
+ /* 박스에 담기 */
+ var still=1-bx;
+ ctr.rotation.y=((Math.sin(t*.22)*.25+mx*.42)*(1-.75*win(.13,.25,s,.02))*(1-tankIn*.7)+6.2832*ss(.25,.315,s))*still; ctr.rotation.x=(Math.sin(t*.17+1)*.08+my*.2)*still*(1-tankIn*.7)-1.5708*bx;
+ ctr.scale.setScalar(lp(1,.43,bx)); ctr.position.set(SLOT[0][0]*bx,Math.sin(t*.5)*.06*still+lp(0,SLOT[0][1],bx)+Math.sin(bx*3.1416)*.9,SLOT[0][2]*bx);
+ var fl=ss(.672,.705,s), fl0=ss(.66,.685,s); boxM.opacity=bx*.5*out; boxLogoM.opacity=ss(.5,1,bx)*out; tape.position.y=.565; kraft.opacity=kraftIn.opacity=ss(0,.5,bx); tape.material.opacity=ss(.7,1,fl); boxL.visible=boxLogo.visible=boxBody.visible=tape.visible=bx>.01; bagM.opacity*=(1-bx); filmM.opacity*=(1-bx);
+ ctr.visible=fl<=.97; for(var i=0;i<clones.length;i++)clones[i].visible=bx>.3&&fl<=.97;
+ for(var i=0;i<2;i++){flaps[i].visible=bx>.01;flaps[i].rotation.x=flaps[i].userData.s*lp(2.05,-1.5708,fl);sflaps[i].visible=bx>.01;sflaps[i].userData.inner.rotation.x=lp(2.05,-1.5708,fl0);}
+ for(var i=0;i<clones.length;i++)clones[i].visible=bx>.3;
+
+ /* 트럭과 지도 */
+ var tS=lp(1,.085,dv)*tsc*out;
+ truckG.visible=trIn>.01&&out>.01; truckM.opacity=trIn*.9; trLogoM.opacity=ss(.3,1,trIn)*(1-ss(0,.4,fillP)*.85);
+ truckG.scale.setScalar(Math.max(tS,.0001));
+ truckG.position.set(lp(lp(-9,.35*tsc,ss(.7,.765,s)),DG.x,dv),lp(-.1,DG.y,dv),lp(0,.05,dv));
+ truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv);
+ truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
+ load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
+ load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);
+ load.scale.setScalar(Math.max(lp(1,.385*tS,tr)*out,.0001));
+ for(var i=0;i<fills.length;i++){var f=cl(fillP*fills.length*1.08-i), m=fills[i];m.visible=f>0;m.scale.setScalar(Math.max(f<1?f*(1+.35*Math.sin(f*3.1416)):1,.0001));} load.visible=out>.01;
+ var fo=trIn*(1-dv)*out; facG.visible=fo>.01; facM.opacity=fo*.8; facFill.opacity=fo*.95; dockM.opacity=fo*.9; facLogoM.opacity=fo; facG.scale.setScalar(tsc*1.05); facG.position.set(-3.4*tsc,-1.3*tsc,-5.5); aFac.set(-2.0,2.2,.85); facG.updateMatrixWorld(); facG.localToWorld(aFac);
+ aTruck.set(.2,.95,.4); truckG.localToWorld(aTruck);
+ var mo=dv*out; mapG.visible=mo>.01; mapM.opacity=mo*.8; routeM.opacity=mo*.55; dotM.opacity=mo;
+ if(routeG){var ra=routeG.attributes.position.array;
+  for(var i=0;i<dests.length;i++){var e=ss(i*.012,.6+i*.012,rt*1.1);var d=dots[i];d.position.lerpVectors(DG,dests[i],e);d.position.z=.01;
+   ra[i*6]=DG.x;ra[i*6+1]=DG.y;ra[i*6+2]=0;ra[i*6+3]=d.position.x;ra[i*6+4]=d.position.y;ra[i*6+5]=0;}
+  routeG.attributes.position.needsUpdate=true;}
+ aDG.set(DG.x,DG.y+yo,0);
+
+ /* 분위기 */
+ var cold=Math.max(frz*.8,chill)*(1-ss(.78,.84,s)*.5); snowM.opacity=.16+cold*.69;
+ for(var i=0;i<mist.length;i++){var m=mist[i],u=m.userData;m.position.x=u.x+Math.sin(t*u.sp+u.ph)*1.6;m.material.opacity=u.o*(.4+cold*.9);}
+ var wind=win(.505,.6,s,.02)*.09; coldEl.style.opacity=win(.505,.6,s,.02); snowM.size=.055+wind*.5;
+ var a=sg.attributes.position.array;
+ for(var i=0;i<SN;i++){var j=i*3;a[j+1]-=sv[i*2]*.016;a[j]+=Math.sin(t*.4+sv[i*2+1])*.0016+wind*(.4+sv[i*2]*3);if(a[j+1]<-6)a[j+1]+=12;if(a[j]>8)a[j]-=16;}
+ sg.attributes.position.needsUpdate=true;
+ logoU.uT.value=gather; logoU.uTime.value=t;
+ if(logoPts&&mob){logoPts.scale.setScalar(Math.min(1,cam.aspect*1.75));}
+
+ rdr.render(scene,cam);
+
+ var idx=0; for(var i=0;i<ST.length;i++) if(s>=ST[i][2]) idx=i;
+ if(idx!==cur){cur=idx;stNo.textContent='0'+(idx+1)+' / 07';stNm.textContent=ST[idx][0];stEn.textContent=ST[idx][1];for(var i=0;i<lis.length;i++)lis[i].className=i===idx?'on':'';}
+ stEl.style.opacity=out; list.style.opacity=out;
+ for(var i=0;i<tags.length;i++){var g=tags[i],o=(mob&&g.hm)?0:win(g.a,g.b,s);
+  g.el.style.opacity=o;g.l.style.opacity=g.c.style.opacity=o; if(o<.01) continue;
+  if(g.dyn) v1.copy(g.p); else v1.set(g.p.x,g.p.y+yo,g.p.z);
+  var A=scr(v1), ox=g.o[0]*(mob?.3:1), oy=g.o[1]*(mob?1.2:1), bw=g.el.offsetWidth, bh=g.el.offsetHeight;
+  var lx=A[0]+ox, ly=A[1]+oy, bxx=g.r?lx-bw:lx, by=ly-bh*.5;
+  bxx=Math.min(W-bw-14,Math.max(14,bxx)); by=Math.min(H-bh-130,Math.max(70,by));
+  g.el.style.transform='translate('+bxx.toFixed(1)+'px,'+by.toFixed(1)+'px)';
+  var ex=mob?bxx+bw*.5:(g.r?bxx+bw:bxx), ey=by+(oy<0?bh+4:-4);
+  g.l.setAttribute('x1',A[0]);g.l.setAttribute('y1',A[1]);g.l.setAttribute('x2',ex);g.l.setAttribute('y2',ey);g.c.setAttribute('cx',A[0]);g.c.setAttribute('cy',A[1]);}
+ endEl.style.opacity=ss(.955,.99,s); chEl.style.opacity=win(.855,.925,s,.015);
+ pg.style.transform='scaleX('+s.toFixed(3)+')';var pv=Math.round(s*100);pc.textContent='Scroll '+(pv<10?'00':pv<100?'0':'')+pv;
+}
+requestAnimationFrame(frame);
+})();
+</script>
+
   <section class="sec w2 dark2 sheet" id="technology">
     <div class="wrap">
       <p class="lab rv">생산시설 · 달성군 제1공장</p>
       <h2 class="hx en big rv">Facilities</h2>
-      <div class="p3stage rv" id="p3stage"><canvas id="p3cv" aria-label="원료육이 일곱 단계를 거쳐 한 바퀴 도는 공정 모형"></canvas></div>
       <div class="chain" id="valuechain">
         <div class="node rv"><div class="ic">01</div><h3>원료육 입고</h3><p>검수 기준에 따른 입고 검사</p></div>
         <div class="node rv d1"><div class="ic">02</div><h3>가공 · 정형</h3><p>거래처별 규격에 맞춘 손질</p></div>
@@ -226,7 +881,6 @@
   </section>
 
   <!-- CONTACT -->
-  <section class="ptc" id="ptc" aria-label="널미트 로고"><canvas id="ptc-c" aria-hidden="true"></canvas><p class="ptc-t">MEAT MEETS WELLNESS</p></section>
 
   <section class="contact w2 sheet" id="contact">
     <div class="fx-bub" aria-hidden="true"><i style="--x:6%;--s:54px;--d:0.0s;--t:13.0s"></i><i style="--x:14%;--s:22px;--d:4.0s;--t:10.0s"></i><i style="--x:23%;--s:36px;--d:7.5s;--t:15.0s"></i><i style="--x:31%;--s:16px;--d:2.0s;--t:9.0s"></i><i style="--x:42%;--s:64px;--d:9.0s;--t:17.0s"></i><i style="--x:50%;--s:20px;--d:5.0s;--t:11.0s"></i><i style="--x:58%;--s:30px;--d:1.0s;--t:14.0s"></i><i style="--x:67%;--s:18px;--d:8.0s;--t:10.0s"></i><i style="--x:74%;--s:48px;--d:3.5s;--t:16.0s"></i><i style="--x:83%;--s:24px;--d:6.5s;--t:12.0s"></i><i style="--x:91%;--s:40px;--d:10.0s;--t:15.0s"></i><i style="--x:97%;--s:16px;--d:1.5s;--t:9.0s"></i></div>
