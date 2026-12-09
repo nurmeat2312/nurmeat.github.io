@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
-<link rel="stylesheet" href="./style.css?v=2026.12.09a1">
+<link rel="stylesheet" href="./style.css?v=2026.12.09a2">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "주식회사 널미트", "alternateName": ["널미트", "NURMEAT", "㈜널미트"], "url": "https://nurmeat.com/", "logo": "https://nurmeat.com/favicon-192.png", "email": "nurmeat@naver.com", "telephone": "+82-53-716-7992", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대구광역시", "addressLocality": "달성군", "streetAddress": "화원읍 성천로 5, 달성청년혁신센터 404호"}}</script>
 </head>
 <body>
@@ -165,7 +165,7 @@
   <!-- BRAND -->
   <section class="sec w2 skyb sheet" id="brand">
     <div class="wrap np2">
-      <div class="np2-tx"><p class="lab rv">자체 브랜드 널품</p><h2 class="hx en big rv">NURPOOM</h2><p class="body rv">널미트가 직접 만드는 수비드 육류 브랜드입니다. 수비드 부채살 스테이크를 집에서 간편하게 즐길 수 있습니다.</p></div>
+      <div class="np2-tx"><p class="lab rv">자체 브랜드 널품</p><h2 class="hx en big rv">NURPOOM</h2><p class="body rv">널미트가 직접 만드는 수비드 육류 브랜드입니다. 수비드 부채살 스테이크를 집에서 간편하게 즐길 수 있습니다.</p><div class="pk3 rv" id="pk3" aria-label="널품 수비드 부채살 패키지. 끌어서 돌려 볼 수 있습니다"><div class="pk3-c"><img src="./assets/photo/np-pack.jpg" alt="널품 수비드 부채살 오리지널맛 패키지" draggable="false" width="540" height="974"><i class="pk3-g" aria-hidden="true"></i></div><p class="pk3-h" aria-hidden="true">끌어서 돌려 보세요</p></div></div>
       <div class="np2-ph"><img class="a rv" src="./assets/photo/nurpoom.png?v=2" alt="널품 수비드 부채살 패키지 3종" loading="lazy" width="1110" height="697"><img class="b rv" src="./assets/photo/np-2.jpg?v=3" alt="널품 소 부채살 원육" loading="lazy" width="1200" height="1200"><img class="c rv" src="./assets/photo/np-3.jpg?v=3" alt="널품 부채살 스테이크 조리 예" loading="lazy" width="1200" height="1200"></div>
     </div>
   </section>
@@ -226,6 +226,8 @@
   </section>
 
   <!-- CONTACT -->
+  <section class="ptc" id="ptc" aria-label="널미트 로고"><canvas id="ptc-c" aria-hidden="true"></canvas><p class="ptc-t">MEAT MEETS WELLNESS</p></section>
+
   <section class="contact w2 sheet" id="contact">
     <div class="fx-bub" aria-hidden="true"><i style="--x:6%;--s:54px;--d:0.0s;--t:13.0s"></i><i style="--x:14%;--s:22px;--d:4.0s;--t:10.0s"></i><i style="--x:23%;--s:36px;--d:7.5s;--t:15.0s"></i><i style="--x:31%;--s:16px;--d:2.0s;--t:9.0s"></i><i style="--x:42%;--s:64px;--d:9.0s;--t:17.0s"></i><i style="--x:50%;--s:20px;--d:5.0s;--t:11.0s"></i><i style="--x:58%;--s:30px;--d:1.0s;--t:14.0s"></i><i style="--x:67%;--s:18px;--d:8.0s;--t:10.0s"></i><i style="--x:74%;--s:48px;--d:3.5s;--t:16.0s"></i><i style="--x:83%;--s:24px;--d:6.5s;--t:12.0s"></i><i style="--x:91%;--s:40px;--d:10.0s;--t:15.0s"></i><i style="--x:97%;--s:16px;--d:1.5s;--t:9.0s"></i></div>
     <div class="wrap ct2">
@@ -631,6 +633,54 @@ window.addEventListener('DOMContentLoaded',function(){
     addEventListener('resize',lay);lay();
     if('IntersectionObserver' in window){new IntersectionObserver(function(en){vis=en[0].isIntersecting;cancelAnimationFrame(r2);if(vis){last=performance.now();r2=requestAnimationFrame(draw);}},{rootMargin:'120px'}).observe(cyl);}else{vis=true;requestAnimationFrame(draw);}
     draw(0);
+  }
+})();
+</script>
+<script>
+/* v40 효과: 제품 회전, 지니 등장, 입자 로고 */
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* 6 제품 회전 */
+  var pk=document.getElementById('pk3');
+  if(pk){var card=pk.querySelector('.pk3-c'),a=0,v=0,tg=0,dr=false,px=0,vis=false,r=0,t0=0;
+    function dp(t){if(!t0)t0=t;var sway=reduce?0:Math.sin((t-t0)/1400)*16;if(!dr){tg+=(0-tg)*.04;}a+=((tg+sway)-a)*.12;card.style.transform='rotateY('+a.toFixed(2)+'deg) rotateX('+(Math.cos((t-t0)/1900)*(reduce?0:3)).toFixed(2)+'deg)';card.style.setProperty('--gl',(50-a*1.6).toFixed(1)+'%');if(vis)r=requestAnimationFrame(dp);}
+    pk.addEventListener('pointerdown',function(e){dr=true;px=e.clientX;pk.classList.add('grab');try{pk.setPointerCapture(e.pointerId);}catch(_){}} );
+    pk.addEventListener('pointermove',function(e){if(!dr)return;tg=Math.max(-62,Math.min(62,tg+(e.clientX-px)*.45));px=e.clientX;});
+    function pu(){dr=false;pk.classList.remove('grab');}pk.addEventListener('pointerup',pu);pk.addEventListener('pointercancel',pu);
+    if('IntersectionObserver' in window)new IntersectionObserver(function(en){vis=en[0].isIntersecting;cancelAnimationFrame(r);if(vis)r=requestAnimationFrame(dp);},{rootMargin:'80px'}).observe(pk);else{vis=true;requestAnimationFrame(dp);}
+  }
+  /* 5 지니 등장 */
+  var gi=document.querySelector('.np2-ph .a');
+  if(gi&&!reduce&&CSS.supports&&CSS.supports('clip-path','polygon(0 0,1px 0,0 1px)')){
+    var N=14,tick=false;
+    function ss(x){x=Math.max(0,Math.min(1,x));return x*x*(3-2*x);}
+    function gd(){tick=false;var rc=gi.getBoundingClientRect(),vh=innerHeight,p=Math.max(0,Math.min(1,(vh-rc.top)/(vh*.72)));
+      if(p>=1){gi.style.clipPath='none';return;}
+      var L=[],R=[];for(var i=0;i<=N;i++){var t=i/N,h=50*ss(p*1.9-t*.9);L.push((50-h).toFixed(2)+'% '+(t*100).toFixed(1)+'%');R.unshift((50+h).toFixed(2)+'% '+(t*100).toFixed(1)+'%');}
+      gi.style.clipPath='polygon('+L.concat(R).join(',')+')';}
+    addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(gd);}},{passive:true});addEventListener('resize',gd);gd();
+  }
+  /* 4 입자 로고 */
+  var cv=document.getElementById('ptc-c'),sec=document.getElementById('ptc');
+  if(cv&&sec){var cx=cv.getContext('2d'),P=[],W=0,H=0,d=1,mx=-9999,my=-9999,vis2=false,r3=0,ready=false,img=new Image();
+    function build(){d=Math.min(devicePixelRatio||1,2);W=sec.clientWidth;H=sec.clientHeight;cv.width=W*d;cv.height=H*d;
+      var lw=Math.min(560,W*.74),sc=lw/img.naturalWidth,lh=img.naturalHeight*sc,o=document.createElement('canvas');o.width=img.naturalWidth;o.height=img.naturalHeight;var oc=o.getContext('2d');oc.drawImage(img,0,0);
+      var dt=oc.getImageData(0,0,o.width,o.height).data,st=W<700?2:1,ox=(W-lw)/2,oy=(H-lh)/2-14,old=P;P=[];
+      for(var y=0;y<o.height;y+=st)for(var x=0;x<o.width;x+=st){var k=(y*o.width+x)*4;if(dt[k+3]<120)continue;
+        P.push({hx:ox+x*sc,hy:oy+y*sc,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,c:'rgb('+dt[k]+','+dt[k+1]+','+dt[k+2]+')',s:Math.max(1.4,sc*st*.82)});}
+      ready=true;}
+    function dr3(){cx.setTransform(d,0,0,d,0,0);cx.clearRect(0,0,W,H);
+      for(var i=0;i<P.length;i++){var p=P[i],dx=p.x-mx,dy=p.y-my,q=dx*dx+dy*dy;
+        if(q<12000){var f=(12000-q)/12000*2.4,l=Math.sqrt(q)||1;p.vx+=dx/l*f;p.vy+=dy/l*f;}
+        p.vx+=(p.hx-p.x)*.035;p.vy+=(p.hy-p.y)*.035;p.vx*=.86;p.vy*=.86;p.x+=p.vx;p.y+=p.vy;cx.fillStyle=p.c;cx.fillRect(p.x,p.y,p.s,p.s);}
+      if(vis2)r3=requestAnimationFrame(dr3);}
+    function scat(){for(var i=0;i<P.length;i++){P[i].x=Math.random()*W;P[i].y=Math.random()*H;P[i].vx=P[i].vy=0;}}
+    img.onload=function(){build();if(reduce){P.forEach(function(p){p.x=p.hx;p.y=p.hy;});vis2=false;dr3();return;}
+      if('IntersectionObserver' in window)new IntersectionObserver(function(en){var w=vis2;vis2=en[0].isIntersecting;cancelAnimationFrame(r3);if(vis2){if(!w)scat();r3=requestAnimationFrame(dr3);}},{threshold:.25}).observe(sec);else{vis2=true;dr3();}};
+    img.src='./assets/img/logo.png';
+    sec.addEventListener('pointermove',function(e){var rc=sec.getBoundingClientRect();mx=e.clientX-rc.left;my=e.clientY-rc.top;});
+    sec.addEventListener('pointerleave',function(){mx=my=-9999;});
+    var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(ready&&sec.clientWidth!==W)build();},200);});
   }
 })();
 </script>

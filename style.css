@@ -1318,3 +1318,16 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 .cyl-hint{text-align:center;margin:18px 0 0;font-size:13px;color:var(--mute)}
 @media (max-width:860px){.cyl{--pw:clamp(150px,44vw,220px);perspective:900px}.js .bp.rv figure,.js .fac li.rv figure{clip-path:inset(0 0 100% 0 round 18px)}.js .bp.rv.on figure,.js .fac li.rv.on figure{clip-path:inset(0 0 0 0 round 18px)}}
 @media (prefers-reduced-motion:reduce){.js .bp.rv figure,.js .fac li.rv figure,.js .np2-ph img.rv{clip-path:none!important}.js .bp.rv figure img,.js .fac li.rv figure img{transform:none}.hero h1.h3r,.hero video,.hero .sub{transform:none}}
+
+/* v40: 제품 회전, 지니 등장, 입자 로고 */
+.pk3{margin-top:clamp(28px,4vw,48px);width:clamp(150px,15vw,210px);perspective:900px;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.pk3.grab{cursor:grabbing}
+.pk3-c{position:relative;transform-style:preserve-3d;will-change:transform;border-radius:10px;overflow:hidden;box-shadow:0 36px 50px -30px rgba(10,30,45,.55)}
+.pk3-c img{display:block;width:100%;height:auto;pointer-events:none}
+.pk3-g{position:absolute;inset:0;pointer-events:none;background:linear-gradient(105deg,transparent calc(var(--gl,50%) - 22%),rgba(255,255,255,.38) var(--gl,50%),transparent calc(var(--gl,50%) + 22%))}
+.pk3-h{margin:14px 0 0;font-size:13px;color:rgba(10,11,12,.6)}
+.np2-ph .a{will-change:clip-path}
+.ptc{position:relative;height:clamp(360px,62vh,620px);background:#0A0B0C;overflow:hidden}
+.ptc canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ptc-t{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px);margin:0;text-align:center;font-family:"Archivo Var","Archivo",sans-serif;font-stretch:118%;font-weight:700;letter-spacing:.22em;font-size:clamp(11px,1.1vw,14px);color:rgba(255,255,255,.62)}
+@media (max-width:860px){.pk3{margin-left:auto;margin-right:auto}.pk3-h{text-align:center}}
