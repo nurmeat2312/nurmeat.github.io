@@ -1438,3 +1438,32 @@ body:not(.vb) #history .year li.hl{color:#fff;font-weight:800;font-size:clamp(19
 #history .year li.hl div,#quality .rows li:nth-child(-n+2) b{text-decoration:underline;text-decoration-color:rgba(226,58,46,.85);text-decoration-thickness:.42em;text-underline-offset:-.14em;text-decoration-skip-ink:none}
 #history .year li.hl div small{text-decoration:none;display:block}
 #quality .rows li:nth-child(-n+2) b{font-size:clamp(24px,2.3vw,36px);color:#fff}
+
+/* 첫 화면: 마블링 한 점 */
+#hero1{position:relative;background:#0a0908}
+.hx-track{height:185vh;position:relative}
+.hx-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:radial-gradient(58% 70% at 70% 46%,#211713 0%,#0d0a09 56%,#070606 100%)}
+.hx-stage video,.hx-stage canvas,#hx-veil,.hx-grain{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hx-stage video{object-fit:cover;opacity:0}
+#hx-veil{background:linear-gradient(90deg,rgba(7,6,6,.92),rgba(7,6,6,.6) 58%,rgba(7,6,6,.74));opacity:0}
+.hx-stage canvas{z-index:2;opacity:0;transition:opacity 1.8s ease}
+#hero1.on .hx-stage canvas{opacity:1}
+.hx-grain{z-index:4;pointer-events:none;opacity:.08;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>")}
+.hx-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:16%;z-index:3;background:linear-gradient(180deg,rgba(11,19,26,0),#0b131a);pointer-events:none}
+.hx-copy{position:absolute;left:max(6vw,24px);bottom:19%;z-index:1;color:#f3efe6;pointer-events:none;will-change:transform}
+.hx-copy p{margin:0}
+.hx-eye{display:flex;align-items:center;gap:16px;font-size:12px;font-weight:500;letter-spacing:.34em;color:#c8a977;opacity:0;transition:opacity 1.4s ease .2s}
+.hx-eye i{display:block;width:44px;height:1px;background:rgba(200,169,119,.7)}
+.hx-copy h1{margin:26px 0 0;font-family:"Pretendard Variable","Pretendard",sans-serif;font-size:clamp(46px,10.2vw,168px);font-weight:700;line-height:.9;letter-spacing:-.045em;color:#f3efe6}
+.hx-copy h1 .l{display:block;overflow:hidden;padding:.04em .04em .06em 0}
+.hx-copy h1 .l i{display:block;font-style:normal;transform:translateY(112%);transition:transform 1.35s cubic-bezier(.16,1,.3,1)}
+.hx-copy h1 .l.t i{font-weight:200;letter-spacing:-.02em;color:rgba(243,239,230,.82)}
+.hx-copy h1 .l:nth-child(1) i{transition-delay:.35s}.hx-copy h1 .l:nth-child(2) i{transition-delay:.47s}.hx-copy h1 .l:nth-child(3) i{transition-delay:.59s}
+.hx-ko{margin-top:30px !important;font-size:clamp(14px,1.25vw,19px);font-weight:300;letter-spacing:.3em;color:rgba(243,239,230,.78);opacity:0;transition:opacity 1.6s ease 1.2s}
+#hero1.on .hx-eye,#hero1.on .hx-ko{opacity:1}#hero1.on .hx-copy h1 .l i{transform:none}
+.hx-meta{position:absolute;left:max(6vw,24px);right:max(6vw,24px);bottom:6.5%;z-index:5;display:flex;justify-content:space-between;align-items:center;padding-top:16px;border-top:1px solid rgba(200,169,119,.26);font-size:11px;font-weight:500;letter-spacing:.28em;color:rgba(243,239,230,.52);opacity:0;transition:opacity 1.6s ease 1.5s}
+#hero1.on .hx-meta{opacity:1}
+.hx-sc{display:flex;align-items:center;gap:12px}.hx-sc i{display:block;width:1px;height:26px;background:linear-gradient(180deg,#c8a977,rgba(200,169,119,0));animation:hxsc 2.2s ease-in-out infinite;transform-origin:top}
+@keyframes hxsc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+@media (max-width:700px){.hx-copy{left:20px;right:20px;bottom:17%}.hx-copy h1{font-size:15.4vw}.hx-eye{font-size:10px;letter-spacing:.22em;gap:10px}.hx-eye i{width:22px}.hx-ko{letter-spacing:.16em}.hx-mid{display:none}.hx-meta{left:20px;right:20px;font-size:10px}.hx-stage{background:radial-gradient(90% 46% at 50% 30%,#211713 0%,#0d0a09 60%,#070606 100%)}}
+@media (prefers-reduced-motion:reduce){.hx-copy h1 .l i,.hx-eye,.hx-ko,.hx-meta,.hx-stage canvas{transition:none}.hx-sc i{animation:none}}
