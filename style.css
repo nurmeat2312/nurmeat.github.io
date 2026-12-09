@@ -1333,7 +1333,7 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 @media (max-width:860px){.pk3{margin-left:auto;margin-right:auto}.pk3-h{text-align:center}}
 
 /* v42: 얼음 첫 화면 + 공정 스토리 + 짙은 남색 테마 */
-#story{--sy-ink:#eef4f8;--sy-ink2:rgba(238,244,248,.55);--sy-line:rgba(238,244,248,.5);--sy-red:#e23a2e;font-family:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;color:#eef4f8;background:#0a1118;position:relative}
+#story{--sy-ink:#eef4f8;--sy-ink2:rgba(238,244,248,.55);--sy-line:rgba(238,244,248,.5);--sy-red:#e23a2e;font-family:"IBM Plex Mono","Pretendard Variable","Pretendard",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;color:#eef4f8;background:#0a1118;position:relative}
 #story p{margin:0}
 
 
@@ -1348,12 +1348,12 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 .sy-top img{height:44px;width:auto;display:block}
 .sy-r{text-align:right}.sy-dim{color:var(--sy-ink2)}
 .sy-bar p{margin:0;line-height:1.7}
-.sy-ko{font-family:"IBM Plex Sans KR",sans-serif;letter-spacing:0;text-transform:none;font-size:14px}
+.sy-ko{font-family:"Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;text-transform:none;font-size:14px}
 #sy-st .sy-no{margin-bottom:8px}
-#sy-st .sy-nm{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;font-size:44px;letter-spacing:-.01em;line-height:1.15;text-transform:none}
+#sy-st .sy-nm{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:500;font-size:44px;letter-spacing:-.01em;line-height:1.15;text-transform:none}
 #sy-st .sy-en{margin-top:6px;color:var(--sy-ink2)}
 #sy-list{position:absolute;right:max(22px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;text-align:right}
-#sy-list li{font-family:"IBM Plex Sans KR",sans-serif;letter-spacing:0;font-size:14px;line-height:2.1;color:rgba(238,244,248,.38);transition:color .3s;position:relative;padding-right:16px}
+#sy-list li{font-family:"Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;font-size:14px;line-height:2.1;color:rgba(238,244,248,.38);transition:color .3s;position:relative;padding-right:16px}
 #sy-list li::after{content:"";position:absolute;right:0;top:50%;width:8px;height:1px;background:currentColor}
 #sy-list li.on{color:var(--sy-ink)}#sy-list li.on::after{width:12px;box-shadow:0 0 0 .5px var(--sy-ink)}
 #sy-hud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1368,17 +1368,17 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 #sy-end{position:absolute;left:0;right:0;bottom:11%;text-align:center;opacity:0;padding:0 16px}
 #sy-end p{margin:0 0 8px}#sy-end .sy-sl{font-size:40px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}#sy-end .sy-ko{font-size:19px;letter-spacing:.04em;color:var(--sy-ink2)}
 @media (max-width:700px){body{font-size:11px}.sy-top img{height:28px}.sy-tag b{font-size:12px}#sy-list{display:none}#sy-st .sy-nm{font-size:30px}#sy-ch{top:84px;transform:none}#sy-ch p,#sy-ch p.sy-ko{font-size:12px;line-height:1.8}#sy-end .sy-sl{font-size:20px;letter-spacing:.1em}#sy-end .sy-ko{font-size:14px}}
-#hero3{--sy-ink:#eef4f8;--sy-ink2:rgba(238,244,248,.55);--sy-line:rgba(238,244,248,.5);--sy-red:#e23a2e;font-family:"IBM Plex Mono","IBM Plex Sans KR",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;color:#eef4f8;background:#0a1118;position:relative}
+#hero3{--sy-ink:#eef4f8;--sy-ink2:rgba(238,244,248,.55);--sy-line:rgba(238,244,248,.5);--sy-red:#e23a2e;font-family:"IBM Plex Mono","Pretendard Variable","Pretendard",ui-monospace,Menlo,monospace;font-size:13px;letter-spacing:.06em;color:#eef4f8;background:#0a1118;position:relative}
 #hero3 p{margin:0}
 #hy-track{height:900vh;position:relative}
 #hy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a1118}
 #hy-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sy-grain{}#hy-cold{opacity:0;background:radial-gradient(70% 60% at 50% 48%,rgba(150,210,255,0) 30%,rgba(150,210,255,.28) 100%)}
 #hy-st .sy-no{margin-bottom:8px}
-#hy-st .sy-nm{font-family:"IBM Plex Sans KR",sans-serif;font-weight:500;font-size:44px;letter-spacing:-.01em;line-height:1.15;text-transform:none}
+#hy-st .sy-nm{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:500;font-size:44px;letter-spacing:-.01em;line-height:1.15;text-transform:none}
 #hy-st .sy-en{margin-top:6px;color:var(--sy-ink2)}
 #hy-list{position:absolute;right:max(22px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;text-align:right}
-#hy-list li{font-family:"IBM Plex Sans KR",sans-serif;letter-spacing:0;font-size:14px;line-height:2.1;color:rgba(238,244,248,.38);transition:color .3s;position:relative;padding-right:16px}
+#hy-list li{font-family:"Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;font-size:14px;line-height:2.1;color:rgba(238,244,248,.38);transition:color .3s;position:relative;padding-right:16px}
 #hy-list li::after{content:"";position:absolute;right:0;top:50%;width:8px;height:1px;background:currentColor}
 #hy-list li.on{color:var(--sy-ink)}#hy-list li.on::after{width:12px;box-shadow:0 0 0 .5px var(--sy-ink)}
 #hy-hud svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
@@ -1393,7 +1393,7 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 html,body{background:#0b131a;color:var(--ink)}
 .hd.solid{background:rgba(10,17,24,.88);color:var(--ink);box-shadow:0 1px 0 var(--line)}
 .hd .cta,.hd.solid .cta{background:#eef4f8;color:#0b131a}
-.w2 .lab{font-family:"IBM Plex Mono","IBM Plex Sans KR",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.w2 .lab{font-family:"IBM Plex Mono","Pretendard Variable","Pretendard",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 body #company,body #technology,body #quality,body #news,body #gallery{background:#0b131a!important;color:var(--ink)!important}
 body #business,body #brand,body #history{background:#0f1a23!important;color:var(--ink)!important}
 body #contact{background:#070c11!important}
@@ -1409,6 +1409,6 @@ body:not(.vb) .pat,body:not(.vb) .pat dl div{border-color:var(--line)}
 #hy-end{opacity:1!important;left:0;right:auto;bottom:9%;text-align:left;padding-left:max(28px,env(safe-area-inset-left,0px))}
 #hy-end .sy-sl{margin:0 0 12px;font-size:clamp(26px,4.2vw,64px);line-height:1.05;letter-spacing:.06em;font-weight:500}
 #hy-end .sy-ko{font-size:clamp(15px,1.5vw,22px);color:#eef4f8}
-#hy-end .sy-dim{margin-top:10px;font-family:"IBM Plex Sans KR",sans-serif;letter-spacing:0;font-size:14px}
+#hy-end .sy-dim{margin-top:10px;font-family:"Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;font-size:14px}
 #story::before{content:"PROCESS · 원료육에서 배송까지";position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:108px;z-index:2;font-size:12px;letter-spacing:.14em;color:#9fc8e2}
 main figure,main figure img,.w2 img{border-radius:0!important}
