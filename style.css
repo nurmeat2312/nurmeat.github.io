@@ -1474,3 +1474,6 @@ body:not(.vb) #history .year li.hl{color:#fff;font-weight:800;font-size:clamp(19
 .hx-copy{bottom:12%}.hx-copy h1{margin-top:0}
 .hx-ko{margin-top:34px !important;font-size:clamp(19px,2.3vw,36px);font-weight:400;letter-spacing:.16em;color:rgba(243,239,230,.92)}
 @media (max-width:700px){.hx-copy{bottom:12%}.hx-ko{font-size:5vw;letter-spacing:.1em;margin-top:22px !important}}
+
+.hx-eye{font-size:14px;letter-spacing:.3em}.hx-copy h1{margin-top:22px}
+@media (max-width:700px){.hx-eye{font-size:11px}.hx-copy h1{margin-top:14px}}
