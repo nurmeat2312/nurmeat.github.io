@@ -1365,6 +1365,8 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 .sy-prog span{position:absolute;left:0;top:0;height:1px;width:100%;background:var(--sy-ink);transform-origin:0 50%;transform:scaleX(0)}
 #sy-ch{position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:50%;transform:translateY(-50%);opacity:0;text-transform:uppercase}
 #sy-ch p{margin:0;font-size:19px;font-weight:500;line-height:2;letter-spacing:.1em}#sy-ch p.sy-dim{font-size:13px;font-weight:400;margin-bottom:6px}#sy-ch p.sy-ko{font-size:19px;font-weight:500;letter-spacing:.02em}
+.sy-bd{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;will-change:opacity,transform;filter:brightness(.7) contrast(1.06) saturate(.95)}
+#sy-bdv{filter:none;background:linear-gradient(180deg,rgba(7,12,17,.72) 0,rgba(7,12,17,.12) 26%,rgba(7,12,17,.1) 55%,rgba(7,12,17,.88) 100%),radial-gradient(120% 90% at 50% 50%,rgba(7,12,17,0) 40%,rgba(7,12,17,.6) 100%)}
 #sy-end{position:absolute;left:0;right:0;bottom:11%;text-align:center;opacity:0;padding:0 16px}
 #sy-end p{margin:0 0 8px}#sy-end .sy-sl{font-size:40px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}#sy-end .sy-ko{font-size:19px;letter-spacing:.04em;color:var(--sy-ink2)}
 @media (max-width:700px){body{font-size:11px}.sy-top img{height:28px}.sy-tag b{font-size:12px}#sy-list{display:none}#sy-st .sy-nm{font-size:30px}#sy-ch{top:84px;transform:none}#sy-ch p,#sy-ch p.sy-ko{font-size:12px;line-height:1.8}#sy-end .sy-sl{font-size:20px;letter-spacing:.1em}#sy-end .sy-ko{font-size:14px}}
@@ -1431,3 +1433,8 @@ body:not(.vb) #history .year{border-color:var(--line)}
 .proof li i{font-style:normal;font-size:13.500px;line-height:1.6;color:var(--ink-2);margin-top:auto}
 .proof li.key{background:#e23a2e;border-color:#e23a2e}.proof li.key span,.proof li.key i{color:rgba(255,255,255,.86)}.proof li.key b{color:#fff;font-size:clamp(24px,2.4vw,38px)}
 @media (max-width:980px){.proof{grid-template-columns:repeat(2,1fr)}.proof li.key{grid-column:1/-1}}
+/* 연혁·인증의 핵심 항목: 형광펜 강조 */
+body:not(.vb) #history .year li.hl{color:#fff;font-weight:800;font-size:clamp(19px,1.5vw,24px)}
+#history .year li.hl div,#quality .rows li:nth-child(-n+2) b{text-decoration:underline;text-decoration-color:rgba(226,58,46,.85);text-decoration-thickness:.42em;text-underline-offset:-.14em;text-decoration-skip-ink:none}
+#history .year li.hl div small{text-decoration:none;display:block}
+#quality .rows li:nth-child(-n+2) b{font-size:clamp(24px,2.3vw,36px);color:#fff}
