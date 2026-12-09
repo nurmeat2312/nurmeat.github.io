@@ -342,7 +342,7 @@ function filmCv(win){var c=cvs(512,256),x=c.getContext('2d');
   x.fillStyle='#2a180e';x.textAlign='center';x.font='700 30px Pretendard,sans-serif';x.fillText('널',ox+212,84);x.fillText('품',ox+212,124);x.font='700 19px Pretendard,sans-serif';x.fillText('Meat Meets Wellness',ox+128,236);
   if(win)x.clearRect(ox+18,24,152,160);else{x.fillStyle='#24150c';x.fillRect(ox+18,24,152,160);}}
  var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.wrapS=t.wrapT=T.RepeatWrapping;return t;}
-var filmT=filmCv(false), lidT=filmCv(true); lidT.repeat.set(.5,1);
+var filmT=new T.TextureLoader().load('./assets/photo/story-film.png'); filmT.encoding=T.sRGBEncoding; filmT.wrapS=filmT.wrapT=T.RepeatWrapping; var lidT=filmCv(true); lidT.repeat.set(.5,1);
 var rollM=new T.MeshStandardMaterial({map:filmT,roughness:.35,envMapIntensity:.6,transparent:true,opacity:0,fog:false});
 var webM=new T.MeshStandardMaterial({map:filmT,roughness:.3,envMapIntensity:.6,transparent:true,opacity:0,side:T.DoubleSide,fog:false});
 var lidM=new T.MeshStandardMaterial({map:lidT,roughness:.2,envMapIntensity:.9,transparent:true,opacity:0,alphaTest:.3,side:T.DoubleSide,fog:false});
@@ -357,7 +357,7 @@ station(-2.0,1.5); var formB=mb(thG,.92,.3,1.2,-2.0,.2,0,thM);
 station(1.0,1.6); var sealB=mb(thG,.94,.36,1.24,1.0,.3,0,thM);
 mb(thG,.06,1.3,.06,1.55,.05,.66,thD); mb(thG,.06,1.3,.06,1.55,.05,-.66,thD); mb(thG,.1,.08,1.4,1.55,.7,0,thD); var cutB=mb(thG,.02,.34,1.2,1.55,.15,0,thL);
 mb(thG,.07,2.3,.07,-.25,.55,.66,thD); mb(thG,.07,2.3,.07,-.25,.55,-.66,thD);
-var tRoll=new T.Mesh(new T.CylinderGeometry(.36,.36,1.12,40),rollM); tRoll.rotation.x=1.5708; tRoll.position.set(-.25,1.5,0); thG.add(tRoll); filmT.repeat.set(2,1);
+var tRoll=new T.Mesh(new T.CylinderGeometry(.36,.36,1.12,40),rollM); tRoll.rotation.x=1.5708; tRoll.position.set(-.25,1.5,0); thG.add(tRoll); filmT.repeat.set(3,1);
 var wb=mb(thG,1.86,.008,1.1,.12,.5,0,webM); wb.rotation.z=-1.283;
 var gr=new T.Mesh(new T.CylinderGeometry(.06,.06,1.2,16),thL); gr.rotation.x=1.5708; gr.position.set(.42,-.47,0); thG.add(gr);
 mb(thG,1.1,.008,1.1,.98,-.545,0,webM);
@@ -427,17 +427,14 @@ var dsT=(function(){var W=1024,H=1004,c=cvs(W,H),x=c.getContext('2d');
  x.fillStyle='#3a2315';x.fillRect(0,0,W,H);
  x.fillStyle='rgba(214,170,110,.42)';for(var yy=10;yy<H;yy+=14)for(var xx=10+((yy/14)%2?7:0);xx<W;xx+=14){if(xx>64&&xx<W-64&&yy>64&&yy<H-64)continue;x.beginPath();x.arc(xx,yy,2.6,0,6.3);x.fill();}
  x.fillStyle='#2b190f';x.fillRect(64,64,W-128,H-128);
- x.fillStyle='#d9b56c';x.fillRect(676,120,250,440);x.strokeStyle='#2b190f';x.lineWidth=3;x.strokeRect(690,134,222,412);
- x.fillStyle='#2b190f';x.textAlign='center';x.font='700 17px Pretendard,sans-serif';x.fillText('PREMIUM HEALTHY MEAT',801,170);
- x.font='800 104px Pretendard,sans-serif';x.fillText('널품',801,290);
- x.beginPath();x.ellipse(801,420,82,58,0,0,3.1416);x.fill();x.fillStyle='#b8793f';x.beginPath();x.ellipse(772,404,58,30,-.35,3.4,6.2);x.fill();
+ var lg=new Image();lg.onload=function(){x.drawImage(lg,70,268,250,84,672,250,258,87);x.drawImage(lg,140,10,170,80,700,120,200,94);tq.needsUpdate=true;};lg.src='./assets/photo/story-film.png';
  x.fillStyle='#d9b56c';x.fillRect(64,812,W-128,128);x.fillStyle='#2b190f';x.fillRect(96,836,250,40);x.fillStyle='#f1e2c0';x.font='700 26px Pretendard,sans-serif';x.textAlign='left';x.fillText('부드러움을 품다',110,865);
  x.fillStyle='#2b190f';x.font='800 50px Pretendard,sans-serif';x.fillText('Meat, Meets Wellness',96,925);
  [['고단백',720],['저지방',850]].forEach(function(b){x.strokeStyle='#d9b56c';x.lineWidth=5;x.beginPath();x.arc(b[1],690,52,0,6.3);x.stroke();x.lineWidth=2;x.beginPath();x.arc(b[1],690,43,0,6.3);x.stroke();x.fillStyle='#d9b56c';x.font='700 26px Pretendard,sans-serif';x.textAlign='center';x.fillText(b[0],b[1],699);});
  x.clearRect(104,112,540,664);
- var t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;t.anisotropy=8;return t;})();
+ var tq=new T.CanvasTexture(c);tq.encoding=T.sRGBEncoding;tq.anisotropy=8;return tq;})();
 var pchH=new T.MeshPhysicalMaterial({map:dsT,transparent:true,alphaTest:.5,roughness:.3,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:.7,emissive:new T.Color(0xbcd6e6),emissiveIntensity:0,side:T.DoubleSide,fog:false});
-var pchBk=new T.MeshStandardMaterial({color:0x140c07,roughness:.5,envMapIntensity:.5,side:T.DoubleSide,fog:false});
+var pchBk=new T.MeshStandardMaterial({map:new T.TextureLoader().load('./assets/photo/story-film.png',function(t){t.encoding=T.sRGBEncoding;}),roughness:.45,envMapIntensity:.5,fog:false}), pchIn=new T.MeshStandardMaterial({color:0x140c07,roughness:.5,envMapIntensity:.5,fog:false});
 var pchF=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.06,clearcoat:1,clearcoatRoughness:.04,envMapIntensity:1.3,transparent:true,opacity:.13,depthWrite:false,fog:false});
 var lidG=new T.PlaneGeometry(1,.98), flmG=new T.PlaneGeometry(.53,.65,14,14);(function(){var P=flmG.attributes.position;for(var i=0;i<P.count;i++){var u=P.getX(i)/.53,v=P.getY(i)/.65,r=u*u*4+v*v*4;P.setZ(i,r<1?Math.pow(1-r,.5)*.055:0);}flmG.computeVertexNormals();})();
 var frostT=(function(){var c=cvs(256,256),x=c.getContext('2d'),g=x.createRadialGradient(128,128,30,128,128,180);g.addColorStop(0,'rgba(235,246,255,.28)');g.addColorStop(.6,'rgba(235,246,255,.62)');g.addColorStop(1,'rgba(245,251,255,.96)');x.fillStyle=g;x.fillRect(0,0,256,256);
@@ -445,7 +442,7 @@ var frostT=(function(){var c=cvs(256,256),x=c.getContext('2d'),g=x.createRadialG
  for(var i=0;i<900;i++){x.fillStyle='rgba(255,255,255,'+(.3+hs(i,9,9)*.6)+')';x.fillRect(hs(i,3,8)*256,hs(i,6,2)*256,1.4,1.4);}
  return new T.CanvasTexture(c);})();
 var frostM=new T.MeshStandardMaterial({map:frostT,color:0xffffff,roughness:.9,emissive:new T.Color(0x9fc4dc),emissiveIntensity:.35,transparent:true,opacity:0,depthWrite:false,fog:false});
-function pouch(sc){var q=new T.Group();var bk=new T.Mesh(lidG,pchBk);bk.position.z=-.035;q.add(bk);
+function pouch(sc){var q=new T.Group();var bk=new T.Mesh(lidG,pchBk);bk.position.z=-.036;bk.rotation.y=3.1416;q.add(bk);var bi=new T.Mesh(lidG,pchIn);bi.position.z=-.034;q.add(bi);
  var st=new T.Mesh(sliceG,meatMs);st.scale.setScalar(.25);st.position.set(-.134,.047,.0);st.rotation.z=.9;q.add(st);
  var ld=new T.Mesh(lidG,pchH);ld.position.z=.036;q.add(ld);var fl=new T.Mesh(flmG,pchF);fl.position.set(-.134,.047,.03);q.add(fl);var fr=new T.Mesh(lidG,frostM);fr.position.z=.095;fr.renderOrder=4;q.add(fr);q.scale.setScalar(sc);return q;}
 var heroPouch=pouch(2.25); heroPouch.visible=false; packG.add(heroPouch);
