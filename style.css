@@ -1479,3 +1479,8 @@ body:not(.vb) #history .year li.hl{color:#fff;font-weight:800;font-size:clamp(19
 @media (max-width:700px){.hx-eye{font-size:11px}.hx-copy h1{margin-top:14px}}
 
 blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;text-decoration:underline;text-decoration-color:rgba(226,58,46,.9);text-decoration-thickness:.4em;text-underline-offset:-.12em;text-decoration-skip-ink:none}
+
+.hx-eye{font-size:clamp(15px,1.55vw,23px);letter-spacing:.18em;font-weight:500}
+@media (max-width:700px){.hx-eye{font-size:3.5vw;letter-spacing:.1em}}
+
+#hx-glow{position:absolute;left:0;top:0;width:min(92vw,128vh);height:min(72vw,100vh);z-index:1;opacity:0;pointer-events:none;will-change:transform,opacity;background:radial-gradient(closest-side,rgba(236,62,46,.62) 0%,rgba(196,40,30,.4) 34%,rgba(120,20,16,.18) 62%,rgba(60,10,8,0) 100%);filter:blur(6px)}
