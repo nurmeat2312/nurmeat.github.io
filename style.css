@@ -1467,3 +1467,10 @@ body:not(.vb) #history .year li.hl{color:#fff;font-weight:800;font-size:clamp(19
 @keyframes hxsc{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media (max-width:700px){.hx-copy{left:20px;right:20px;bottom:17%}.hx-copy h1{font-size:15.4vw}.hx-eye{font-size:10px;letter-spacing:.22em;gap:10px}.hx-eye i{width:22px}.hx-ko{letter-spacing:.16em}.hx-mid{display:none}.hx-meta{left:20px;right:20px;font-size:10px}.hx-stage{background:radial-gradient(90% 46% at 50% 30%,#211713 0%,#0d0a09 60%,#070606 100%)}}
 @media (prefers-reduced-motion:reduce){.hx-copy h1 .l i,.hx-eye,.hx-ko,.hx-meta,.hx-stage canvas{transition:none}.hx-sc i{animation:none}}
+
+#hx-ecg{position:absolute;left:0;top:13%;width:100%;height:27%;z-index:1;pointer-events:none;display:block}
+@media (max-width:700px){#hx-ecg{top:9%;height:20%}}
+
+.hx-copy{bottom:12%}.hx-copy h1{margin-top:0}
+.hx-ko{margin-top:34px !important;font-size:clamp(19px,2.3vw,36px);font-weight:400;letter-spacing:.16em;color:rgba(243,239,230,.92)}
+@media (max-width:700px){.hx-copy{bottom:12%}.hx-ko{font-size:5vw;letter-spacing:.1em;margin-top:22px !important}}

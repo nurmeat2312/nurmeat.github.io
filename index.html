@@ -57,19 +57,35 @@
   <div id="hero1"><div class="hx-track"><div class="hx-stage">
   <video id="hx-v" muted loop playsinline preload="none" poster="./assets/photo/hero-poster.jpg" src="./assets/video/hero.mp4"></video>
   <div id="hx-veil"></div>
+  <canvas id="hx-ecg" aria-hidden="true"></canvas>
   <div class="hx-copy">
-    <p class="hx-eye"><span>NURMEAT</span><i></i><span>육류 식품제조 전문기업</span></p>
     <h1 aria-label="Meat Meets Wellness"><span class="l"><i>MEAT</i></span><span class="l t"><i>MEETS</i></span><span class="l"><i>WELLNESS</i></span></h1>
     <p class="hx-ko">고기와 건강이 만나는 지점</p>
   </div>
   <canvas id="hx-c" aria-hidden="true"></canvas>
   <div class="hx-grain"></div>
-  <div class="hx-meta"><span class="hx-sc"><i></i>SCROLL</span><span class="hx-mid">HACCP 인증 · 대구 자체 공장</span><span>35.87°N 128.60°E</span></div>
 </div></div></div>
 <script>
+(function(){
+var c=document.getElementById('hx-ecg'); if(!c||!c.getContext) return; var x=c.getContext('2d'),W=0,H=0,d=1,t0=performance.now(); window.__hxT0=t0;
+function g(p,m,w,a){var k=(p-m)/w;return a*Math.exp(-k*k);}
+function ecg(p){return g(p,.2,.028,.09)+g(p,.345,.009,-.13)+g(p,.372,.0095,1)+g(p,.4,.011,-.26)+g(p,.6,.045,.2);}
+function size(){d=Math.min(window.devicePixelRatio||1,2);W=c.clientWidth;H=c.clientHeight;c.width=Math.round(W*d);c.height=Math.round(H*d);}
+window.addEventListener('resize',size);size();
+function draw(now){requestAnimationFrame(draw); if(!W||c.getBoundingClientRect().bottom<0) return;
+ var t=(now-t0)/1000, B=Math.max(190,Math.min(340,W*.24)), sp=Math.max(230,W/3.6), hx=(t*sp)%(W+80), A=H*.44, y0=H*.62, N=46, tail=W*.8;
+ x.setTransform(d,0,0,d,0,0); x.clearRect(0,0,W,H); x.lineWidth=1.5; x.lineJoin='round'; x.lineCap='round'; x.shadowColor='rgba(226,58,46,.55)'; x.shadowBlur=8;
+ for(var s=0;s<N;s++){var xa=hx-tail*(s+1)/N, xb=hx-tail*s/N; if(xb<0) break; xa=Math.max(0,xa);
+  x.strokeStyle='rgba(226,58,46,'+(.95*Math.pow(1-s/N,1.6)).toFixed(3)+')'; x.beginPath();
+  for(var px=xa;px<=xb+1;px+=1.5){var yy=y0-ecg((px%B)/B)*A; if(px===xa)x.moveTo(px,yy);else x.lineTo(px,yy);} x.stroke();}
+ var bp=(hx%B)/B; window.__hxPulse=hx<=W?(g(bp,.4,.05,1)+g(bp,.55,.06,.4)):0;
+ if(hx<=W){x.shadowBlur=14;x.fillStyle='#ff6a5c';x.beginPath();x.arc(hx,y0-ecg((hx%B)/B)*A,2.4,0,6.3);x.fill();}
+}
+requestAnimationFrame(draw);
+})();
 (function boot(){
 var T=window.THREE; if(!T){setTimeout(boot,60);return;}
-var root=document.getElementById('hero1'), tr=root.querySelector('.hx-track'), stage=root.querySelector('.hx-stage'), cv=document.getElementById('hx-c'), vid=document.getElementById('hx-v'), veil=document.getElementById('hx-veil'), copy=root.querySelector('.hx-copy'), meta=root.querySelector('.hx-meta');
+var root=document.getElementById('hero1'), tr=root.querySelector('.hx-track'), stage=root.querySelector('.hx-stage'), cv=document.getElementById('hx-c'), vid=document.getElementById('hx-v'), veil=document.getElementById('hx-veil'), copy=root.querySelector('.hx-copy');
 function cl(x){return Math.min(1,Math.max(0,x));}
 function ss(a,b,x){x=cl((x-a)/(b-a));return x*x*(3-2*x);}
 function lp(a,b,t){return a+(b-a)*t;}
@@ -111,13 +127,13 @@ window.addEventListener('scroll',rd,{passive:true});rd();pS=p;
 var t0=0,playing=false;
 function frame(now){requestAnimationFrame(frame);
  if(tr.getBoundingClientRect().bottom<-50){if(playing){vid.pause();playing=false;}return;}
- if(!ready)return; if(!t0){t0=now;root.classList.add('on');}
+ if(!ready||now-(window.__hxT0||0)<1900)return; if(!t0){t0=now;root.classList.add('on');}
  var t=(now-t0)/1000; pS+=(p-pS)*.08; mx+=(tx-mx)*.04; my+=(ty-my)*.04;
  var k=cl(t/3.2); k=1-Math.pow(1-k,4);
  var halfW=Math.tan(.2443)*10*cam.aspect, fit=Math.min(1,cam.aspect/1.45);
  var hx=mob?0:Math.min(1.75,halfW-1.9*fit), hy=mob?1.25:.12, hs=mob?Math.min(.8,cam.aspect*1.25):fit;
  cam.position.set(mx*.18,-my*.12,10); cam.lookAt(0,0,0);
- var sc=lp(3.4,1,k)*hs*lp(1,.86,pS);
+ var sc=lp(3.4,1,k)*hs*lp(1,.86,pS)*(1+.04*(window.__hxPulse||0));
  g.scale.setScalar(sc);
  g.position.set(lp(hx*.25,hx,k)+pS*(mob?0:.25),lp(-.3,hy,k)+Math.sin(t*.6)*.05+pS*.35,0);
  g.rotation.set(lp(-.15,-.72,k)+my*.06-pS*.25,lp(.9,-.38,k)+Math.sin(t*.25)*.12+mx*.1+pS*1.05,lp(.5,.2,k));
@@ -125,7 +141,7 @@ function frame(now){requestAnimationFrame(frame);
  rdr.render(scene,cam);
  var vo=ss(.22,.78,pS); vid.style.opacity=vo; veil.style.opacity=vo;
  if(vo>.02&&!playing){var pr=vid.play();if(pr&&pr.catch)pr.catch(function(){});playing=true;} else if(vo<=.02&&playing){vid.pause();playing=false;}
- copy.style.transform='translate3d(0,'+(-pS*6).toFixed(2)+'vh,0)'; meta.style.opacity=1-ss(.5,.9,pS);
+ copy.style.transform='translate3d(0,'+(-pS*6).toFixed(2)+'vh,0)';
 }
 requestAnimationFrame(frame);
 })();
