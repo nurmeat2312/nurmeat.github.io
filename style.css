@@ -1395,8 +1395,8 @@ html,body{background:#0b131a;color:var(--ink)}
 .hd .cta,.hd.solid .cta{background:#eef4f8;color:#0b131a}
 .w2 .lab{font-family:"IBM Plex Mono","Pretendard Variable","Pretendard",monospace;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
 body #company,body #technology,body #quality,body #news,body #gallery{background:#0b131a!important;color:var(--ink)!important}
-body #business,body #brand,body #history{background:#0f1a23!important;color:var(--ink)!important}
-body #contact{background:#070c11!important}
+body #business,body #brand,body #history{background:linear-gradient(180deg,#0b131a 0,#101d28 22%,#101d28 78%,#0b131a 100%)!important;color:var(--ink)!important}
+body #contact{background:linear-gradient(180deg,#0b131a 0,#070c11 35%)!important}
 .skyb .lab{color:var(--sky)}.skyb .body{color:var(--ink-2)}.skyb,.skyb .hx{color:var(--ink)}
 body:not(.vb) #technology .lab,body:not(.vb) #history .lab{color:var(--sky)}
 body:not(.vb) #technology .chain.fx .node:not(.lit) .ic{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1px var(--line)}
@@ -1412,3 +1412,8 @@ body:not(.vb) .pat,body:not(.vb) .pat dl div{border-color:var(--line)}
 #hy-end .sy-dim{margin-top:10px;font-family:"Pretendard Variable","Pretendard",sans-serif;letter-spacing:0;font-size:14px}
 #story::before{content:"PROCESS · 원료육에서 배송까지";position:absolute;left:max(22px,env(safe-area-inset-left,0px));top:108px;z-index:2;font-size:12px;letter-spacing:.14em;color:#9fc8e2}
 main figure,main figure img,.w2 img{border-radius:0!important}
+/* 구역 사이 색이 끊기지 않게: 3D 화면의 위아래를 바탕색으로 풀어 준다 */
+#hero3,#story{background:#0b131a}
+#hy-stage::after,#sy-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(11,19,26,0),#0b131a);pointer-events:none}
+#sy-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(0deg,rgba(11,19,26,0),#0b131a);pointer-events:none;z-index:1}
+#hy-end,#hero3 .sy-bar,#story .sy-bar,#sy-end{z-index:2}
