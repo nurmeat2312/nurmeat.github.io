@@ -1417,3 +1417,4 @@ main figure,main figure img,.w2 img{border-radius:0!important}
 #hy-stage::after,#sy-stage::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,rgba(11,19,26,0),#0b131a);pointer-events:none}
 #sy-stage::before{content:"";position:absolute;left:0;right:0;top:0;height:18%;background:linear-gradient(0deg,rgba(11,19,26,0),#0b131a);pointer-events:none;z-index:1}
 #hy-end,#hero3 .sy-bar,#story .sy-bar,#sy-end{z-index:2}
+.bp figure,.bp figure img{border-radius:0!important}
