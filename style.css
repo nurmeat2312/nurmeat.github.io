@@ -1416,3 +1416,18 @@ main figure,main figure img,.w2 img{border-radius:0!important}
 @media (max-width:700px){.h1-cap{left:16px;right:16px;top:auto;bottom:27%;max-width:none;text-align:center}.h1-wm h1{font-size:8.6vw}.h1-wm p{font-size:11px;letter-spacing:.08em}}
 /* 대표 서명: 어두운 바탕에서 보이게 */
 .sign{filter:invert(1) brightness(1.6)}
+/* 인증 현황: 줄마다 선 그림 기호 */
+#quality .rows li.ci{position:relative;padding-left:64px}
+#quality .rows li.ci svg{position:absolute;left:4px;top:50%;width:36px;height:36px;transform:translateY(-50%);fill:none;stroke:var(--sky);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:700px){#quality .rows li.ci{padding-left:46px}#quality .rows li.ci svg{width:28px;height:28px;left:0}}
+/* 연혁: 지난 연도 숫자가 어두운 바탕에서 보이게 */
+body:not(.vb) #history .year .y{color:rgba(238,244,248,.38)}
+body:not(.vb) #history .year{border-color:var(--line)}
+/* 선정·인증 강조 띠 */
+.proof{list-style:none;margin:0 0 clamp(56px,7vw,110px);padding:0;display:grid;grid-template-columns:repeat(5,1fr);border-top:1px solid rgba(238,244,248,.5);border-left:1px solid var(--line)}
+.proof li{padding:26px 22px 30px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px;min-width:0}
+.proof li span{font-family:"IBM Plex Mono",monospace;font-size:12px;letter-spacing:.12em;color:var(--sky)}
+.proof li b{font-size:clamp(19px,1.75vw,28px);font-weight:800;line-height:1.25;letter-spacing:-.04em;color:var(--ink);word-break:keep-all}
+.proof li i{font-style:normal;font-size:13.500px;line-height:1.6;color:var(--ink-2);margin-top:auto}
+.proof li.key{background:#e23a2e;border-color:#e23a2e}.proof li.key span,.proof li.key i{color:rgba(255,255,255,.86)}.proof li.key b{color:#fff;font-size:clamp(24px,2.4vw,38px)}
+@media (max-width:980px){.proof{grid-template-columns:repeat(2,1fr)}.proof li.key{grid-column:1/-1}}
