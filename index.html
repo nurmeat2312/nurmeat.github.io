@@ -375,7 +375,7 @@ mb(fzG,4.7,4.5,.05,0,.1,-.62,fzW); for(var i=0;i<4;i++)mb(fzG,.02,4.5,.02,-1.76+
 [[-2.15,.22],[2.15,.22],[-2.15,-.42],[2.15,-.42]].forEach(function(p){mb(fzG,.08,3.3,.08,p[0],-.2,p[1],fzD);});
 mb(fzG,4.4,.5,1.0,0,1.82,-.1,fzM);
 var fzFans=[]; [-1.1,1.1].forEach(function(x){var ring=new T.Mesh(new T.TorusGeometry(.2,.025,10,32),fzD);ring.position.set(x,1.82,.41);fzG.add(ring);var bl=new T.Group();bl.position.set(x,1.82,.41);for(var k=0;k<3;k++){var b=new T.Mesh(new T.BoxGeometry(.36,.07,.01),fzD);b.rotation.z=k*2.094;bl.add(b);}fzG.add(bl);fzFans.push(bl);});
-var fzP=[]; [.95,0,-.95].forEach(function(y){[-1.3,0,1.3].forEach(function(x){if(!x&&!y)return;var g=new T.Group();var b=new T.Mesh(board.geometry,board.material);b.position.z=-.152;g.add(b);var m=new T.Mesh(sliceG,meatMs);m.scale.setScalar(.74);m.position.z=.04;g.add(m);g.add(new T.Mesh(skGT,skin2M));g.position.set(x,y,0);g.rotation.x=-.5;fzG.add(g);fzP.push(g);});});
+var fzP=[]; [.95,0,-.95].forEach(function(y){[-1.3,0,1.3].forEach(function(x){if(!x&&!y)return;var g=new T.Group();g.position.set(x,y,0);g.rotation.x=-.5;fzG.add(g);fzP.push(g);});});
 var fzMist=[];
 /* 4. 수비드 수조 */
 var tankG=new T.Group(); root.add(tankG);
@@ -421,6 +421,10 @@ var pchG=new T.PlaneGeometry(1,.98,36,36);(function(){var P=pchG.attributes.posi
  P.setZ(i,bl+Math.min(1,ed/.08)*.012+(vn(x*9,y*9,2)-.5)*.01*Math.min(1,ed/.05));}pchG.computeVertexNormals();})();
 var pchM=new T.MeshPhysicalMaterial({map:pchT,roughness:.42,clearcoat:.3,clearcoatRoughness:.2,envMapIntensity:.3,fog:false});
 var pchB=new T.MeshPhysicalMaterial({color:0x1a120c,roughness:.3,clearcoat:1,envMapIntensity:.9,side:T.BackSide,fog:false});
+var pchH=new T.MeshPhysicalMaterial({map:pchT,roughness:.3,clearcoat:.8,clearcoatRoughness:.12,envMapIntensity:.7,emissive:new T.Color(0xbcd6e6),emissiveIntensity:0,fog:false});
+function pouch(sc){var q=new T.Group();q.add(new T.Mesh(pchG,pchH));q.add(new T.Mesh(pchG,pchB));q.scale.setScalar(sc);return q;}
+var heroPouch=pouch(2.25); heroPouch.visible=false; packG.add(heroPouch);
+fzP.forEach(function(g){g.add(pouch(2.25));});
 var tkP=[],tankT=0;
 var surfG=new T.PlaneGeometry(2.98,1.48,96,48); surfG.rotateX(-1.5708);
 var surfM=new T.MeshPhysicalMaterial({color:0xffffff,roughness:.04,metalness:0,clearcoat:1,clearcoatRoughness:.02,envMapIntensity:2.6,transparent:true,opacity:0,depthWrite:false,fog:false});
@@ -456,8 +460,7 @@ var wrapM2=null;
 var cubeM=new T.MeshStandardMaterial({color:0xe6f1f7,roughness:.12,metalness:0,envMapIntensity:1.6,flatShading:true,transparent:true,opacity:0,fog:false});
 var SLOT=[];for(var ly=0;ly<4;ly++)for(var sz=0;sz<2;sz++)for(var sx=0;sx<3;sx++)SLOT.push([(sx-1)*.5,-.4+ly*.235,(sz?-.28:.28)]);var clones=[];
 var meatBx=meatM.clone(); meatBx.clearcoat=.12; meatBx.envMapIntensity=.3; meatBx.roughness=.6; meatBx.color.setHex(0xd98f8f);
-for(var i=1;i<SLOT.length;i++){var m=new T.Mesh(sliceG,[meatBx,meatSide]);m.scale.setScalar(.26);m.position.set(SLOT[i][0],SLOT[i][1],SLOT[i][2]);m.rotation.set(-1.5708,0,(i%3-1)*.25);m.userData.y=SLOT[i][1];
- var w=new T.Mesh(sliceG,wrapM2=wrapM2||new T.MeshPhysicalMaterial({color:0xffffff,roughness:.08,clearcoat:1,clearcoatRoughness:.1,envMapIntensity:.45,transparent:true,opacity:.1,depthWrite:false,fog:false}));w.scale.set(1.05,1.07,1.18);m.add(w);load.add(m);clones.push(m);}
+for(var i=1;i<SLOT.length;i++){var m=pouch(.5);m.position.set(SLOT[i][0],SLOT[i][1],SLOT[i][2]);m.rotation.set(-1.5708,0,(i%3-1)*.25+(i%2?3.1416:0));m.userData.y=SLOT[i][1];load.add(m);clones.push(m);}
 var kraft=new T.MeshStandardMaterial({color:0x9c6b3a,roughness:.92,metalness:0,envMapIntensity:.35,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
 var kraftIn=new T.MeshStandardMaterial({color:0x6e4a28,roughness:.95,envMapIntensity:.2,side:T.DoubleSide,transparent:true,opacity:0,fog:false});
 var hidden=new T.MeshBasicMaterial({visible:false});
@@ -496,6 +499,9 @@ function tk(w,h,d,x,y,z,m){var o=new T.Mesh(new T.BoxGeometry(w,h,d),m);o.positi
   var h=new T.Mesh(new T.CylinderGeometry(.13,.13,.18,24),hubM);h.rotation.x=1.5708;h.position.copy(w.position);truckG.add(h);});
 })();
 var sideP=tk(2.7,1.56,.02,-.6,.28,.52,sideM);
+var blkM=new T.MeshBasicMaterial({color:0xff9a1f,transparent:true,opacity:0,fog:false}), smoke=[];
+[[2.03,-.3,.44],[2.03,-.3,-.44],[-1.97,-.38,.5],[-1.97,-.38,-.5]].forEach(function(p){var o=tk(.05,.09,.12,p[0],p[1],p[2],blkM);o.castShadow=false;});
+var exP=tk(.5,.06,.06,-1.75,-.66,.3,darkM);
 var trLogoM=new T.MeshBasicMaterial({map:logoT,transparent:true,opacity:0,depthWrite:false,side:T.DoubleSide,fog:false});
 var trLogo=new T.Mesh(new T.PlaneGeometry(1.15,1.15*128/198),trLogoM); trLogo.position.set(-.6,.3,.535); truckG.add(trLogo);
 var facG=new T.Group(); root.add(facG); var facM=lineM(), fA=[];
@@ -546,6 +552,7 @@ if(KOREA){(function(){
 var softT=(function(){var c=cvs(128,128),x=c.getContext('2d'),g=x.createRadialGradient(64,64,0,64,64,64);
  g.addColorStop(0,'rgba(255,255,255,1)');g.addColorStop(.35,'rgba(255,255,255,.45)');g.addColorStop(1,'rgba(255,255,255,0)');x.fillStyle=g;x.fillRect(0,0,128,128);return new T.CanvasTexture(c);})();
 var mist=[];
+for(var i=0;i<7;i++){var sk=new T.Sprite(new T.SpriteMaterial({map:softT,color:0xc9d2d8,transparent:true,opacity:0,depthWrite:false,fog:false}));sk.userData={ph:i/7};truckG.add(sk);smoke.push(sk);}
 for(var i=0;i<6;i++){var fm=new T.Sprite(new T.SpriteMaterial({map:softT,color:0xdfefff,transparent:true,opacity:0,depthWrite:false,fog:false}));fm.userData={x:(i-2.5)*.75,ph:i/6,sp:.22+Math.random()*.08};fzG.add(fm);fzMist.push(fm);}
 for(var i=0;i<7;i++){var sm2=new T.Sprite(new T.SpriteMaterial({map:softT,color:0xffffff,transparent:true,opacity:0,depthWrite:false,fog:false}));sm2.userData={x:(Math.random()-.5)*2.4,ph:Math.random(),sp:.12+Math.random()*.1};tankG.add(sm2);steam.push(sm2);}
 for(var i=0;i<10;i++){var m=new T.Sprite(new T.SpriteMaterial({map:softT,color:0x9fc0d6,transparent:true,opacity:0.05+Math.random()*0.06,depthWrite:false,fog:false}));
@@ -639,7 +646,8 @@ function frame(now){
  blade.position.set(mob?.1:.2,-.75+1.3*(1-Math.sin(Math.min(ac/.5,1)*1.5708)*(ac<.5?1:1-ss(.5,.9,ac))),.2);
  aBlade.set(.9,1.2+yo,.8); ctr.localToWorld(aBlade); root.worldToLocal(aBlade); aBlade.y+=yo;
  var slO=win(.125,.25,s,.02); slG.visible=slO>.01; mcM.opacity=mcD.opacity=mcB.opacity=mcR.opacity=mcGn.opacity=mcL.opacity=mcK.opacity=mcY.opacity=slO; mcA.opacity=slO*.14;
- var thO=ss(.262,.285,s)*(1-ss(.372,.392,s)), fzO=chill*(1-ss(.588,.606,s));
+ var thO=ss(.262,.285,s)*(1-ss(.34,.366,s)), hp=s>.3;
+ var fzO=chill*(1-ss(.588,.606,s));
  thG.visible=thO>.01; thM.opacity=thD.opacity=thW.opacity=thK.opacity=thL.opacity=rollM.opacity=lidM.opacity=scrM.opacity=thO; webM.opacity=thO*.92;
  if(thO>.01){var tsS=.84*Math.min(1,cam.aspect/1.78); thG.scale.setScalar(tsS); thG.position.set(-.25*tsS,-.1,0);
   var ca=(t/1.5)%1, adv=ca<.4?ss(0,1,ca/.4):1, dw=ca<.4?0:(ca-.4)/.6, prs=Math.sin(dw*3.1416);
@@ -651,7 +659,8 @@ function frame(now){
  if(fzO>.01){var fS=Math.min(1,cam.aspect/1.35); fzG.scale.setScalar(fS); for(var i=0;i<fzFans.length;i++)fzFans[i].rotation.z=t*9;
   for(var i=0;i<fzP.length;i++)fzP[i].scale.setScalar(Math.max(.5*ss(0,1,cl(fzO*1.6-i*.07)),.0001));
   for(var i=0;i<fzMist.length;i++){var fm=fzMist[i],fu=fm.userData,fq=(t*fu.sp+fu.ph)%1;fm.position.set(fu.x+Math.sin(t+i)*.15,1.5-fq*3.2,.5);fm.scale.set(1.5+fq,1.2+fq*1.4,1);fm.material.opacity=fzO*.16*Math.sin(fq*3.1416);}}
- skin.visible=pk>.35; skin.scale.setScalar(Math.max(ss(.35,1,pk),.0001)); skinMorph(vac*vac*vac); skinM.roughness=.06+chill*.5;
+ heroPouch.visible=hp; pieces[0].visible=!hp; pchH.emissiveIntensity=chill*.3*(1-bx); pchH.roughness=.3+chill*.35*(1-bx);
+ skin.visible=pk>.35&&!hp; skin.scale.setScalar(Math.max(ss(.35,1,pk),.0001)); skinMorph(vac*vac*vac); skinM.roughness=.06+chill*.5;
  bagM.opacity=0; filmM.opacity=0; wrapM.opacity=pk*(.3+chill*.42); wrapM.roughness=.05+chill*.5; wrapM.color.setRGB(1-chill*.12,1-chill*.04,1); wrap.visible=pk>.01; var ve=vac*vac*vac; wrap.scale.set(lp(1.5,1.05,ve),lp(1.75,1.07,ve),lp(2.8,1.18,ve)); wrapM.opacity=0; wrap.visible=false; packG.children[1].scale.setScalar(lp(1.0,.8,ve)); film.scale.setScalar(lp(1.0,.8,ve)); film.visible=pk>.01; 
  tankG.visible=tankIn>.01; tankG.scale.setScalar(mob?.7:1.12); tankT=tankIn>.6?cl(tankT+dt/1.9):(tankIn<.05?0:tankT); for(var j=0;j<tkP.length;j++){var tg2=tkP[j],u2=tg2.userData,tf=cl((tankT*(tkP.length+5)-u2.o)/6),te=1-Math.pow(1-tf,3);tg2.visible=tf>0;tg2.position.set(Math.max(-1.1,Math.min(1.1,u2.x+Math.sin(t*u2.s1+u2.p1)*.2*te)),Math.min(.72,u2.y+(1-te)*2.9+Math.sin(t*u2.s2*1.6+u2.p2)*.09*te),u2.z+Math.cos(t*u2.s1*.8+u2.p2)*.09*te);tg2.rotation.set(u2.rx+Math.sin(t*u2.s2*1.3+u2.p1)*.2,u2.ry+Math.sin(t*u2.s1*1.1+u2.p2)*.22,u2.rz+Math.sin(t*.5+u2.p1)*.4+(1-te)*1.3);} tankG.rotation.x=1.22*tankIn; tankG.position.y=-.35*tankIn; surfM.opacity=tankIn*.2; surf.visible=tankIn>.02; if(tankIn>.02)surfWave(t);
  tankM.opacity=0; skinF.visible=false; skinF2.visible=true; skin2M.roughness=.08+chill*.4; skin2M.opacity=.12+chill*.3; waterM.opacity=tankIn; water.visible=tankIn>.02; bubM.opacity=tankIn*.95; steelM.opacity=steelD.opacity=blackM.opacity=tankIn; glowM.opacity=0; glassM.opacity=0; lineW.material.opacity=0; for(var i=0;i<tankFade.length;i++)tankFade[i].opacity=tankIn; for(var i=0;i<steam.length;i++){var sp2=steam[i],u2=sp2.userData,k2=(t*u2.sp+u2.ph)%1;sp2.position.set(u2.x+Math.sin(t*.6+u2.ph*9)*.15,1.25+k2*1.5,0);sp2.scale.set(.9+k2*1.3,.9+k2*1.3,1);sp2.material.opacity=tankIn*.13*Math.sin(k2*3.1416);}
@@ -664,7 +673,7 @@ function frame(now){
  var P1=0,P2=0,P3=0,P4=0,PA=0;
  bds[0].style.opacity=P1;bds[1].style.opacity=P2;bds[2].style.opacity=P3;bds[3].style.opacity=P4;bds[4].style.opacity=PA;
  if(PA>.01){var zz=1.03+cl((s-.145)/.355)*.0; bds[0].style.transform='scale('+(1.04+cl((s-.145)/.11)*.08)+')';bds[1].style.transform='scale('+(1.04+cl((s-.255)/.075)*.08)+')';bds[2].style.transform='scale('+(1.04+cl((s-.33)/.07)*.08)+')';bds[3].style.transform='scale('+(1.04+cl((s-.4)/.1)*.08)+')';}
- ctr.scale.setScalar(lp(1,.35,bx)*Math.max(1-thO,.0001)*lp(1,.9*Math.min(1,cam.aspect/1.78),slO)*lp(1,.5*Math.min(1,cam.aspect/1.35),fzO)*Math.max(1-tankIn,.0001)*Math.max(1-PA,.0001)); if(bx>0){var ih=1-ss(0,.5,bx);ice.scale.multiplyScalar(Math.max(ih,.0001));edges.scale.copy(ice.scale);ice.visible=edges.visible=ih>.02&&ice.visible;} ctr.position.set(SLOT[0][0]*bx,Math.sin(t*.5)*.06*still+lp(0,SLOT[0][1],bx)+Math.sin(bx*3.1416)*.9,SLOT[0][2]*bx);
+ ctr.scale.setScalar(lp(1,.35,bx)*Math.max(1-thO,.0001)*lp(1,.9*Math.min(1,cam.aspect/1.78),slO)*lp(1,.5*Math.min(1,cam.aspect/1.35),fzO)*Math.max(1-tankIn,.0001)*Math.max(1-PA,.0001)); if(bx>0){var ih=1-ss(0,.5,bx);ice.scale.multiplyScalar(Math.max(ih,.0001));edges.scale.copy(ice.scale);ice.visible=edges.visible=ih>.02&&ice.visible;} ctr.position.set(SLOT[0][0]*bx,Math.sin(t*.5)*.06*still+lp(0,SLOT[0][1],bx)+Math.sin(bx*3.1416)*.9,SLOT[0][2]*bx); if(hp&&thO>0){var tz=.84*Math.min(1,cam.aspect/1.78);ctr.position.x+=2.35*tz*thO;ctr.position.y-=.75*tz*thO;}
  var fl=ss(.672,.705,s), fl0=ss(.66,.685,s); boxM.opacity=bx*.5*out; boxLogoM.opacity=ss(.5,1,bx)*out; tape.position.y=.565; kraft.opacity=kraftIn.opacity=ss(0,.5,bx); tape.material.opacity=ss(.7,1,fl); boxL.visible=boxLogo.visible=boxBody.visible=tape.visible=bx>.01; bagM.opacity*=(1-bx); filmM.opacity*=(1-bx);
  ctr.visible=fl<=.97; var dp=cl((s-.615)/.04);for(var i=0;i<clones.length;i++){var c=clones[i],d=cl(dp*(clones.length+3)-i-1.2),e=d*d;c.visible=d>0&&fl<=.97;c.position.y=c.userData.y+(1-e)*2.4+(d>=1?0:Math.sin(d*3.1416)*.05);c.rotation.x=-1.5708+(1-e)*1.2;}
  for(var i=0;i<2;i++){flaps[i].visible=bx>.01;flaps[i].rotation.x=flaps[i].userData.s*lp(2.05,-1.5708,fl);sflaps[i].visible=bx>.01;sflaps[i].userData.inner.rotation.x=lp(2.05,-1.5708,fl0);}
@@ -675,6 +684,7 @@ function frame(now){
  truckG.visible=(trIn>.01||arrT>.001)&&out>.01; truckM.opacity=.35; var open=Math.max(ss(.2,.8,tr),ss(0,.06,fillP))*(1-ss(0,.3,dv)); sideM.opacity=lp(1,.07,open); sideM.depthWrite=open<.5; trLogoM.opacity=lp(1,.12,open);
  truckG.scale.setScalar(Math.max(tS,.0001));
  truckG.position.set(lp(lp(-10,.35*tsc,arrE),DG.x,dv),lp(-.1,DG.y,dv)-((fillT>0&&fillT<1)?.016*Math.sin(cl((fu-.5)/.2)*3.1416):0),lp(0,.05,dv)); truckG.rotation.z=-.03*Math.sin(cl((arrT-.55)/.45)*3.1416);
+ var dep=win(.806,.862,s,.008); blkM.opacity=dep*(Math.sin(t*9)>0?1:.08); for(var i=0;i<smoke.length;i++){var sk=smoke[i],kq=(t*.9+sk.userData.ph)%1;sk.position.set(-2.05-kq*1.5,-.64+kq*kq*.7,.3+Math.sin(i*2.1)*.12*kq);sk.scale.setScalar(.18+kq*1.0);sk.material.opacity=dep*.6*(1-kq)*Math.min(1,kq*6);}
  truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv);
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
