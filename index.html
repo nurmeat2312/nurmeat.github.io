@@ -166,7 +166,7 @@ requestAnimationFrame(frame);
     </div>
   </section>
 
-  <script>window.__syCover=1;(function(){var b=document.getElementById('business');if(!b)return;function u(){var r=b.getBoundingClientRect(),v=innerWidth>900?Math.min(1,Math.max(0,1-r.top/innerHeight)):1;b.style.setProperty('--rise',v.toFixed(3));}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>
+  <script>window.__syCover=1;(function(){var b=null;function u(){b=b||document.getElementById('business');if(!b)return;var r=b.getBoundingClientRect(),v=innerWidth>900?Math.min(1,Math.max(0,1-r.top/innerHeight)):1;b.style.setProperty('--rise',v.toFixed(3));}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);addEventListener('DOMContentLoaded',u);addEventListener('load',u);u();})();</script>
 <div id="story">
 <div id="sy-track">
  <div id="sy-stage">
@@ -722,8 +722,10 @@ function frame(now){
  truckG.position.set(lp(lp(-10,.35*tsc,arrE),DG.x,dv),lp(-.1,DG.y,dv)-((fillT>0&&fillT<1)?.016*Math.sin(cl((fu-.5)/.2)*3.1416):0),lp(0,.05,dv)); truckG.rotation.z=-.03*Math.sin(cl((arrT-.55)/.45)*3.1416);
  var dep=win(.806,.862,s,.008); blkM.opacity=dep*(Math.sin(t*9)>0?1:.08); var hl=ss(.8,.815,s)*(1-ss(.86,.9,s)); beamM.opacity=hl*.42; lampM.opacity=hl*.9; for(var i=0;i<smoke.length;i++){var sk=smoke[i],kq=(t*.9+sk.userData.ph)%1;sk.position.set(-2.05-kq*1.5,-.64+kq*kq*.7,.3+Math.sin(i*2.1)*.12*kq);sk.scale.setScalar(.18+kq*1.0);sk.material.opacity=dep*.6*(1-kq)*Math.min(1,kq*6);}
  truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv); var cvv=window.__syCv, goD=cvv>=0?ss(0,.25,cvv):ss(.893,.918,s);
- if(cvv>=0){ if(goD>0){var gk=ss(0,.3,cvv); truckG.scale.multiplyScalar(1+gk*5.2); truckG.position.x=lp(truckG.position.x,.15,gk); truckG.position.y=lp(truckG.position.y,-.35,gk)+Math.sin(t*23)*.006*gk; truckG.rotation.z=-1.5708*ss(0,.2,cvv); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.2,cvv));}
-  var run=ss(.04,.95,cvv); mapG.position.y=run*8; var so=Math.sin(3.1416*ss(.08,.8,cvv))*.5; stkM.opacity=so; stkG.visible=so>.01; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*14+t*q.userData.v*.6)%9)-4.5;} }
+ if(cvv>=0){ var gk=ss(0,.32,cvv), vH=visW/cam.aspect;
+  if(gk>0){truckG.scale.setScalar(lp(truckG.scale.x,.56*visW/4.6,gk)); truckG.position.x=lp(truckG.position.x,.2*visW,gk); truckG.position.y=lp(truckG.position.y,-.075*vH,gk)+Math.sin(t*21)*.008*gk; truckG.position.z=lp(truckG.position.z,.6,gk); truckG.rotation.z=0; truckG.rotation.y=lp(truckG.rotation.y,0,gk);}
+  var run=ss(.03,.9,cvv); mapG.position.x=-run*9; var so=Math.sin(3.1416*ss(.06,.9,cvv))*.55; stkM.opacity=so; stkG.visible=so>.01; stkG.rotation.z=1.5708; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*16+t*q.userData.v*1.2)%9)-4.5;}
+  var hf=1-ss(.02,.22,cvv), hE=document.getElementById('sy-hud'), lE=document.getElementById('sy-lines'); if(hE)hE.style.opacity=hf; if(lE)lE.style.opacity=hf; var l2=document.getElementById('sy-list'),s2=document.getElementById('sy-st'); if(l2)l2.style.opacity=hf; if(s2)s2.style.opacity=hf; }
  else if(goD>0){truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
@@ -770,7 +772,7 @@ function frame(now){
   g.el.style.transform='translate('+bxx.toFixed(1)+'px,'+by.toFixed(1)+'px)';
   var ex=mob?bxx+bw*.5:(g.r?bxx+bw:bxx), ey=by+(oy<0?bh+4:-4);
   g.l.setAttribute('x1',A[0]);g.l.setAttribute('y1',A[1]);g.l.setAttribute('x2',ex);g.l.setAttribute('y2',ey);g.c.setAttribute('cx',A[0]);g.c.setAttribute('cy',A[1]);}
- endEl.style.opacity=ss(.955,.99,s); chEl.style.opacity=win(.855,.925,s,.015);
+ endEl.style.opacity=ss(.955,.99,s); chEl.style.opacity=win(.855,.925,s,.015)*(window.__syCv>0?1-ss(.02,.22,window.__syCv):1);
  pg.style.transform='scaleX('+spS.toFixed(3)+')';var pv=Math.round(spS*100);pc.textContent='Scroll '+(pv<10?'00':pv<100?'0':'')+pv;
 }
 requestAnimationFrame(frame);
