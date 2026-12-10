@@ -1337,7 +1337,7 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 #story p{margin:0}
 
 
-#sy-track{height:560vh;position:relative}
+#sy-track{height:430vh;position:relative}
 #sy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a1118}
 #sy-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sy-ov{position:absolute;inset:0;pointer-events:none}
@@ -1597,14 +1597,17 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 
 /* 스토리 끝 → 사업영역: 달리는 탑차 위로 사업영역 첫 화면이 제자리에서 겹쳐 나타난다 */
 @media (min-width:901px){
- #sy-track{height:750vh}
+ #sy-track{height:620vh}
  #business{margin-top:-100vh;position:relative;z-index:4}
  body #business{background:none!important}
  .bzx-stick{transform:translateY(calc((var(--rise,1) - 1)*100vh))}
- .bzx-stick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b131a 0,#101d28 30%,#101d28 100%);opacity:min(calc((var(--rise,1) - .2)*9),var(--arr,1))}
+ .bzx-stick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b131a 0,#101d28 28%,#101d28 72%,#0b131a 100%);opacity:min(calc((var(--rise,1) - .2)*9),var(--arr,1))}
  .bzx-r{opacity:min(calc((var(--rise,1) - .2)*9),var(--arr,1))}
  .bzx-l{opacity:min(calc((var(--rise,1) - .45)*4),var(--arr,1));transition:opacity .5s ease .25s}
 }
 /* 널품: 제목이 제품과 겹치지 않게 */
 #brand .nq-tx .hx.en.big{font-size:clamp(38px,4.4vw,88px)}
 @media (max-width:1240px){.nq{grid-template-columns:1fr}.nq-stage{min-height:380px}#brand .nq-tx .hx.en.big{font-size:clamp(40px,8vw,84px)}}
+
+/* 스토리: 공정 설명처럼 보이지 않게 단계 목록·번호·스크롤 표시를 뺀다 */
+#sy-list,#sy-st-no,#sy-pc,#sy-stage .sy-prog,#sy-stage .sy-bar.sy-bot .sy-r{display:none!important}
