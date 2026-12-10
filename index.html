@@ -569,6 +569,8 @@ var fills=[];
 
 /* 지도와 경로 */
 var mapG=new T.Group(); root.add(mapG);
+var stkG=new T.Group(), stk=[], stkM=new T.MeshBasicMaterial({color:0xcfe3f2,transparent:true,opacity:0,depthWrite:false,blending:T.AdditiveBlending,fog:false}); stkG.visible=false; root.add(stkG);
+(function(){var g=new T.PlaneGeometry(.012,1);for(var i=0;i<46;i++){var m=new T.Mesh(g,stkM);m.position.set((hs(i,1,2)-.5)*9,0,-.4-hs(i,3,4)*.6);m.scale.y=.5+hs(i,5,6)*1.6;m.userData={o:hs(i,7,8)*9,v:.6+hs(i,2,9)};stkG.add(m);stk.push(m);}})();
 var mapM=lineM(), routeM=lineM(), DG=new T.Vector3(), dests=[], routeG=null;
 var dotM=new T.MeshBasicMaterial({color:INK,transparent:true,opacity:0,fog:false}), dots=[];
 if(KOREA){(function(){
@@ -650,7 +652,7 @@ window.addEventListener('resize',size);size();
 var mx=0,my=0,tx=0,ty=0;
 window.addEventListener('pointermove',function(e){tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2;},{passive:true});
 var track=document.getElementById('sy-track'),sp=0,spS=0;
-function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight*(window.__syCover&&window.innerWidth>900?2:1);window.__syCv=(window.__syCover&&window.innerWidth>900)?cl((-r.top-(tot-.75*window.innerHeight))/(1.25*window.innerHeight)):-1;sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
+function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight*(window.__syCover&&window.innerWidth>900?2.9:1);window.__syCv=(window.__syCover&&window.innerWidth>900)?cl((-r.top-tot)/(1.9*window.innerHeight)):-1;sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
 window.addEventListener('scroll',rd,{passive:true});rd();spS=sp;
 var v2=new T.Vector3(),lastT=0,arrT=0,fillT=0,fAvg=.016,fN=0; var q=new T.Vector3(),v1=new T.Vector3(),t0=performance.now(),vis=true;
 if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(stage);
@@ -719,7 +721,10 @@ function frame(now){
  truckG.scale.setScalar(Math.max(tS,.0001));
  truckG.position.set(lp(lp(-10,.35*tsc,arrE),DG.x,dv),lp(-.1,DG.y,dv)-((fillT>0&&fillT<1)?.016*Math.sin(cl((fu-.5)/.2)*3.1416):0),lp(0,.05,dv)); truckG.rotation.z=-.03*Math.sin(cl((arrT-.55)/.45)*3.1416);
  var dep=win(.806,.862,s,.008); blkM.opacity=dep*(Math.sin(t*9)>0?1:.08); var hl=ss(.8,.815,s)*(1-ss(.86,.9,s)); beamM.opacity=hl*.42; lampM.opacity=hl*.9; for(var i=0;i<smoke.length;i++){var sk=smoke[i],kq=(t*.9+sk.userData.ph)%1;sk.position.set(-2.05-kq*1.5,-.64+kq*kq*.7,.3+Math.sin(i*2.1)*.12*kq);sk.scale.setScalar(.18+kq*1.0);sk.material.opacity=dep*.6*(1-kq)*Math.min(1,kq*6);}
- truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv); var goD=window.__syCv>=0?ss(.0,.86,window.__syCv):ss(.893,.918,s); if(goD>0){truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
+ truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv); var cvv=window.__syCv, goD=cvv>=0?ss(0,.25,cvv):ss(.893,.918,s);
+ if(cvv>=0){ if(goD>0){var gk=ss(0,.3,cvv); truckG.scale.multiplyScalar(1+gk*5.2); truckG.position.x=lp(truckG.position.x,.15,gk); truckG.position.y=lp(truckG.position.y,-.35,gk)+Math.sin(t*23)*.006*gk; truckG.rotation.z=-1.5708*ss(0,.2,cvv); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.2,cvv));}
+  var run=ss(.04,.95,cvv); mapG.position.y=run*8; var so=Math.sin(3.1416*ss(.08,.8,cvv))*.5; stkM.opacity=so; stkG.visible=so>.01; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*14+t*q.userData.v*.6)%9)-4.5;} }
+ else if(goD>0){truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
  load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);

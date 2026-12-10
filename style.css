@@ -1597,7 +1597,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 
 /* 스토리 끝 → 사업영역: 고정된 지도 위로 사업영역이 막처럼 올라온다 */
 @media (min-width:901px){
- #sy-track{height:660vh}
+ #sy-track{height:750vh}
  #business{margin-top:-100vh;position:relative;z-index:4;box-shadow:0 -70px 140px rgba(0,0,0,.6)}
  #business::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,rgba(200,169,119,0),rgba(200,169,119,.75) 30%,rgba(200,169,119,.75) 70%,rgba(200,169,119,0));z-index:2}
  .bzx-l{opacity:calc(var(--rise,1)*2 - 1);transform:translateY(calc((1 - var(--rise,1))*90px))}
