@@ -1617,3 +1617,6 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 
 /* 맨 아래 로고는 뺀다 */
 .ft .ft-top>img{display:none}
+
+/* 생산시설 3개 항목을 한 줄로 */
+@media (min-width:901px){.fac{grid-template-columns:repeat(3,minmax(0,1fr))}}
