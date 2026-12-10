@@ -1600,7 +1600,10 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
  #sy-track{height:750vh}
  #business{margin-top:-100vh;position:relative;z-index:4}
  body #business{background:none!important}
- .bzx-stick{background:linear-gradient(180deg,#0b131a 0,#101d28 30%,#101d28 100%);transform:translateY(calc((var(--rise,1) - 1)*100vh));opacity:calc((var(--rise,1) - .1)*1.7)}
+ .bzx-stick{transform:translateY(calc((var(--rise,1) - 1)*100vh))}
+ .bzx-stick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b131a 0,#101d28 30%,#101d28 100%);opacity:calc((var(--rise,1) - .5)*2.6)}
+ .bzx-r{opacity:calc((var(--rise,1) - .3)*4.5)}
+ .bzx-l{opacity:calc((var(--rise,1) - .62)*4)}
 }
 /* 널품: 제목이 제품과 겹치지 않게 */
 .nq-tx .hx{font-size:clamp(40px,4.9vw,92px)}
