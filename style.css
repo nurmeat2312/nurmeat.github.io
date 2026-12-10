@@ -1337,7 +1337,7 @@ body:not(.vb) #quality{padding-top:var(--pt)}
 #story p{margin:0}
 
 
-#sy-track{height:900vh;position:relative}
+#sy-track{height:830vh;position:relative}
 #sy-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0a1118}
 #sy-gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 .sy-ov{position:absolute;inset:0;pointer-events:none}
@@ -1494,3 +1494,61 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 @media (max-width:700px){.hx-copy{left:20px;bottom:12%}.hx-eye{font-size:11px;letter-spacing:.14em}.hx-copy h1{font-size:15vw;margin-top:12px}.hx-ko{font-size:4.4vw;letter-spacing:.06em;margin-top:18px !important}}
 
 .cyl-ring li,.cyl-ring li img,.pk3-c{border-radius:0!important}
+
+/* ---------- 사업영역: 목록과 사진 한 장 ---------- */
+.bzx-sec{padding:0!important}
+.bzx-track{height:360vh;position:relative}
+.bzx-stick{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.bzx{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.5fr);gap:clamp(40px,6vw,110px);align-items:center;width:100%}
+.bzx-l .hx{margin-top:10px}
+.bzx-nav{list-style:none;margin:clamp(28px,4vh,52px) 0 0;padding:0;border-top:1px solid rgba(200,169,119,.28)}
+.bzx-nav li{display:flex;align-items:baseline;gap:18px;padding:19px 0;border-bottom:1px solid rgba(238,244,248,.1);font-size:clamp(16px,1.25vw,20px);font-weight:600;color:rgba(238,244,248,.38);cursor:pointer;transition:color .4s,padding-left .5s cubic-bezier(.16,1,.3,1)}
+.bzx-nav li span{font-size:12px;font-weight:500;letter-spacing:.16em;color:rgba(200,169,119,.55);transition:color .4s}
+.bzx-nav li:hover{color:rgba(238,244,248,.7)}
+.bzx-nav li.on{color:#f3efe6;padding-left:14px}.bzx-nav li.on span{color:#c8a977}
+.bzx-cnt{display:flex;align-items:center;gap:14px;margin:26px 0 0;font-size:12px;letter-spacing:.2em;color:rgba(238,244,248,.45)}
+.bzx-cnt b{font-weight:600;color:#f3efe6}.bzx-cnt i{display:block;width:46px;height:1px;background:rgba(200,169,119,.6)}
+.bzx-r{position:relative;height:min(76vh,740px)}
+.bzx-it{position:absolute;inset:0;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s .7s}
+.bzx-it.on{opacity:1;visibility:visible;transition:opacity .7s ease}
+.bzx-it figure{margin:0;flex:1 1 auto;min-height:0;overflow:hidden;background:#0d171f;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.16,1,.3,1)}
+.bzx-it.on figure{clip-path:inset(0)}
+.bzx-it figure img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9) contrast(1.06) brightness(.86);transform:scale(1.08);transition:transform 1.8s cubic-bezier(.16,1,.3,1)}
+.bzx-it.on figure img{transform:none}
+.bzx-tx{flex:0 0 auto;display:grid;grid-template-columns:auto 1fr;column-gap:22px;row-gap:8px;padding-top:24px;transform:translateY(18px);opacity:0;transition:transform .9s cubic-bezier(.16,1,.3,1) .15s,opacity .7s ease .15s}
+.bzx-it.on .bzx-tx{transform:none;opacity:1}
+.bzx-tx .no{grid-row:1/4;margin:0;font-size:clamp(34px,3.4vw,54px);font-weight:200;line-height:1;color:#c8a977;letter-spacing:-.02em}
+.bzx-tx h3{margin:0;font-size:clamp(20px,1.7vw,27px);font-weight:700;color:#f3efe6}
+.bzx-tx p{margin:0;font-size:clamp(14px,1.05vw,16.5px);line-height:1.7;color:rgba(238,244,248,.72);max-width:60ch}
+.bzx-tx .tags{font-size:13px;font-weight:600;color:#f3efe6;letter-spacing:.01em}
+@media (max-width:900px){
+ .bzx-track{height:auto}.bzx-stick{position:static;height:auto;display:block;overflow:visible;padding:72px 0 56px}
+ .bzx{display:block}.bzx-nav,.bzx-cnt{display:none}.bzx-r{height:auto;margin-top:28px}
+ .bzx-it{position:static;opacity:1;visibility:visible;margin-bottom:44px}.bzx-it figure{clip-path:none;aspect-ratio:16/10}.bzx-it figure img{transform:none}
+ .bzx-tx{transform:none;opacity:1;padding-top:16px;column-gap:14px}
+}
+/* ---------- 널품: 한 점 무대 ---------- */
+.nq{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.9fr) minmax(0,.62fr);gap:clamp(28px,4vw,72px);align-items:center}
+.nq-tx .body{margin-top:24px}
+.nq-fl{list-style:none;display:flex;flex-wrap:wrap;gap:10px 22px;margin:28px 0 0;padding:18px 0 0;border-top:1px solid rgba(200,169,119,.28);font-size:13.5px;font-weight:600;letter-spacing:.04em;color:rgba(238,244,248,.82)}
+.nq-fl li{display:flex;align-items:center;gap:9px}.nq-fl i{display:block;width:12px;height:12px}
+.nq-trio{display:block;width:min(100%,360px);height:auto;margin-top:30px;filter:drop-shadow(0 24px 30px rgba(0,0,0,.45))}
+.nq-stage{position:relative;display:flex;justify-content:center;align-items:center;min-height:clamp(420px,62vh,640px)}
+.nq-glow{position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(226,58,46,.34) 0,rgba(200,169,119,.14) 42%,rgba(16,29,40,0) 72%);pointer-events:none}
+.nq-stage .pk3{position:relative;margin:0;width:clamp(210px,21vw,320px)}
+.nq-stage .pk3-c{box-shadow:0 50px 70px -34px rgba(0,0,0,.8)}
+.nq-stage .pk3-h{margin-top:22px;font-size:11px;letter-spacing:.24em;color:rgba(238,244,248,.45)}
+.nq-ph{display:grid;gap:22px}
+.nq-ph figure{margin:0}.nq-ph img{display:block;width:100%;aspect-ratio:1;object-fit:cover;filter:saturate(.92) brightness(.9)}
+.nq-ph figcaption{margin-top:10px;font-size:11px;letter-spacing:.24em;color:rgba(200,169,119,.8)}
+@media (max-width:900px){.nq{grid-template-columns:1fr}.nq-stage{min-height:0;padding:36px 0 10px}.nq-stage .pk3{width:min(58vw,250px)}.nq-ph{grid-template-columns:1fr 1fr;gap:14px}.nq-trio{width:min(100%,300px)}}
+/* ---------- 정리 ---------- */
+.fx-bub{display:none!important}
+.fac figure,.fac figure img,main img{border-radius:0!important}
+.fac figure img{filter:saturate(.9) contrast(1.05) brightness(.88)}
+#technology .fac{margin-top:clamp(28px,4vw,56px)}
+#technology figure,#technology img,#technology li,#technology .fac *{border-radius:0!important}
+.bzx-stick{padding-top:78px;box-sizing:border-box}.bzx-r{height:min(72vh,700px)}
+@media (max-width:900px){.bzx-stick{padding-top:72px}.bzx-r{height:auto}}
+
+.fac li.rv figure{clip-path:inset(0 0 100% 0)!important}.fac li.rv.on figure{clip-path:inset(0)!important}
