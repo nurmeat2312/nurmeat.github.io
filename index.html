@@ -181,7 +181,7 @@ requestAnimationFrame(frame);
   <ul id="sy-list"></ul>
   <div id="sy-ch"><p class="sy-dim">Supply to</p><p>OEM</p><p>Franchise</p><p>B2B</p><p>B2C</p><p class="sy-ko">공공기관 · 급식</p></div>
   <div class="sy-bar sy-bot">
-   <div id="sy-st"><p class="sy-no" id="sy-st-no">01 / 06</p><p class="sy-nm" id="sy-st-nm">원료육 입고</p><p class="sy-en" id="sy-st-en">Raw material</p></div>
+   <div id="sy-st"><p class="sy-no" id="sy-st-no">01 / 04</p><p class="sy-nm" id="sy-st-nm">슬라이스</p><p class="sy-en" id="sy-st-en">Slicing</p></div>
    <div class="sy-r"><p id="sy-pc">Scroll 000</p><div class="sy-prog"><span id="sy-pg"></span></div></div>
   </div>
   <div id="sy-end"><p class="sy-sl">Meat Meets Wellness</p><p class="sy-ko">고기와 건강이 만나는 지점</p></div>
@@ -593,7 +593,7 @@ var logoPts=null, logoU={uT:{value:0},uTime:{value:0},uPx:{value:1}};
  logoPts=new T.Points(g,m);logoPts.frustumCulled=false;scene.add(logoPts);};im.src='./assets/img/logo.png';})();
 
 /* 단계와 이름표 */
-var ST=[['원료육 입고','Raw material',0],['슬라이스','Slicing',.12],['진공 포장','Vacuum pack',.255],['맞춤 가공','Custom processing',.4],['급속 냉각 · 박스 포장','Rapid cooling · Boxing',.5],['출하 · 배송','Delivery',.715]];
+var ST=[['슬라이스','Slicing',0],['진공 포장','Vacuum pack',.255],['급속 냉각 · 박스 포장','Rapid cooling · Boxing',.43],['출하 · 배송','Delivery',.715]];
 var list=document.getElementById('sy-list');
 ST.forEach(function(s){var li=document.createElement('li');li.textContent=s[0];list.appendChild(li);});
 var lis=list.children, stEl=document.getElementById('sy-st'), stNo=document.getElementById('sy-st-no'), stNm=document.getElementById('sy-st-nm'), stEn=document.getElementById('sy-st-en'), cur=-1;
@@ -603,7 +603,6 @@ var TG=[
  [0,.09,[-.95,-.6,.8],[-150,104],1,'FROZEN','냉동 입고',1],
  [.16,.245,aBlade,[120,-70],0,'SLICER','일정 두께 절단'],
  [.27,.385,[1.1,.83,.0],[120,-80],0,'THERMOFORMING','열성형 진공 포장'],
- [.42,.49,[1.35,1.0,.68],[110,-70],0,'SOUS VIDE','수비드 등 맞춤 가공'],
  [.62,.71,[.8,.2,.6],[150,-40],0,'BOX','박스 포장'],
  [.735,.82,aTruck,[120,-110],0,'NURMEAT TRUCK','냉동 탑차'],
  [.735,.82,aFac,[-60,-90],0,'NURMEAT FACTORY','대구 자체 공장',1],
@@ -634,10 +633,10 @@ var CUT0=.15, CUT1=.245;
 function frame(now){
  requestAnimationFrame(frame); if(!vis) return;
  var t=(now-t0)/1000, s;
- spS+=(sp-spS)*.08; mx+=(tx-mx)*.05; my+=(ty-my)*.05; var u0=spS*.838; s=u0<.5?u0:(u0<.52?.5+(u0-.5)*5:u0+.08); var rawDt=t-lastT, dt=Math.min(.05,Math.max(0,rawDt)); lastT=t;
+ spS+=(sp-spS)*.08; mx+=(tx-mx)*.05; my+=(ty-my)*.05; var u0=.14+spS*.613; s=u0<.385?u0:(u0<.435?.385+(u0-.385)*4.3:u0+.165); var rawDt=t-lastT, dt=Math.min(.05,Math.max(0,rawDt)); lastT=t;
  if(rawDt>0&&rawDt<.5){fAvg=fAvg*.92+rawDt*.08; if(++fN>45&&fAvg>.03&&qual>0){qual--;fN=0;fAvg=.016;if(!qual){dl.castShadow=false;rdr.shadowMap.autoUpdate=false;floor.visible=false;}size();}}
  arrT=cl(arrT+(s>.712?dt/.8:-dt/.45)); fillT=cl(fillT+((s>.768&&arrT>.97)?dt/4.2:-dt/.3)); var fkk=Math.min(3,Math.floor(fillT*4)), fu=fillT>=1?1:fillT*4-fkk; var ax=arrT-1, arrE=1+1.9*ax*ax*ax+.9*ax*ax;
- var pk=ss(.255,.31,s), tankIn=ss(.395,.42,s)*(1-ss(.485,.51,s)), frz=1-ss(.095,.14,s), chill=ss(.51,.56,s), vac=ss(.305,.345,s), bx=ss(.6,.66,s),
+ var pk=ss(.255,.31,s), tankIn=0, frz=1-ss(.095,.14,s), chill=ss(.51,.56,s), vac=ss(.305,.345,s), bx=ss(.6,.66,s),
      trIn=ss(.7,.74,s), tr=ss(.73,.78,s), fillP=fillT, dv=ss(.825,.872,s), rt=ss(.86,.915,s), lg=ss(.925,.955,s), gather=ss(.925,1,s), out=1-lg;
  var yo=mob?.35:.05, tsc=Math.min(1,(2*Math.tan(.2618)*(mob?(cam.aspect<.6?12.6:11):8.7)*cam.aspect)/6.4); root.position.y=yo;
  var base=mob?(cam.aspect<.6?12.6:11):8.2;
@@ -728,7 +727,7 @@ function frame(now){
  rdr.render(scene,cam);
 
  var idx=0; for(var i=0;i<ST.length;i++) if(s>=ST[i][2]) idx=i;
- if(idx!==cur){cur=idx;stNo.textContent='0'+(idx+1)+' / 06';stNm.textContent=ST[idx][0];stEn.textContent=ST[idx][1];for(var i=0;i<lis.length;i++)lis[i].className=i===idx?'on':'';}
+ if(idx!==cur){cur=idx;stNo.textContent='0'+(idx+1)+' / 04';stNm.textContent=ST[idx][0];stEn.textContent=ST[idx][1];for(var i=0;i<lis.length;i++)lis[i].className=i===idx?'on':'';}
  stEl.style.opacity=out; list.style.opacity=out;
  for(var i=0;i<tags.length;i++){var g=tags[i],o=(mob&&g.hm)?0:win(g.a,g.b,s);
   g.el.style.opacity=o;g.l.style.opacity=g.c.style.opacity=o; if(o<.01) continue;
