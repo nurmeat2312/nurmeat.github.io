@@ -1564,3 +1564,11 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 @media (max-width:900px){.nq{grid-template-columns:1fr}.nq-stage{min-height:440px}}
 
 @media (max-width:700px){#hx-ecg{top:9.5%;height:11%}}
+
+.nq-stage canvas{left:-16%;right:auto;width:132%}
+@media (max-width:900px){.nq-stage canvas{left:0;width:100%}}
+
+.nq{grid-template-columns:minmax(0,.92fr) minmax(0,1.2fr) minmax(0,.5fr)}
+.nq-stage canvas{left:0;width:106%}
+#brand .hx.big{font-size:clamp(44px,6.2vw,96px)}
+@media (max-width:900px){.nq{grid-template-columns:1fr}.nq-stage canvas{width:100%}}
