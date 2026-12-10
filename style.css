@@ -1606,5 +1606,5 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
  .bzx-l{opacity:calc((var(--rise,1) - .62)*4)}
 }
 /* 널품: 제목이 제품과 겹치지 않게 */
-.nq-tx .hx{font-size:clamp(40px,4.9vw,92px)}
-@media (max-width:1100px){.nq{grid-template-columns:1fr}.nq-stage{min-height:380px}.nq-tx .hx{font-size:clamp(40px,9vw,84px)}}
+#brand .nq-tx .hx.en.big{font-size:clamp(38px,4.4vw,88px)}
+@media (max-width:1240px){.nq{grid-template-columns:1fr}.nq-stage{min-height:380px}#brand .nq-tx .hx.en.big{font-size:clamp(40px,8vw,84px)}}
