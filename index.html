@@ -60,9 +60,9 @@
   <div id="hx-glow"></div>
   <canvas id="hx-ecg" aria-hidden="true"></canvas>
   <div class="hx-copy">
-    <p class="hx-eye">육류 식품제조 전문기업 ㈜널미트</p>
     <h1 aria-label="Meat Meets Wellness"><span class="l"><i>MEAT</i></span><span class="l t"><i>MEETS</i></span><span class="l"><i>WELLNESS</i></span></h1>
-    <p class="hx-ko"><i></i>고기와 건강이 만나는 지점</p>
+    <p class="hx-tr">고기와 건강이 만나는 지점</p>
+    <p class="hx-ko"><i></i><span><small>육류 식품제조 전문기업</small><b>㈜널미트</b></span></p>
   </div>
   <canvas id="hx-c" aria-hidden="true"></canvas>
   <div class="hx-grain"></div>
@@ -166,7 +166,8 @@ requestAnimationFrame(frame);
     </div>
   </section>
 
-  <div id="story">
+  <script>window.__syCover=1;(function(){var b=document.getElementById('business');if(!b)return;function u(){var r=b.getBoundingClientRect(),v=innerWidth>900?Math.min(1,Math.max(0,1-r.top/innerHeight)):1;b.style.setProperty('--rise',v.toFixed(3));}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();})();</script>
+<div id="story">
 <div id="sy-track">
  <div id="sy-stage">
   <canvas id="sy-gl"></canvas>
@@ -623,7 +624,7 @@ window.addEventListener('resize',size);size();
 var mx=0,my=0,tx=0,ty=0;
 window.addEventListener('pointermove',function(e){tx=(e.clientX/window.innerWidth-.5)*2;ty=(e.clientY/window.innerHeight-.5)*2;},{passive:true});
 var track=document.getElementById('sy-track'),sp=0,spS=0;
-function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight;sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
+function rd(){var r=track.getBoundingClientRect(),tot=r.height-window.innerHeight*(window.__syCover&&window.innerWidth>900?2:1);sp=HERO?0:(tot>0?cl(-r.top/tot):0);}
 window.addEventListener('scroll',rd,{passive:true});rd();spS=sp;
 var v2=new T.Vector3(),lastT=0,arrT=0,fillT=0,fAvg=.016,fN=0; var q=new T.Vector3(),v1=new T.Vector3(),t0=performance.now(),vis=true;
 if('IntersectionObserver' in window) new IntersectionObserver(function(e){vis=e[0].isIntersecting;}).observe(stage);
