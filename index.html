@@ -547,7 +547,8 @@ var bigG=new T.Group(); bigG.visible=false; root.add(bigG); var bigW=[];
  var navy=new T.MeshStandardMaterial({color:0x121a22,roughness:.7,metalness:0,envMapIntensity:.08,fog:false}), alu=new T.MeshStandardMaterial({color:0xb9c0c5,metalness:1,roughness:.45,envMapIntensity:1,fog:false}), seam=new T.MeshBasicMaterial({color:0x9aa3aa,fog:false}), seamD=new T.MeshBasicMaterial({color:0x2a333b,fog:false});
  var boxM=new T.MeshPhysicalMaterial({color:0xeef0f1,roughness:.42,clearcoat:.5,clearcoatRoughness:.3,envMapIntensity:.8,fog:false});
  /* 적재함 (사진 좌표를 그대로 옮김) */
- bx(3.5,3.12,2.5,-1.05,2.76,0,boxM); bx(3.54,.1,2.54,-1.05,1.22,0,alu); bx(.12,3.14,2.54,.66,2.76,0,alu); bx(3.54,.06,2.54,-1.05,4.31,0,alu);
+ bx(10.2,3.12,2.5,-4.4,2.76,0,boxM); bx(10.24,.1,2.54,-4.4,1.22,0,alu); bx(.12,3.14,2.54,.66,2.76,0,alu); bx(.12,3.14,2.54,-9.5,2.76,0,alu); bx(10.24,.06,2.54,-4.4,4.31,0,alu);
+ [-3.3,-5.0,-6.7,-8.4].forEach(function(x){bx(.016,2.95,.01,x,2.76,1.256,seam);}); bx(8.6,.2,1.3,-5.2,1.05,0,navy); bx(.1,.7,.1,-2.6,.6,.7,navy); bx(.1,.7,.1,-2.6,.6,-.7,navy); bx(.3,.06,.3,-2.6,.25,.7,navy);
  [-1.62,-.1,.0].forEach(function(x){bx(.016,2.95,.01,x,2.76,1.256,seam);}); for(var i=0;i<12;i++){var rv=new T.Mesh(new T.CircleGeometry(.016,8),seamD);rv.position.set(.56,1.5+i*.23,1.262);bigG.add(rv);}
  var lg=new T.Mesh(new T.PlaneGeometry(2.06,2.06*128/198),new T.MeshBasicMaterial({map:logoT,transparent:true,depthWrite:false,fog:false}));lg.position.set(-.83,3.22,1.262);bigG.add(lg);
  /* 운전석 */
@@ -564,14 +565,14 @@ var bigG=new T.Group(); bigG.visible=false; root.add(bigG); var bigW=[];
  /* 차대, 연료통 */
  bx(5.6,.24,1.5,.5,.62,0,navy); bx(1.15,.62,.55,.75,.64,.98,alu); bx(.035,.64,.57,.5,.64,.98,navy); bx(.035,.64,.57,1.0,.64,.98,navy);
  /* 바퀴 */
- [[2.02,1.02],[2.02,-1.02],[-.95,1.02],[-.95,-1.02]].forEach(function(q){var g=new T.Group();g.position.set(q[0],.5,q[1]);g.scale.setScalar(1.066);
+ [[2.02,1.02],[2.02,-1.02],[-.95,1.02],[-.95,-1.02],[-7.0,1.02],[-7.0,-1.02],[-8.2,1.02],[-8.2,-1.02]].forEach(function(q){var g=new T.Group();g.position.set(q[0],.5,q[1]);g.scale.setScalar(1.066);
   var w=new T.Mesh(new T.CylinderGeometry(.5,.5,.34,40),tyreM);w.rotation.x=1.5708;w.castShadow=true;g.add(w);var h=new T.Mesh(new T.CylinderGeometry(.27,.27,.36,28),hubM);h.rotation.x=1.5708;g.add(h);
   var c=new T.Mesh(new T.CylinderGeometry(.09,.09,.38,16),darkM);c.rotation.x=1.5708;g.add(c);for(var k=0;k<8;k++){var b=new T.Mesh(new T.CylinderGeometry(.022,.022,.37,8),darkM);b.rotation.x=1.5708;b.position.set(Math.cos(k*.785)*.17,Math.sin(k*.785)*.17,0);g.add(b);}
   bigG.add(g);bigW.push(g);});
- [[2.02,1],[-.95,1]].forEach(function(q){var f=new T.Mesh(new T.TorusGeometry(.66,.06,8,24,3.1416),navy);f.position.set(q[0],.52,1.05);bigG.add(f);var f2=new T.Mesh(new T.CylinderGeometry(.68,.68,.42,24,1,true,-1.5708,3.1416),navy);f2.rotation.x=1.5708;f2.rotation.y=0;f2.position.set(q[0],.52,1.0);f2.material.side=T.DoubleSide;bigG.add(f2);});
+ [[2.02,1],[-.95,1],[-7.0,1],[-8.2,1]].forEach(function(q){var f=new T.Mesh(new T.TorusGeometry(.66,.06,8,24,3.1416),navy);f.position.set(q[0],.52,1.05);bigG.add(f);var f2=new T.Mesh(new T.CylinderGeometry(.68,.68,.42,24,1,true,-1.5708,3.1416),navy);f2.rotation.x=1.5708;f2.rotation.y=0;f2.position.set(q[0],.52,1.0);f2.material.side=T.DoubleSide;bigG.add(f2);});
 })();
 var roadT=new T.TextureLoader().load('./assets/photo/story-road.jpg'); roadT.encoding=T.sRGBEncoding; roadT.wrapS=T.RepeatWrapping;
-var roadM=new T.MeshBasicMaterial({map:roadT,color:0xd4d4d4,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}), road=new T.Mesh(new T.PlaneGeometry(1,1),roadM); road.renderOrder=-1; bigG.add(road);
+var roadM=new T.MeshBasicMaterial({map:roadT,color:0xd4d4d4,transparent:true,opacity:0,depthWrite:false,toneMapped:false,fog:false}), road=new T.Mesh(new T.PlaneGeometry(1,1),roadM); road.renderOrder=-5; road.visible=false; root.add(road);
 var facG=new T.Group(); root.add(facG); var facM=lineM(), fA=[];
 wbox(fA,0,.95,0,5.4,1.9,1.7); seg(fA,-2.7,2.45,0,2.7,2.45,0);
 [-2.7,2.7].forEach(function(x){seg(fA,x,1.9,-.85,x,2.45,0);seg(fA,x,1.9,.85,x,2.45,0);});
@@ -756,14 +757,15 @@ function frame(now){
  var dep=win(.806,.862,s,.008); blkM.opacity=dep*(Math.sin(t*9)>0?1:.08); var hl=ss(.8,.815,s)*(1-ss(.86,.9,s)); beamM.opacity=hl*.42; lampM.opacity=hl*.9; for(var i=0;i<smoke.length;i++){var sk=smoke[i],kq=(t*.9+sk.userData.ph)%1;sk.position.set(-2.05-kq*1.5,-.64+kq*kq*.7,.3+Math.sin(i*2.1)*.12*kq);sk.scale.setScalar(.18+kq*1.0);sk.material.opacity=dep*.6*(1-kq)*Math.min(1,kq*6);}
  truckG.rotation.y=lp(-.5,-.2,dv)+mx*.1*(1-dv); var cvv=window.__syCv, goD=cvv>=0?ss(0,.25,cvv):ss(.893,.918,s);
  if(cvv>=0){ var gk=ss(.02,.6,cvv), vH=visW/cam.aspect;
-  bigG.visible=gk>0&&out>.01; if(gk>0){truckG.visible=false; var zz_fg=document.querySelector('.bzx-it figure'), zz_stE=document.querySelector('.bzx-stick'), zz_W=window.innerWidth, zz_H=window.innerHeight, zz_kx=.0876*visW, zz_tx=.262*visW, zz_ty=-.157*vH;
+  bigG.visible=gk>0&&out>.01; if(gk<=0)road.visible=false; if(gk>0){truckG.visible=truckG.visible&&cvv<.14; var zz_fg=document.querySelector('.bzx-it figure'), zz_stE=document.querySelector('.bzx-stick'), zz_W=window.innerWidth, zz_H=window.innerHeight, zz_kx=.0876*visW, zz_tx=.262*visW, zz_ty=-.157*vH;
    if(zz_fg&&zz_stE){var zz_fr=zz_fg.getBoundingClientRect(), zz_sr=zz_stE.getBoundingClientRect(), zz_sc=Math.max(zz_fr.width/1080,zz_fr.height/1350), zz_ox=(zz_fr.width-1080*zz_sc)*.5, zz_oy=(zz_fr.height-1350*zz_sc)*.78, zz_wpx=zz_fr.left+zz_ox+705*zz_sc, zz_wpy=(zz_fr.top-zz_sr.top)+zz_oy+1090*zz_sc, zz_u=visW/zz_W; zz_kx=490*zz_sc*zz_u/2.97; zz_tx=(zz_wpx-zz_W/2)*zz_u; zz_ty=-(zz_wpy-zz_H/2)*zz_u;}
    var zz_U=2.97/490, zz_pl=0,zz_pr=1080,zz_pt=587,zz_pb=1185; if(zz_fg&&zz_stE){zz_pl=-zz_ox/zz_sc;zz_pr=(zz_fr.width-zz_ox)/zz_sc;zz_pt=-zz_oy/zz_sc;zz_pb=(zz_fr.height-zz_oy)/zz_sc;}
-   road.scale.set((zz_pr-zz_pl)*zz_U,(zz_pb-zz_pt)*zz_U,1); road.position.set(2.02+((zz_pl+zz_pr)/2-705)*zz_U,.5-((zz_pt+zz_pb)/2-1090)*zz_U,-1.5); roadT.repeat.set((zz_pr-zz_pl)/960*.5,(zz_pb-zz_pt)/1350); roadT.offset.set(t*.55,1-zz_pb/1350); roadM.opacity=ss(.05,.5,gk);
-   var zz_k0=truckG.scale.x*.58, zz_kk=lp(zz_k0,zz_kx,gk); bigG.scale.setScalar(zz_kk); bigG.position.set(lp(truckG.position.x-2.0*zz_k0,zz_tx-2.02*zz_kx,gk),lp(truckG.position.y-.5*zz_k0,zz_ty-.5*zz_kx,gk)+Math.abs(Math.sin(t*19))*.004*gk,lp(.05,0,gk)); bigG.rotation.y=0; for(var zz_wi=0;zz_wi<bigW.length;zz_wi++)bigW[zz_wi].rotation.z=-t*9;}
+   var zz_A=visW*1.6, zz_B=vH*1.6, zz_u2=visW/zz_W, zz_s2=(zz_fg&&zz_stE)?zz_sc:.686*zz_W/1300, zz_y0=(zz_fg&&zz_stE)?(zz_fr.top-zz_sr.top)+zz_oy:141-587*zz_s2+587*zz_s2*0+0, zz_pt2=((zz_H/2-zz_B/zz_u2)-zz_y0)/zz_s2, zz_pb2=((zz_H/2+zz_B/zz_u2)-zz_y0)/zz_s2;
+   road.visible=true; var zz_f=(cam.position.z+5)/cam.position.z; road.scale.set(zz_A*2*zz_f,zz_B*2*zz_f,1); road.position.set(0,0,-5); roadT.repeat.set((zz_A*2/zz_u2/zz_s2)/960,(zz_pb2-zz_pt2)/1350); roadT.offset.set(t*.5,1-zz_pb2/1350); roadM.opacity=ss(.02,.2,cvv);
+   var zz_e=ss(.1,.62,cvv), zz_e2=1-Math.pow(1-zz_e,2.4); bigG.scale.setScalar(zz_kx); bigG.position.set(zz_tx-2.02*zz_kx-(1-zz_e2)*visW*1.5,zz_ty-.5*zz_kx+Math.abs(Math.sin(t*19))*.004*(1-zz_e),0); bigG.rotation.y=0; for(var zz_wi=0;zz_wi<bigW.length;zz_wi++)bigW[zz_wi].rotation.z=-t*9*(1.05-zz_e);}
   var run=ss(.03,.9,cvv); mapG.position.x=-run*9; var so=Math.sin(3.1416*ss(.06,.9,cvv))*.55; stkM.opacity=so; stkG.visible=so>.01; stkG.rotation.z=1.5708; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*16+t*q.userData.v*1.2)%9)-4.5;}
   var hf=1-ss(.02,.22,cvv), hE=document.getElementById('sy-hud'), lE=document.getElementById('sy-lines'); if(hE)hE.style.opacity=hf; if(lE)lE.style.opacity=hf; var l2=document.getElementById('sy-list'),s2=document.getElementById('sy-st'); if(l2)l2.style.opacity=hf; if(s2)s2.style.opacity=hf; }
- else if(goD>0){bigG.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
+ else if(goD>0){bigG.visible=false;road.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
  load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);

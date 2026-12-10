@@ -1601,7 +1601,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
  #business{margin-top:-100vh;position:relative;z-index:4}
  body #business{background:none!important}
  .bzx-stick{transform:translateY(calc((var(--rise,1) - 1)*100vh))}
- .bzx-stick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b131a 0,#101d28 30%,#101d28 100%);opacity:calc((var(--rise,1) - .5)*2.6)}
+ .bzx-stick::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0b131a 0,#101d28 30%,#101d28 100%);opacity:calc((var(--rise,1) - .3)*4.5)}
  .bzx-r{opacity:calc((var(--rise,1) - .3)*4.5)}
  .bzx-l{opacity:calc((var(--rise,1) - .62)*4)}
 }
