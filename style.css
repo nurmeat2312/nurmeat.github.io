@@ -1611,3 +1611,9 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 
 /* 스토리: 공정 설명처럼 보이지 않게 단계 목록·번호·스크롤 표시를 뺀다 */
 #sy-list,#sy-st-no,#sy-pc,#sy-stage .sy-prog,#sy-stage .sy-bar.sy-bot .sy-r{display:none!important}
+
+/* 모바일에서도 트럭이 달려 들어오는 구간 */
+@media (max-width:900px){#sy-track{height:520vh}}
+
+/* 맨 아래 로고는 뺀다 */
+.ft .ft-top>img{display:none}
