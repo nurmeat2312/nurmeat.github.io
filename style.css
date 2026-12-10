@@ -1620,3 +1620,24 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 
 /* 생산시설 3개 항목을 한 줄로 */
 @media (min-width:901px){.fac{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* 사업영역 문의 버튼 */
+.bzx-cta{display:inline-flex;align-items:center;gap:14px;margin-top:26px;padding:15px 24px;border:1px solid rgba(200,169,119,.7);color:#f3efe6;font-size:15px;font-weight:700;letter-spacing:.02em;text-decoration:none;transition:background .3s,color .3s}
+.bzx-cta span{color:#c8a977;transition:transform .3s,color .3s}
+.bzx-cta:hover{background:#c8a977;color:#0b131a}.bzx-cta:hover span{color:#0b131a;transform:translateX(4px)}
+.bzx-cta.m{display:none}
+@media (max-width:900px){.bzx-cta.d{display:none}.bzx-cta.m{display:inline-flex;margin-top:4px}}
+/* 생산시설 아래 인증 띠 */
+.crt{margin-top:clamp(64px,8vw,120px);padding-top:clamp(28px,3vw,44px);border-top:1px solid rgba(200,169,119,.4);scroll-margin-top:96px}
+.crt-h{display:flex;align-items:baseline;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.crt-h .lab{margin:0}
+.crt-s{margin:0;font-size:clamp(15px,1.2vw,18px);font-weight:700;color:#f3efe6;letter-spacing:.01em}
+.crt-l{list-style:none;margin:clamp(24px,3vw,40px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0}
+.crt-l li{display:flex;flex-direction:column;gap:8px;min-width:0;padding:22px 20px 24px 0;border-top:1px solid rgba(238,244,248,.14)}
+.crt-l li+li{padding-left:20px;border-left:1px solid rgba(238,244,248,.14)}
+.crt-l b{font-size:clamp(15px,1.15vw,18px);font-weight:800;line-height:1.4;color:#f3efe6;word-break:keep-all}
+.crt-l li:nth-child(-n+2) b{text-decoration:underline;text-decoration-color:rgba(226,58,46,.85);text-decoration-thickness:.42em;text-underline-offset:-.14em;text-decoration-skip-ink:none}
+.crt-l span{font-size:13.5px;font-weight:600;color:#c8a977}
+.crt-l i{font-style:normal;font-size:13px;line-height:1.6;color:rgba(238,244,248,.6)}
+@media (max-width:1100px){.crt-l{grid-template-columns:repeat(2,minmax(0,1fr))}.crt-l li,.crt-l li+li{padding:18px 16px 20px 0;border-left:0}}
+@media (max-width:560px){.crt-l{grid-template-columns:1fr}}
