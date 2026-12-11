@@ -666,7 +666,7 @@ var TG=[
  [.27,.385,[1.1,.83,.0],[120,-80],0,'THERMOFORMING','열성형 진공 포장'],
  [.62,.71,[.8,.2,.6],[150,-40],0,'BOX','박스 포장'],
  [.735,.82,aTruck,[120,-110],0,'NURMEAT TRUCK','냉동 탑차'],
- [.735,.82,aFac,[-60,-90],0,'NURMEAT FACTORY','대구 자체 공장',1],
+ [.735,.82,aFac,[-60,-90],0,'NURMEAT FACTORY','대구 달성군 널미트 제1공장',1],
  [.84,.92,aDG,[130,60],0,'FROM DAEGU','전국 배송']];
 var hud=document.getElementById('sy-hud'), svgL=document.getElementById('sy-lines'), NS='http://www.w3.org/2000/svg', tags=[];
 TG.forEach(function(g){var el=document.createElement('div');el.className='sy-tag';el.innerHTML='<b></b><span class="sy-ko"></span>';el.firstChild.textContent=g[5];el.lastChild.textContent=g[6];
@@ -693,6 +693,7 @@ var CUT0=.15, CUT1=.245;
 
 function frame(now){
  requestAnimationFrame(frame); if(!vis) return;
+ if(window.__syCover&&bigT>=.999){var zz_tr=track.getBoundingClientRect();if(zz_tr.bottom<window.innerHeight*1.55)return;} /* 회사소개가 화면을 덮은 뒤에는 그리지 않는다 */
  var t=(now-t0)/1000, s;
  spS+=(sp-spS)*.08; mx+=(tx-mx)*.05; my+=(ty-my)*.05; var u0=.14+spS*.613; s=u0<.385?u0:(u0<.435?.385+(u0-.385)*4.3:u0+.165); var rawDt=t-lastT, dt=Math.min(.05,Math.max(0,rawDt)); lastT=t;
  if(rawDt>0&&rawDt<.5){fAvg=fAvg*.92+rawDt*.08; if(++fN>45&&fAvg>.03&&qual>0){qual--;fN=0;fAvg=.016;if(!qual){dl.castShadow=false;rdr.shadowMap.autoUpdate=false;floor.visible=false;}size();}}
