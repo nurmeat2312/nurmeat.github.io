@@ -285,7 +285,7 @@ var mcR=new T.MeshBasicMaterial({color:0xd8362c,transparent:true,opacity:0,fog:f
 var slG=new T.Group(); meatG.add(slG);
 function bvG(w,h,d){var b=.022,sh=new T.Shape();sh.moveTo(-w/2+b,-h/2+b);sh.lineTo(w/2-b,-h/2+b);sh.lineTo(w/2-b,h/2-b);sh.lineTo(-w/2+b,h/2-b);sh.closePath();
  var g=new T.ExtrudeGeometry(sh,{depth:d-2*b,bevelEnabled:true,bevelSize:b,bevelThickness:b,bevelSegments:2,steps:1,curveSegments:1});g.translate(0,0,-(d-2*b)/2);return g;}
-function mb(par,w,h,d,x,y,z,m){var o=new T.Mesh(Math.min(w,h,d)>.19?bvG(w,h,d):new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;o.receiveShadow=true;par.add(o);return o;}
+function mb(par,w,h,d,x,y,z,m){var o=new T.Mesh(Math.min(w,h,d)>.19?bvG(w,h,d):new T.BoxGeometry(w,h,d),m);o.position.set(x,y,z);o.castShadow=true;par.add(o);return o;}
 var mcL=new T.MeshStandardMaterial({color:0xc6cdd1,metalness:1,roughness:.5,roughnessMap:brushT,bumpMap:brushT,bumpScale:.003,envMapIntensity:1.3,transparent:true,opacity:0,fog:false});
 var mcK=new T.MeshStandardMaterial({color:0x101214,roughness:.5,transparent:true,opacity:0,fog:false}), mcY=new T.MeshBasicMaterial({color:0xe6b422,transparent:true,opacity:0,fog:false});
 var mcBt=new T.MeshStandardMaterial({color:0x1f8a54,roughness:.85,envMapIntensity:0,transparent:true,opacity:0,fog:false}), mcS=new T.MeshBasicMaterial({color:0x2a78b0,transparent:true,opacity:0,fog:false});
