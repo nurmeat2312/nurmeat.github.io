@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700&display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&display=swap">
-<link rel="stylesheet" href="./style.css?v=2026.12.11f1">
+<link rel="stylesheet" href="./style.css?v=2026.12.11g1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "주식회사 널미트", "alternateName": ["널미트", "NURMEAT", "㈜널미트"], "url": "https://nurmeat.com/", "logo": "https://nurmeat.com/favicon-192.png", "email": "nurmeat@naver.com", "telephone": "+82-53-716-7992", "address": {"@type": "PostalAddress", "addressCountry": "KR", "addressRegion": "대구광역시", "addressLocality": "달성군", "streetAddress": "화원읍 성천로 5, 달성청년혁신센터 404호"}}</script>
 </head>
 <body>
@@ -765,7 +765,7 @@ function frame(now){
    bigG.scale.setScalar(zz_k); bigG.position.set(lp(3.1*zz_kF-(1-zz_a)*visW*1.35,zz_tx-2.02*zz_kx,zz_b),zz_gY-(yo-.05)+.533*zz_k-.5*zz_k+Math.abs(Math.sin(t*19))*.004*(1-zz_e),-1.262*zz_k); bigG.rotation.y=0; for(var zz_wi=0;zz_wi<bigW.length;zz_wi++)bigW[zz_wi].rotation.z=-t*9*(1.05-zz_e);}
   var run=ss(.03,.9,cvv); mapG.position.x=-run*9; var so=Math.sin(3.1416*ss(.06,.9,cvv))*.55; stkM.opacity=so; stkG.visible=so>.01; stkG.rotation.z=1.5708; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*16+t*q.userData.v*1.2)%9)-4.5;}
   var hf=1-ss(.02,.22,cvv), hE=document.getElementById('sy-hud'), lE=document.getElementById('sy-lines'); if(hE)hE.style.opacity=hf; if(lE)lE.style.opacity=hf; var l2=document.getElementById('sy-list'),s2=document.getElementById('sy-st'); if(l2)l2.style.opacity=hf; if(s2)s2.style.opacity=hf; }
- else if(goD>0){bigG.visible=false;road.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
+ else if(goD>0){bigG.visible=false;road.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); floor.position.y=lp(-1.5,-.1-(mob?1.18:1.4)*tsc,ss(0,.4,arrE)); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
  load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);
@@ -865,6 +865,7 @@ requestAnimationFrame(frame);
           <li><b>상표</b><span>NURMEAT 상표 등록</span></li>
         </ul>
       </div>
+      <div class="cptc" id="cptc" aria-hidden="true"><canvas id="cptc-c"></canvas></div>
     </div>
   </section>
 
@@ -884,7 +885,7 @@ requestAnimationFrame(frame);
   <section class="sec w2 dark sheet" id="history">
     <div class="fx-bub" aria-hidden="true"><i style="--x:6%;--s:54px;--d:0.0s;--t:13.0s"></i><i style="--x:14%;--s:22px;--d:4.0s;--t:10.0s"></i><i style="--x:23%;--s:36px;--d:7.5s;--t:15.0s"></i><i style="--x:31%;--s:16px;--d:2.0s;--t:9.0s"></i><i style="--x:42%;--s:64px;--d:9.0s;--t:17.0s"></i><i style="--x:50%;--s:20px;--d:5.0s;--t:11.0s"></i><i style="--x:58%;--s:30px;--d:1.0s;--t:14.0s"></i><i style="--x:67%;--s:18px;--d:8.0s;--t:10.0s"></i><i style="--x:74%;--s:48px;--d:3.5s;--t:16.0s"></i><i style="--x:83%;--s:24px;--d:6.5s;--t:12.0s"></i><i style="--x:91%;--s:40px;--d:10.0s;--t:15.0s"></i><i style="--x:97%;--s:16px;--d:1.5s;--t:9.0s"></i></div>
     <div class="wrap split">
-      <div class="split-l stick"><p class="lab rv">연혁</p><h2 class="hx en rv">History</h2><div class="cptc" id="cptc" aria-hidden="true"><canvas id="cptc-c"></canvas></div></div>
+      <div class="split-l stick"><p class="lab rv">연혁</p><h2 class="hx en rv">History</h2></div>
       <div class="split-r">
 <div class="years">
         <div class="year now rv"><div class="y">2026</div><ul>

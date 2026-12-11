@@ -1718,3 +1718,5 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
  #news .news-item .cat,#news .news-item .d{font-size:11px!important}
 }
 @media (max-width:900px){#technology .fac li{display:block!important}#technology .fac li p{display:block!important}#technology .fac .no{display:none!important}}
+#technology .cptc{margin:clamp(40px,5vw,76px) auto 0;width:348px;max-width:100%;height:280px}
+.hx-ko b{color:#c8a977!important}.hx-ko i{background:#c8a977!important}
