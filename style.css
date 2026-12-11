@@ -1720,3 +1720,18 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 @media (max-width:900px){#technology .fac li{display:block!important}#technology .fac li p{display:block!important}#technology .fac .no{display:none!important}}
 #technology .cptc{margin:clamp(40px,5vw,76px) auto 0;width:348px;max-width:100%;height:280px}
 .hx-ko b{color:#c8a977!important}.hx-ko i{background:#c8a977!important}
+/* 모바일 생산시설: 사진과 이름만, 인증은 한 줄씩 */
+@media (max-width:900px){
+ #technology .fac{gap:8px}
+ #technology .fac li p{display:none!important}
+ #technology .fac h3{font-size:13px!important;margin:0!important;text-align:center}
+ #technology .fac figure{margin-bottom:9px!important}
+ .crt-l.c4{grid-template-columns:1fr!important}
+ .crt-l.c4 li,.crt-l.c4 li+li{display:grid!important;grid-template-columns:84px minmax(0,1fr);column-gap:12px;row-gap:3px;padding:13px 0!important;align-items:start}
+ .crt-l.c4 b{grid-column:1;grid-row:1 / span 2;font-size:12px}
+ .crt-l.c4 span{grid-column:2;font-size:13px}
+ .crt-l.c4 i{grid-column:2}
+}
+.crt-l.c4 b{display:flex;flex-direction:column;gap:12px}
+.crt-ic{display:block;width:30px;height:30px;color:#c8a977}
+@media (max-width:900px){.crt-l.c4 b{gap:7px}.crt-ic{width:24px;height:24px}#technology .cptc{display:block!important;width:250px;height:200px;margin:26px auto 0}}

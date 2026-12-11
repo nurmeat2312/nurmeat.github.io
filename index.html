@@ -765,13 +765,13 @@ function frame(now){
    bigG.scale.setScalar(zz_k); bigG.position.set(lp(3.1*zz_kF-(1-zz_a)*visW*1.35,zz_tx-2.02*zz_kx,zz_b),zz_gY-(yo-.05)+.533*zz_k-.5*zz_k+Math.abs(Math.sin(t*19))*.004*(1-zz_e),-1.262*zz_k); bigG.rotation.y=0; for(var zz_wi=0;zz_wi<bigW.length;zz_wi++)bigW[zz_wi].rotation.z=-t*9*(1.05-zz_e);}
   var run=ss(.03,.9,cvv); mapG.position.x=-run*9; var so=Math.sin(3.1416*ss(.06,.9,cvv))*.55; stkM.opacity=so; stkG.visible=so>.01; stkG.rotation.z=1.5708; if(so>.01)for(var qi=0;qi<stk.length;qi++){var q=stk[qi];q.position.y=((q.userData.o+cvv*q.userData.v*16+t*q.userData.v*1.2)%9)-4.5;}
   var hf=1-ss(.02,.22,cvv), hE=document.getElementById('sy-hud'), lE=document.getElementById('sy-lines'); if(hE)hE.style.opacity=hf; if(lE)lE.style.opacity=hf; var l2=document.getElementById('sy-list'),s2=document.getElementById('sy-st'); if(l2)l2.style.opacity=hf; if(s2)s2.style.opacity=hf; }
- else if(goD>0){bigG.visible=false;road.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); floor.position.y=lp(-1.5,-.1-(mob?1.18:1.4)*tsc,ss(0,.4,arrE)); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
+ else if(goD>0){bigG.visible=false;road.visible=false;truckG.scale.multiplyScalar(1+goD*3.2); floor.position.y=lp(-1.5,-.1-.95*tsc,ss(0,.4,arrE)); truckG.position.y-=goD*goD*4.2; truckG.rotation.z=-1.5708*ss(0,.35,goD); truckG.rotation.y=lp(truckG.rotation.y,0,ss(0,.35,goD));}
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
  load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);
  load.scale.setScalar(Math.max(lp(Math.min(1,visW/4.1)*(mob?1:.9),.385*tS,tr)*out,.0001));
  load.visible=out>.01&&goD<.01;
- var fo=ss(.675,.705,s)*(1-dv)*out; facG.visible=fo>.01; facM.opacity=fo*.8; facFill.opacity=fo*.95; dockM.opacity=fo*.9; facLogoM.opacity=fo; facG.scale.setScalar(tsc*1.05); facG.position.set(-3.4*tsc,-1.3*tsc,-5.5); aFac.set(-2.0,2.2,.85); facG.updateMatrixWorld(); facG.localToWorld(aFac);
+ var fo=ss(.675,.705,s)*(1-dv)*out; facG.visible=fo>.01; facM.opacity=fo*.8; facFill.opacity=fo*.95; dockM.opacity=fo*.9; facLogoM.opacity=fo; facG.scale.setScalar(tsc*1.5); facG.position.set(-4.6*tsc,-1.3*tsc,-5.5); aFac.set(-2.0,2.2,.85); facG.updateMatrixWorld(); facG.localToWorld(aFac);
  fk.visible=fillP>0&&fillP<1&&dv<.01;
  for(var i=0;i<4;i++){var pg2=pals[i],u=i<fkk?1:(i===fkk?fu:0);if(fillP<=0)u=0;if(dv>.3)u=1;pg2.visible=u>0;if(u<=0)continue;
   if(u>=1){pg2.position.set(pg2.userData.x,0,0);continue;}
@@ -780,7 +780,7 @@ function frame(now){
   if(u<.5)pg2.position.set(fx+.66,lift-.5175,0); else pg2.position.set(lp(-2.3,pg2.userData.x,ss(.5,.7,u)),0,0);}
  for(var i=0;i<fills.length;i++){var f=cl((fillP*(fills.length+7)-i)/8), m=fills[i], e=1-(1-f)*(1-f)*(1-f);m.visible=f>0;m.position.lerpVectors(v2,m.userData.p,e);m.position.y+=Math.sin(f*3.1416)*.5;m.rotation.z=(1-e)*.7;m.scale.setScalar(Math.max(lp(.5,1,e)*(1+.16*Math.sin(cl((f-.78)/.22)*3.1416)),.0001));}
  aTruck.set(.2,.95,.4); truckG.localToWorld(aTruck);
- var mo=dv*out; mapG.visible=mo>.01; mapM.opacity=mo*.8; routeM.opacity=mo*.55; dotM.opacity=mo;
+ var mo=dv*out*(window.__syCv>0?1-ss(.02,.14,window.__syCv):1); mapG.visible=mo>.01; mapM.opacity=mo*.8; routeM.opacity=mo*.55; dotM.opacity=mo;
  if(routeG){var ra=routeG.attributes.position.array;
   for(var i=0;i<dests.length;i++){var e=ss(i*.012,.6+i*.012,rt*1.1);var d=dots[i];d.position.lerpVectors(DG,dests[i],e);d.position.z=.01;
    ra[i*6]=DG.x;ra[i*6+1]=DG.y;ra[i*6+2]=0;ra[i*6+3]=d.position.x;ra[i*6+4]=d.position.y;ra[i*6+5]=0;}
@@ -859,10 +859,10 @@ requestAnimationFrame(frame);
       <div class="crt rv" id="quality">
         <div class="crt-h"><p class="lab">인증 및 기술 현황</p></div>
         <ul class="crt-l c4">
-          <li><b>HACCP 인증</b><span>식육가공업 HACCP 인증<br>식육포장처리업 HACCP 인증</span></li>
-          <li><b>연구개발</b><span>연구개발전담부서 인정</span><i>인정서 제2025154580호</i></li>
-          <li><b>특허 기술이전</b><span>농촌진흥청과 전북대학교가 개발한 소고기 저지방 부위의 건식숙성 기술을 이전받았습니다.</span><i>특허 제10-2274489호</i></li>
-          <li><b>상표</b><span>NURMEAT 상표 등록</span></li>
+          <li><b><svg class="crt-ic" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" aria-hidden="true"><path d="M14 3 5 6.5v7c0 5.4 3.8 9.4 9 11 5.2-1.6 9-5.6 9-11v-7z"/><path d="m9.5 14 3.2 3.2 6-6.4"/></svg>HACCP 인증</b><span>식육가공업 HACCP 인증<br>식육포장처리업 HACCP 인증</span></li>
+          <li><b><svg class="crt-ic" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" aria-hidden="true"><path d="M11 3h6M12 3v8L5.5 22.5A1.5 1.5 0 0 0 6.8 25h14.4a1.5 1.5 0 0 0 1.3-2.5L16 11V3"/><path d="M8.5 18h11"/></svg>연구개발</b><span>연구개발전담부서 인정</span><i>인정서 제2025154580호</i></li>
+          <li><b><svg class="crt-ic" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" aria-hidden="true"><path d="M7 3h10l5 5v17H7z"/><path d="M17 3v5h5"/><path d="M10.5 17h8m-3-3 3 3-3 3"/></svg>특허 기술이전</b><span>농촌진흥청과 전북대학교가 개발한 소고기 저지방 부위의 건식숙성 기술을 이전받았습니다.</span><i>특허 제10-2274489호</i></li>
+          <li><b><svg class="crt-ic" viewBox="0 0 28 28" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="miter" aria-hidden="true"><circle cx="14" cy="14" r="10.5"/><path d="M11 19V9h4a3 3 0 0 1 0 6h-4m4 0 3 4"/></svg>상표</b><span>NURMEAT 상표 등록</span></li>
         </ul>
       </div>
       <div class="cptc" id="cptc" aria-hidden="true"><canvas id="cptc-c"></canvas></div>
