@@ -1750,3 +1750,9 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 .hd .logo{position:relative;display:inline-block;line-height:0}
 .hd .logo.px-on img{visibility:hidden}
 .hd .logo .logo-px{position:absolute;left:-12px;top:-12px;pointer-events:none}
+/* 연혁: 강조 항목도 같은 크기, 굵기와 색으로만 구분 */
+body:not(.vb) #history .year li.hl{font-size:inherit;font-weight:700;color:#fff}
+#history .year li.hl div{text-decoration-thickness:.12em;text-underline-offset:.28em;text-decoration-color:rgba(226,58,46,.9)}
+#history .year li:not(.hl) div{color:rgba(238,244,248,.7)}
+#history .year li.hl div small{text-decoration:none}
+@media (max-width:900px){#history .year li.hl div{font-size:13px!important}}
