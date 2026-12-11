@@ -858,7 +858,7 @@ requestAnimationFrame(frame);
       <div class="split-r">
         <h2 class="hx big rv">육류가 필요한 모든 곳에<br><em>맞춤형 제품</em>을 공급합니다.</h2>
         <div class="co2">
-          <p class="body rv">원료육 가공부터 양념육, 수비드, 자체 브랜드 널품까지 직접 만듭니다. 전국 프랜차이즈 매장의 주방에서 매일 쓰이며 품질을 검증받고 있습니다. 고기를 먹는 방식의 새 기준을 세우고, 대한민국을 대표하는 육류 식품제조 기업이 되겠습니다.</p>
+          <p class="body rv">고기는 누구에게나 필요하지만, 누구나 편하게 먹지는 못합니다. 널미트는 그 간격을 메웁니다. 프랜차이즈 주방과 학교·기관의 급식, 건강식 브랜드와 집 식탁까지, 필요한 곳의 규격에 맞춰 썰고 양념하고 익혀 보냅니다. 아이부터 어르신까지, 온 국민의 한 끼에 널미트의 고기가 오르는 날을 향해 갑니다.</p>
           <blockquote class="rv"><p>“<em class="hk">간호사로</em> 일하며 환자들의 식사를 가까이에서 지켜봤습니다. 누구나 고기를 더 편하게 즐길 수 있으면 좋겠다는 생각에서 ㈜널미트가 시작되었습니다.”</p>
             <footer><span>대표이사</span><b>홍 정 욱</b><img class="sign" src="./assets/img/sign.svg" alt="대표이사 서명"></footer></blockquote>
         </div>
@@ -1449,7 +1449,7 @@ requestAnimationFrame(frame);
  var cx=cv.getContext('2d'),P=[],W=0,H=0,d=1,mx=-9999,my=-9999,on=false,raf=0,ready=false,img=new Image(),reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
  function build(){d=Math.min(devicePixelRatio||1,2);W=box.clientWidth;H=box.clientHeight;if(!W||!H){ready=false;return;}cv.width=W*d;cv.height=H*d;
   var lw=Math.min(236,W-112),sc=lw/img.naturalWidth,lh=img.naturalHeight*sc,o=document.createElement('canvas');o.width=img.naturalWidth;o.height=img.naturalHeight;var oc=o.getContext('2d');oc.drawImage(img,0,0);
-  var dt=oc.getImageData(0,0,o.width,o.height).data,st=1,ox=56,oy=(H-lh)/2;P=[];
+  var dt=oc.getImageData(0,0,o.width,o.height).data,st=1,ox=(W-lw)/2,oy=(H-lh)/2;P=[];
   for(var y=0;y<o.height;y+=st)for(var x=0;x<o.width;x+=st){var k=(y*o.width+x)*4;if(dt[k+3]<120)continue;
    P.push({hx:ox+x*sc,hy:oy+y*sc,x:Math.random()*W,y:Math.random()*H,vx:0,vy:0,c:'rgb('+dt[k]+','+dt[k+1]+','+dt[k+2]+')',s:Math.max(1.25,sc*st*1.02),k:.02+Math.random()*.03});}
   ready=true;}
