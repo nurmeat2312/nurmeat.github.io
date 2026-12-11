@@ -700,7 +700,7 @@ function frame(now){
  var pk=ss(.255,.31,s), tankIn=0, frz=1-ss(.095,.14,s), chill=ss(.51,.56,s), vac=ss(.305,.345,s), bx=ss(.6,.66,s),
      trIn=ss(.7,.74,s), tr=ss(.73,.78,s), fillP=fillT, dv=ss(.825,.872,s), rt=ss(.86,.915,s), lg=ss(.925,.955,s), gather=ss(.925,1,s), out=1-lg;
  var yo=mob?.35:.05, tsc=Math.min(1,(2*Math.tan(.2618)*(mob?(cam.aspect<.6?12.6:11):8.7)*cam.aspect)/6.4); root.position.y=yo;
- var base=mob?(cam.aspect<.6?12.6:11):8.2;
+ var base=mob?(cam.aspect<.6?12.6:11):10.4;
  cam.position.set(mx*.25,-my*.15,base-frz*.5-chill*.5+bx*.5);cam.lookAt(0,-gather*.15,0); var visW=2*Math.tan(.2618)*cam.position.z*cam.aspect;
 
  /* 덩이(얼음 속) → 얼음이 걷히고 슬라이스 → 진공 포장 */
@@ -768,7 +768,7 @@ function frame(now){
  truckG.updateMatrixWorld(); v1.copy(CARGO); truckG.localToWorld(v1); root.worldToLocal(v1);
  load.position.set(v1.x*tr,lp(bx*.0+mx*0,v1.y,tr),v1.z*tr);
  load.rotation.y=lp((Math.sin(t*.2)*.12+mx*.3)*bx-.35*bx,truckG.rotation.y,tr); load.rotation.x=(lp(.85,.24,fl)+my*.1)*bx*(1-tr);
- load.scale.setScalar(Math.max(lp(Math.min(1,visW/4.1)*(mob?1:.76),.385*tS,tr)*out,.0001));
+ load.scale.setScalar(Math.max(lp(Math.min(1,visW/4.1)*(mob?1:.9),.385*tS,tr)*out,.0001));
  load.visible=out>.01&&goD<.01;
  var fo=ss(.675,.705,s)*(1-dv)*out; facG.visible=fo>.01; facM.opacity=fo*.8; facFill.opacity=fo*.95; dockM.opacity=fo*.9; facLogoM.opacity=fo; facG.scale.setScalar(tsc*1.05); facG.position.set(-3.4*tsc,-1.3*tsc,-5.5); aFac.set(-2.0,2.2,.85); facG.updateMatrixWorld(); facG.localToWorld(aFac);
  fk.visible=fillP>0&&fillP<1&&dv<.01;
