@@ -1677,3 +1677,14 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 /* 대표 인용문: 세 문단이 한 화면에 들어오게 */
 @media (min-width:901px){#company blockquote p{font-size:clamp(16px,1.4vw,19px)!important;line-height:1.75!important}}
 #company blockquote footer span,#company blockquote footer b{white-space:nowrap}
+.bzx-cta.m+.bzx-cta.m{margin-left:8px}
+/* 인증 및 기술 현황 4칸, 널품 제품명 */
+.crt-l.c4{grid-template-columns:.9fr .9fr 1.5fr .7fr}
+.crt-l.c4 li b{text-decoration:none}
+.crt-l.c4 span{font-size:14.5px;line-height:1.65;color:#f3efe6;font-weight:600;word-break:keep-all}
+.crt-l.c4 b{font-size:13px;font-weight:700;color:#c8a977;letter-spacing:.04em}
+@media (max-width:1100px){.crt-l.c4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.crt-l.c4{grid-template-columns:1fr}}
+.nq-tx .nq-pn{margin:22px 0 0;font-size:clamp(18px,1.5vw,22px);font-weight:700;color:#f3efe6;letter-spacing:-.01em}
+.nq-tx .nq-pn+.body{margin-top:12px}
+.bzx-tx h3{line-height:1.3}
