@@ -1689,3 +1689,5 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 .nq-tx .nq-pn+.body{margin-top:12px}
 .bzx-tx h3{line-height:1.3}
 @media (min-width:761px){.addr>div{grid-template-columns:190px minmax(0,1fr)}}
+/* 모바일 사업영역 버튼 두 개: 같은 폭으로 위아래 정렬 */
+@media (max-width:900px){.bzx-cta.m,.bzx-cta.m+.bzx-cta.m{display:flex;justify-content:space-between;width:100%;box-sizing:border-box;margin:10px 0 0}}
