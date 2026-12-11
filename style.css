@@ -1655,7 +1655,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 @media (max-width:900px){.cptc{display:none}}
 
 /* 첫 화면 한글 문구: 명조 한 줄 + 가는 글자와 굵은 글자를 한 줄에 */
-.hx-tr{font-family:var(--serif),"Noto Serif KR",serif;font-weight:500;font-size:clamp(18px,1.75vw,27px);letter-spacing:-.015em;line-height:1.4;color:rgba(243,239,230,.9);margin-top:clamp(18px,1.9vw,30px) !important}
+.hx-tr{font-family:"Pretendard Variable","Pretendard",sans-serif;font-weight:500;font-size:clamp(18px,1.75vw,27px);letter-spacing:-.015em;line-height:1.4;color:rgba(243,239,230,.9);margin-top:clamp(18px,1.9vw,30px) !important}
 .hx-ko{flex-direction:column;align-items:flex-start;gap:clamp(14px,1.3vw,20px);margin-top:clamp(28px,3vw,52px) !important}
 .hx-ko i{display:block;width:44px;height:1px;background:rgba(243,239,230,.38)}
 .hx-ko span{flex-direction:row;align-items:baseline;flex-wrap:wrap;gap:.45em}
