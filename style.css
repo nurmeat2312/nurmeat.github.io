@@ -1596,7 +1596,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 @media (prefers-reduced-motion:reduce){.hx-tr{transition:none}}
 
 /* 스토리 끝 → 회사소개: 달려온 트럭이 회사소개 왼쪽 사진 자리에 도착한다 */
-@media (min-width:901px){
+@media (min-width:1px){
  #sy-track{height:620vh}
  #company{margin-top:-100vh;position:relative;z-index:4;padding:0}
  body #company{background:none!important}
@@ -1620,7 +1620,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 #sy-list,#sy-st-no,#sy-pc,#sy-stage .sy-prog,#sy-stage .sy-bar.sy-bot .sy-r{display:none!important}
 
 /* 모바일에서도 트럭이 달려 들어오는 구간 */
-@media (max-width:900px){#sy-track{height:520vh}}
+@media (max-width:900px){#sy-track{height:620vh}.cp-pin{align-items:flex-start;padding:84px 0 40px}}
 
 /* 맨 아래 로고는 뺀다 */
 .ft .ft-top>img{display:none}
