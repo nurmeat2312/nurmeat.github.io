@@ -1673,3 +1673,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 /* 문의 주소: 줄이 넘어가도 주소 칸 안에서만 넘어가게 */
 @media (min-width:761px){.addr>div{display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:12px;align-items:start}.addr>div b{width:auto}}
 .addr>div{word-break:keep-all}
+
+/* 대표 인용문: 세 문단이 한 화면에 들어오게 */
+@media (min-width:901px){#company blockquote p{font-size:clamp(16px,1.4vw,19px)!important;line-height:1.75!important}}
+#company blockquote footer span,#company blockquote footer b{white-space:nowrap}
