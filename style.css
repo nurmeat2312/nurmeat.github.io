@@ -1735,3 +1735,14 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 .crt-l.c4 b{display:flex;flex-direction:column;gap:12px}
 .crt-ic{display:block;width:30px;height:30px;color:#c8a977}
 @media (max-width:900px){.crt-l.c4 b{gap:7px}.crt-ic{width:24px;height:24px}#technology .cptc{display:block!important;width:250px;height:200px;margin:26px auto 0}}
+/* 모바일: 설비를 누르면 설명이 아래에 펼쳐진다 */
+.fac-desc{display:none}
+@media (max-width:900px){
+ #technology .fac li{cursor:pointer}
+ #technology .fac h3::after{content:"+";display:inline-block;margin-left:5px;color:#c8a977;font-weight:400}
+ #technology .fac li.sel h3{color:#c8a977}
+ #technology .fac li.sel h3::after{content:"\2212"}
+ #technology .fac li.sel figure{outline:1px solid #c8a977;outline-offset:-1px}
+ .fac-desc{display:block;margin:14px 0 0;padding:14px 16px;border-left:2px solid #c8a977;background:rgba(255,255,255,.04);font-size:13.5px;line-height:1.7;color:rgba(238,244,248,.84);word-break:keep-all;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
+ .fac-desc.in{opacity:1;transform:none}
+}
