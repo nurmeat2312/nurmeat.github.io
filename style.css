@@ -1688,3 +1688,4 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
 .nq-tx .nq-pn{margin:22px 0 0;font-size:clamp(18px,1.5vw,22px);font-weight:700;color:#f3efe6;letter-spacing:-.01em}
 .nq-tx .nq-pn+.body{margin-top:12px}
 .bzx-tx h3{line-height:1.3}
+@media (min-width:761px){.addr>div{grid-template-columns:190px minmax(0,1fr)}}
