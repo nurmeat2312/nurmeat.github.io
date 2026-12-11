@@ -1756,3 +1756,7 @@ body:not(.vb) #history .year li.hl{font-size:inherit;font-weight:700;color:#fff}
 #history .year li:not(.hl) div{color:rgba(238,244,248,.7)}
 #history .year li.hl div small{text-decoration:none}
 @media (max-width:900px){#history .year li.hl div{font-size:13px!important}}
+body:not(.vb) #history .year li.hl{font-size:clamp(18.5px,1.35vw,20.5px)}
+@media (max-width:900px){#history .year li.hl div{font-size:14.5px!important}}
+/* 모바일: 널품 파우치 위아래 빈 공간과 연혁 위 여백 축소 */
+@media (max-width:900px){.nq-stage{min-height:0!important;height:270px!important}#brand{padding-bottom:56px!important}#history{padding-top:64px!important}}

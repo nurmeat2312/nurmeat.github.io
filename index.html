@@ -686,7 +686,7 @@ TG.forEach(function(g){var el=document.createElement('div');el.className='sy-tag
  tags.push({a:g[0],b:g[1],p:g[2].isVector3?g[2]:new T.Vector3(g[2][0],g[2][1],g[2][2]),dyn:!!g[2].isVector3,o:g[3],r:g[4],el:el,l:l,c:c,hm:g[7]});});
 var coldEl=document.getElementById('sy-cold'), chEl=document.getElementById('sy-ch'), endEl=document.getElementById('sy-end'), pc=document.getElementById('sy-pc'), pg=document.getElementById('sy-pg');
 
-var floor=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.42})); floor.rotation.x=-Math.PI/2; floor.position.y=-1.5; floor.receiveShadow=true; root.add(floor);
+var floor=new T.Mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.42})); floor.rotation.x=-Math.PI/2; floor.position.y=-1.5;floor.material.depthWrite=false; /* 바닥이 그 아래 지도 표시를 가리지 않게 */ floor.receiveShadow=true; root.add(floor);
 load.traverse(function(o){if(o.isMesh&&o!==skinF&&o!==ice){o.castShadow=true;}}); truckG.traverse(function(o){if(o.isMesh&&o!==sideP&&!o.userData.noShadow)o.castShadow=true;}); tankSolid.forEach(function(o){o.castShadow=true;});
 var bds=[document.getElementById('sy-bd1'),document.getElementById('sy-bd2'),document.getElementById('sy-bd3'),document.getElementById('sy-bd4'),document.getElementById('sy-bdv')];
 var qual=2;
@@ -714,7 +714,7 @@ function frame(now){
      trIn=ss(.7,.74,s), tr=ss(.73,.78,s), fillP=fillT, dv=ss(.825,.872,s), rt=ss(.86,.915,s), lg=ss(.925,.955,s), gather=ss(.925,1,s), out=1-lg;
  var yo=mob?.35:.05, tsc=Math.min(1,(2*Math.tan(.2618)*(mob?(cam.aspect<.6?12.6:11):8.7)*cam.aspect)/6.4); root.position.y=yo;
  var base=mob?(cam.aspect<.6?12.6:11):10.4;
- cam.position.set(mx*.25,-my*.15,base-frz*.5-chill*.5+bx*.5);cam.lookAt(0,-gather*.15,0); var visW=2*Math.tan(.2618)*cam.position.z*cam.aspect;
+ var zz_my=mob?0:dv*.55; /* PC 지도 단계: 화면을 살짝 내려 제주도가 아래 어두운 띠에 묻히지 않게 */ cam.position.set(mx*.25,-my*.15-zz_my,base-frz*.5-chill*.5+bx*.5);cam.lookAt(0,-gather*.15-zz_my,0); var visW=2*Math.tan(.2618)*cam.position.z*cam.aspect;
 
  /* 덩이(얼음 속) → 얼음이 걷히고 슬라이스 → 진공 포장 */
  var mv=ss(.11,.15,s), sl=cl((s-.15)/.095), gone=1-pk, act=-1, ac=0;
@@ -762,7 +762,7 @@ function frame(now){
 
  /* 트럭과 지도 */
  var tS=lp(1,.085,dv)*tsc*out;
- truckG.visible=(trIn>.01||arrT>.001)&&out>.01; window.__flK=(window.__flK||0)+((truckG.visible?1:0)-(window.__flK||0))*.14; floor.position.y=lp(-1.5,-.1-.95*tsc,window.__flK*(1-ss(0,.25,dv))); /* 지도 단계에서는 바닥을 내려 지도를 가리지 않게 */ truckM.opacity=.35; var open=Math.max(ss(.2,.8,tr),ss(0,.06,fillP))*(1-ss(0,.3,dv)); sideM.opacity=lp(1,.07,open); sideM.depthWrite=open<.5; trLogoM.opacity=lp(1,.12,open);
+ truckG.visible=(trIn>.01||arrT>.001)&&out>.01; window.__flK=(window.__flK||0)+((truckG.visible?1:0)-(window.__flK||0))*.14; floor.position.y=lp(-1.5,-.1-.95*tsc,window.__flK*(1-ss(0,.25,dv))); /* 지도 단계에서는 바닥을 내려 지도를 가리지 않게 */ floor.visible=dv<.6; truckM.opacity=.35; var open=Math.max(ss(.2,.8,tr),ss(0,.06,fillP))*(1-ss(0,.3,dv)); sideM.opacity=lp(1,.07,open); sideM.depthWrite=open<.5; trLogoM.opacity=lp(1,.12,open);
  truckG.scale.setScalar(Math.max(tS,.0001));
  truckG.position.set(lp(lp(-10,.35*tsc,arrE),DG.x,dv),lp(-.1,DG.y,dv)-((fillT>0&&fillT<1)?.016*Math.sin(cl((fu-.5)/.2)*3.1416):0),lp(0,.05,dv)); truckG.rotation.z=-.03*Math.sin(cl((arrT-.55)/.45)*3.1416);
  var dep=win(.806,.862,s,.008); blkM.opacity=dep*(Math.sin(t*9)>0?1:.08); var hl=ss(.8,.815,s)*(1-ss(.86,.9,s)); beamM.opacity=hl*.42; lampM.opacity=hl*.9; for(var i=0;i<smoke.length;i++){var sk=smoke[i],kq=(t*.9+sk.userData.ph)%1;sk.position.set(-2.05-kq*1.5,-.64+kq*kq*.7,.3+Math.sin(i*2.1)*.12*kq);sk.scale.setScalar(.18+kq*1.0);sk.material.opacity=dep*.6*(1-kq)*Math.min(1,kq*6);}
