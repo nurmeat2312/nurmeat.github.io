@@ -1746,3 +1746,7 @@ blockquote em.hk{font-style:normal;font-weight:800;font-size:1.28em;color:#fff;t
  .fac-desc{display:block;margin:14px 0 0;padding:14px 16px;border-left:2px solid #c8a977;background:rgba(255,255,255,.04);font-size:13.5px;line-height:1.7;color:rgba(238,244,248,.84);word-break:keep-all;opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .35s ease}
  .fac-desc.in{opacity:1;transform:none}
 }
+/* 상단 로고: 입자로 그린다 */
+.hd .logo{position:relative;display:inline-block;line-height:0}
+.hd .logo.px-on img{visibility:hidden}
+.hd .logo .logo-px{position:absolute;left:-12px;top:-12px;pointer-events:none}
